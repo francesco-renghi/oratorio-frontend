@@ -1,0 +1,85 @@
+:root {
+  --p-primary-color: var(--color-primary);
+  --p-primary-contrast-color: var(--color-text-inverse);
+  --p-content-background: var(--color-surface);
+  --p-surface-ground: var(--color-bg);
+  --p-text-color: var(--color-text);
+  --p-text-muted-color: var(--color-text-soft);
+  --p-content-border-color: var(--color-border);
+  --p-border-radius: var(--app-radius-input);
+}
+
+/* Buttons */
+.p-button {
+  border-radius: var(--app-radius-button);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.p-button.p-button-primary {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.p-button.p-button-primary:hover {
+  background: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+}
+
+.p-button.p-button-outlined {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Inputs */
+.p-inputtext,
+.p-textarea,
+.p-dropdown,
+.p-select,
+.p-password-input {
+  border-radius: var(--app-radius-input);
+}
+
+/* Cards / Panels / Messages */
+.p-card,
+.p-panel,
+.p-message,
+.p-fieldset {
+  border-radius: var(--app-radius-card);
+}
+
+.p-card {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--pdq-shadow-sm);
+}
+
+/* Focus */
+.p-inputtext:enabled:focus,
+.p-textarea:enabled:focus,
+.p-dropdown:not(.p-disabled).p-focus,
+.p-select.p-focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-primary) 22%, transparent);
+  border-color: var(--color-primary);
+}
+
+.app-button-cta.p-button {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text-inverse);
+}
+
+.app-button-cta.p-button:hover {
+  background: var(--pdq-orange-600);
+  border-color: var(--pdq-orange-600);
+}
+
+.app-button-accent.p-button {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.app-button-accent.p-button:hover {
+  background: var(--pdq-magenta-600);
+  border-color: var(--pdq-magenta-600);
+}

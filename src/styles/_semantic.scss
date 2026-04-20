@@ -1,0 +1,42 @@
+:root {
+  /* Semantic colors */
+  --color-primary: var(--pdq-blue-500);
+  --color-primary-hover: var(--pdq-blue-600);
+  --color-primary-soft: var(--pdq-blue-100);
+
+  --color-secondary: var(--pdq-orange-500);
+  --color-secondary-hover: var(--pdq-orange-600);
+  --color-secondary-soft: var(--pdq-orange-100);
+
+  --color-accent: var(--pdq-magenta-500);
+  --color-accent-hover: var(--pdq-magenta-600);
+  --color-accent-soft: var(--pdq-magenta-100);
+
+  --color-highlight: var(--pdq-yellow-500);
+  --color-highlight-soft: var(--pdq-yellow-100);
+
+  --color-bg: var(--pdq-bg-50);
+  --color-bg-alt: var(--pdq-bg-100);
+  --color-surface: var(--pdq-white);
+  --color-surface-muted: #fffdfa;
+
+  --color-text: var(--pdq-slate-800);
+  --color-text-soft: var(--pdq-slate-600);
+  --color-text-inverse: var(--pdq-white);
+
+  --color-border: var(--pdq-slate-200);
+  --color-border-strong: var(--pdq-slate-300);
+
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+
+  /* Typography */
+  --font-heading: "Rubik", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* Component aliases */
+  --app-radius-card: var(--pdq-radius-lg);
+  --app-radius-button: 999px;
+  --app-radius-input: var(--pdq-radius-md);
+}

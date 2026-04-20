@@ -1,0 +1,28 @@
+.text-center {
+  text-align: center;
+}
+
+.text-soft {
+  color: var(--color-text-soft);
+}
+
+.bg-brand-soft {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-soft) 0%,
+    var(--color-secondary-soft) 50%,
+    var(--color-primary-soft) 100%
+  );
+}
+
+.rounded-xl {
+  border-radius: var(--pdq-radius-xl);
+}
+
+.shadow-md {
+  box-shadow: var(--pdq-shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--pdq-shadow-lg);
+}

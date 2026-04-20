@@ -1,0 +1,52 @@
+<section class="header">
+  <nav
+    class="navbar"
+    [ngClass]="{
+      scrolled: isScrolled,
+      'is-home': isHome,
+      'is-contatti': isContatti,
+    }"
+  >
+    <div class="brand" routerLink="/">
+      <img src="../../../assets/images/oratorioSVG.svg" alt="Logo" />
+      <div class="text">
+        <h3 class="">Oratorio PerDiQua</h3>
+      </div>
+    </div>
+
+    <button
+      class="hamburger"
+      (click)="openMenu()"
+      aria-label="Apri menu"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="mobile-drawer"
+      [ngClass]="{ 'is-home': isHome, scrolled: isScrolled }"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <div class="backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
+  <aside
+    id="mobile-drawer"
+    class="drawer"
+    [class.open]="menuOpen"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mobile-nav-title"
+  >
+    <div class="drawer-inner">
+      <button class="close" (click)="closeMenu()" aria-label="Chiudi menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <ul class="nav-links font-bold rubik" (click)="onNavClick($event)">
+        <li><a routerLink="/chi siamo" routerLinkActive="active-link">Chi siamo</a></li>
+        <li><a routerLink="/grest" routerLinkActive="active-link">Grest</a></li>
+        <li><a routerLink="/teatro" routerLinkActive="active-link">Teatro</a></li>
+        <li><a routerLink="/eventi" routerLinkActive="active-link">Eventi</a></li>
+        <li><a routerLink="/eventi" routerLinkActive="active-link">Galleria</a></li>
+        <li><a routerLink="/eventi" routerLinkActive="active-link">Contatti</a></li>
+      </ul>
+    </div>
+  </aside>
+</section>
