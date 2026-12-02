@@ -16,7 +16,6 @@ const LINKS = [
 	["attivita", "Attività"],
 	["eventi", "Eventi"],
 	["progetti", "Progetti"],
-	["materiali-scuole", "Materiali Didattici"],
 	["galleria", "Galleria"],
 	["campino", CAMPINO_NAME],
 	["contatti", "Contatti"],

@@ -29,7 +29,6 @@ import Campino from "@/pages/Campino";
 import Libro from "@/pages/Libro";
 import Teatro from "@/pages/Teatro";
 import Produzione from "@/pages/Produzione";
-import MaterialiScuole from "@/pages/MaterialiScuole";
 import { scrollToId } from "@/lib/content";
 
 const Home = () => (
@@ -96,7 +95,6 @@ function App() {
 						<Route path="/libro" element={<Libro />} />
 						<Route path="/teatro" element={<Teatro />} />
 						<Route path="/teatro/:slug" element={<Produzione />} />
-						<Route path="/materiali-scuole" element={<MaterialiScuole />} />
 						<Route path="*" element={<Home />} />
 					</Routes>
 				</main>
