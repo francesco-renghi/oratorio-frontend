@@ -1,0 +1,215 @@
+import { Fragment, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Menu, X, Heart } from "lucide-react";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Logo } from "./Logo";
+import { CAMPINO_NAME } from "@/lib/content";
+import { useGo } from "@/lib/nav";
+
+const LINKS = [
+	["chi-siamo", "Chi siamo"],
+	["attivita", "Attività"],
+	["eventi", "Eventi"],
+	["progetti", "Progetti"],
+	["materiali-scuole", "Materiali Didattici"],
+	["galleria", "Galleria"],
+	["campino", CAMPINO_NAME],
+	["contatti", "Contatti"],
+];
+
+const PROJECT_LINKS = [
+	["libro", "Il Nostro Libro"],
+	["teatro", "Teatro"],
+];
+
+const desktopLinkClass =
+	"group relative px-3.5 py-2 text-sm font-semibold text-[#19191B] whitespace-nowrap";
+const desktopUnderline =
+	"absolute left-3.5 right-3.5 bottom-1 h-[2px] bg-[#D60B52] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 group-data-[state=open]:scale-x-100";
+
+const DesktopProjects = ({ label, go }) => (
+	<DropdownMenu modal={false}>
+		<DropdownMenuTrigger asChild>
+			<button
+				type="button"
+				data-testid="nav-link-progetti"
+				className={`${desktopLinkClass} inline-flex items-center gap-1`}
+			>
+				{label}
+				<ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+				<span className={desktopUnderline} />
+			</button>
+		</DropdownMenuTrigger>
+		<DropdownMenuContent
+			align="start"
+			data-testid="nav-projects-menu"
+			className="min-w-[155px] rounded-2xl border-[#E7E2DA] bg-[#FAF8F5] p-1.5 text-[#19191B]"
+		>
+			{PROJECT_LINKS.map(([id, name]) => (
+				<DropdownMenuItem
+					key={id}
+					data-testid={`nav-link-${id}`}
+					onSelect={() => go(id)}
+					className="cursor-pointer rounded-xl px-3 py-2 font-semibold focus:bg-[#F3EFEA]"
+				>
+					{name}
+				</DropdownMenuItem>
+			))}
+		</DropdownMenuContent>
+	</DropdownMenu>
+);
+
+export const Navbar = () => {
+	const [open, setOpen] = useState(false);
+	const [projectsOpen, setProjectsOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
+	const pendingSection = useRef(null);
+
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 40);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
+
+	const goTo = useGo();
+	const go = (id) => {
+		if (open || pendingSection.current) {
+			pendingSection.current = id;
+			setOpen(false);
+		} else {
+			goTo(id);
+		}
+	};
+
+	const onMenuClosed = () => {
+		setProjectsOpen(false);
+		const id = pendingSection.current;
+		pendingSection.current = null;
+		if (id) goTo(id);
+	};
+
+	return (
+		<header className="site-nav-shell fixed top-0 inset-x-0 z-50 pt-[var(--site-safe-top)]">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none fixed inset-x-0 top-0 h-[var(--site-safe-top)] bg-[#FAF8F5]"
+			/>
+			<div
+				id="site-navbar"
+				className={`transition-[background-color,border-color] duration-500 border-b ${scrolled || open ? "border-[#E7E2DA] bg-[#FAF8F5]/[0.65] backdrop-blur-xl" : "border-transparent"}`}
+			>
+				<div className="mx-auto max-w-[1400px] px-5 md:px-10 h-[var(--site-navbar-row-height)] flex items-center justify-between">
+					<button
+						data-testid="nav-logo"
+						onClick={() => go("top")}
+						aria-label="Torna su"
+					>
+						<Logo />
+					</button>
+					<nav className="hidden xl:flex items-center">
+						{LINKS.map(([id, label]) =>
+							id === "progetti" ? (
+								<DesktopProjects key={id} label={label} go={go} />
+							) : (
+								<button
+									key={id}
+									data-testid={`nav-link-${id}`}
+									onClick={() => go(id)}
+									className={desktopLinkClass}
+								>
+									{label}
+									<span className={desktopUnderline} />
+								</button>
+							),
+						)}
+					</nav>
+					<div className="flex items-center gap-2">
+						<button
+							data-testid="nav-donate-btn"
+							onClick={() => go("sostieni")}
+							className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D60B52] text-white px-5 py-2.5 text-sm font-bold transition-transform duration-300 hover:-translate-y-0.5 active:scale-95"
+						>
+							<Heart className="h-4 w-4" /> Sostienici
+						</button>
+						<button
+							data-testid="nav-mobile-toggle"
+							onClick={() => setOpen((v) => !v)}
+							className="xl:hidden h-11 w-11 grid place-items-center rounded-full border border-[#19191B]"
+							aria-label="Menu"
+							aria-expanded={open}
+							aria-controls="site-mobile-menu"
+						>
+							{open ? (
+								<X className="h-5 w-5" />
+							) : (
+								<Menu className="h-5 w-5" />
+							)}
+						</button>
+					</div>
+				</div>
+			</div>
+			<AnimatePresence onExitComplete={onMenuClosed}>
+				{open && (
+					<motion.nav
+						id="site-mobile-menu"
+						data-testid="nav-mobile-menu"
+						initial={{ height: 0 }}
+						animate={{ height: "auto" }}
+						exit={{ height: 0 }}
+						className="xl:hidden overflow-hidden bg-[#FAF8F5]"
+					>
+						<div
+							className="site-nav-menu-items px-5 pb-8 pt-2 flex flex-col overflow-y-auto"
+							data-lenis-prevent
+						>
+							{[...LINKS, ["sostieni", "Sostienici"]].map(([id, label], i) => {
+								const isProjects = id === "progetti";
+								return (
+									<Fragment key={id}>
+										<button
+											type="button"
+											data-testid={`nav-mobile-link-${id}`}
+											onClick={isProjects ? () => setProjectsOpen((value) => !value) : () => go(id)}
+											aria-expanded={isProjects ? projectsOpen : undefined}
+											aria-controls={isProjects ? "site-mobile-projects" : undefined}
+											className="group text-left font-display text-3xl font-extrabold py-2 border-b border-[#E7E2DA] flex items-baseline gap-3"
+										>
+											<span className="font-mono text-xs text-[#D60B52]">
+												0{i + 1}
+											</span>
+											{label}
+											{isProjects && (
+												<ChevronDown aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 self-center transition-transform group-aria-expanded:rotate-180" />
+											)}
+										</button>
+										{isProjects && (
+											<div id="site-mobile-projects" hidden={!projectsOpen} className="border-b border-[#E7E2DA] py-1 pl-7">
+												{PROJECT_LINKS.map(([projectId, name]) => (
+													<button
+														type="button"
+														key={projectId}
+														data-testid={`nav-mobile-link-${projectId}`}
+														onClick={() => go(projectId)}
+														className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold transition-colors hover:bg-white"
+													>
+														{name}
+													</button>
+												))}
+											</div>
+										)}
+									</Fragment>
+								);
+							})}
+						</div>
+					</motion.nav>
+				)}
+			</AnimatePresence>
+		</header>
+	);
+};
