@@ -70,7 +70,6 @@ export const Footer = () => {
 							["eventi", "Eventi"],
 							["libro", "Il Nostro Libro"],
 							["teatro", "Teatro"],
-							["materiali-scuole", "Materiali Didattici"],
 							["campino", CAMPINO_NAME],
 							["parrocchia", "Parrocchia"],
 							["sostieni", "5×1000"],

@@ -6,7 +6,6 @@ const PAGES = {
 	campino: "/campino",
 	libro: "/libro",
 	teatro: "/teatro",
-	"materiali-scuole": "/materiali-scuole",
 };
 
 export const useGo = () => {
