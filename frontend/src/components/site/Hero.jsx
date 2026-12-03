@@ -133,7 +133,7 @@ export const Hero = () => (
   >
     <div
       aria-hidden
-      className="pointer-events-none absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-[#009FE3]/15 blur-3xl"
+      className="site-hero-glow pointer-events-none absolute rounded-full bg-[#009FE3]/15"
     />
     <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
       <div className="lg:col-span-7">
@@ -148,7 +148,7 @@ export const Hero = () => (
         </motion.p>
         <h1
           data-testid="hero-title"
-          className="mt-6 font-display font-extrabold tracking-[-0.045em] leading-[0.88] text-[17vw] sm:text-[13vw] lg:text-[8.6vw] xl:text-[132px] text-[#19191B]"
+          className="site-hero-title mt-6 font-display font-extrabold tracking-[-0.045em] leading-[0.88] text-[17vw] sm:text-[13vw] lg:text-[8.6vw] xl:text-[132px] text-[#19191B]"
         >
           <Line i={0}>
             <span className="text-[#D60B52]">Per</span>

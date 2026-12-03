@@ -24,7 +24,7 @@ export const EVENTS = [
     slug: "sisognaancora-2026",
     title: "Si Sogna Ancora",
     date: "2026-12-03",
-    time: "16:30",
+    time: "16:00",
     place: "Biblioteca G. Carducci",
     category: "Ragazzi",
     description:
