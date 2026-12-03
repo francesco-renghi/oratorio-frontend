@@ -1,55 +1,104 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Clock, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal, Eyebrow } from "./Reveal";
 import { Zoomable } from "./Editorial";
-import { EVENTS } from "@/data/events";
+import {
+  CALENDAR_PATH,
+  eventPath,
+  filterEventsByCategory,
+  formatEventDate,
+  formatEventWeekday,
+  groupEventsByMonth,
+  toEventDate,
+  upcomingEvents,
+  useTodayInRome,
+} from "@/lib/events";
 
-const SORTED = [...EVENTS].sort((a, b) => a.date.localeCompare(b.date));
 const CATS = ["Tutti", "Ragazzi", "Famiglie", "Feste"];
 const CATEGORY_COLORS = {
   Ragazzi: { color: "#009FE3", badgeText: "#FAF8F5" },
   Famiglie: { color: "#F39200", badgeText: "#FAF8F5" },
   Feste: { color: "#D60B52", badgeText: "#FAF8F5" },
 };
-const toDate = (date) => new Date(`${date}T00:00:00Z`);
-const monthFmt = new Intl.DateTimeFormat("it-IT", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-const dayFmt = new Intl.DateTimeFormat("it-IT", {
-  weekday: "short",
-  timeZone: "UTC",
-});
+export const getEventColors = (category) => CATEGORY_COLORS[category] ?? {
+  color: "#19191B",
+  badgeText: "#19191B",
+};
+
 const shortM = new Intl.DateTimeFormat("it-IT", {
   month: "short",
   timeZone: "UTC",
 });
-const fullDateFmt = new Intl.DateTimeFormat("it-IT", {
-  dateStyle: "full",
-  timeZone: "UTC",
-});
-const romeDateFmt = new Intl.DateTimeFormat("it-IT", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  timeZone: "Europe/Rome",
-});
 
-const dateInRome = (date) => {
-  const parts = Object.fromEntries(
-    romeDateFmt.formatToParts(date).map(({ type, value }) => [type, value]),
+const TodayBadge = () => (
+  <span className="whitespace-nowrap rounded-full bg-[#F39200]/25 px-2 py-0.5 font-mono text-[11px] font-bold text-[#19191B]">
+    Oggi
+  </span>
+);
+
+export const EventMetadata = ({ ev, color, isToday = false }) =>
+  (isToday || ev.time || ev.place) && (
+    <p className={`flex flex-wrap gap-y-1 text-sm font-semibold text-[#19191B] ${
+      isToday ? "items-center gap-x-3" : "gap-x-4"
+    }`}>
+      {isToday && <TodayBadge />}
+      {ev.time && (
+        <span className="flex min-w-0 max-w-full items-start gap-1.5">
+          <Clock
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0"
+            style={{ color }}
+          />
+          <span className="min-w-0">{ev.time}</span>
+        </span>
+      )}
+      {ev.place && (
+        <span className="flex min-w-0 max-w-full items-start gap-1.5">
+          <MapPin
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0"
+            style={{ color }}
+          />
+          <span className="min-w-0">{ev.place}</span>
+        </span>
+      )}
+    </p>
   );
-  return `${parts.year}-${parts.month}-${parts.day}`;
-};
 
-const EventRow = ({ ev, i, isToday }) => {
-  const d = toDate(ev.date);
-  const { color, badgeText } = CATEGORY_COLORS[ev.category] ?? {
-    color: "#19191B",
-    badgeText: "#19191B",
-  };
+export const EventCategoryFilters = ({ category, onChange, compact = false }) => (
+  <div className="flex flex-wrap gap-2" role="group" aria-label="Categorie degli eventi">
+    {CATS.map((name) => {
+      const selected = category === name;
+      const { color } = getEventColors(name);
+      return (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={selected}
+          data-testid={`events-filter-${name.toLowerCase()}`}
+          onClick={() => onChange(name)}
+          className={`rounded-full border-2 border-[#19191B] text-sm font-bold transition-colors duration-300 hover:bg-[#F3EFEA] ${
+            compact ? "min-h-11 px-3 py-1.5 motion-reduce:transition-none" : "px-5 py-2"
+          }`}
+          style={selected ? {
+            backgroundColor: color,
+            borderColor: color,
+            color: name === "Tutti" || name === "Feste" ? "#FFFFFF" : "#19191B",
+          } : undefined}
+        >
+          {name}
+        </button>
+      );
+    })}
+  </div>
+);
+
+export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
+  const d = toEventDate(ev.date);
+  const Heading = detail ? "h1" : "h4";
+  const { color, badgeText } = getEventColors(ev.category);
   return (
     <motion.article
       data-testid={`event-item-${ev.slug}`}
@@ -69,12 +118,12 @@ const EventRow = ({ ev, i, isToday }) => {
     >
       <div className="flex min-w-0 flex-col items-center gap-1 text-center">
         <time dateTime={ev.date} className="block max-w-full break-words">
-          <span className="sr-only">{fullDateFmt.format(d)}</span>
+          <span className="sr-only">{formatEventDate(ev.date)}</span>
           <span
             aria-hidden="true"
             className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
           >
-            {dayFmt.format(d)}
+            {formatEventWeekday(d)}
           </span>
           <span
             aria-hidden="true"
@@ -87,14 +136,10 @@ const EventRow = ({ ev, i, isToday }) => {
             aria-hidden="true"
             className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
           >
-            {shortM.format(d)}
+            {shortM.format(d)}{detail && <span className="block">{d.getUTCFullYear()}</span>}
           </span>
         </time>
-        {isToday && (
-          <span className="whitespace-nowrap rounded-full bg-[#F39200]/25 px-2 py-0.5 font-mono text-[11px] font-bold text-[#19191B]">
-            Oggi
-          </span>
-        )}
+        {isToday && <TodayBadge />}
       </div>
       <div className="min-w-0 space-y-3 break-words">
         <div className="space-y-2">
@@ -104,33 +149,21 @@ const EventRow = ({ ev, i, isToday }) => {
           >
             {ev.category}
           </span>
-          <h3 className="font-display text-2xl md:text-4xl font-extrabold tracking-tight transition-transform duration-500 group-hover:translate-x-2">
-            {ev.title}
-          </h3>
-          {(ev.time || ev.place) && (
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#19191B]">
-              {ev.time && (
-                <span className="flex min-w-0 max-w-full items-start gap-1.5">
-                  <Clock
-                    aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0"
-                    style={{ color }}
-                  />
-                  <span className="min-w-0">{ev.time}</span>
-                </span>
-              )}
-              {ev.place && (
-                <span className="flex min-w-0 max-w-full items-start gap-1.5">
-                  <MapPin
-                    aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0"
-                    style={{ color }}
-                  />
-                  <span className="min-w-0">{ev.place}</span>
-                </span>
-              )}
-            </p>
-          )}
+          <Heading
+            className={`font-display font-extrabold tracking-tight ${
+              detail
+                ? "text-3xl md:text-5xl"
+                : "text-2xl md:text-4xl transition-transform duration-500 group-hover:translate-x-2"
+            }`}
+          >
+            {detail ? ev.title : (
+              <Link to={eventPath(ev.slug)} className="underline-offset-4 hover:underline focus-visible:underline">
+                {ev.title}{" "}
+                <ArrowUpRight aria-hidden="true" className="inline-block h-4 w-4 align-baseline text-[#5A5960]" />
+              </Link>
+            )}
+          </Heading>
+          <EventMetadata ev={ev} color={color} />
         </div>
         {ev.description && (
           <p className="max-w-2xl text-[#5A5960]">{ev.description}</p>
@@ -140,6 +173,7 @@ const EventRow = ({ ev, i, isToday }) => {
             Ingresso libero
           </p>
         )}
+        {children}
       </div>
       {ev.poster && (
         <div className="col-span-2 mx-auto w-full max-w-[184px] pb-3 pr-3 md:col-span-1">
@@ -159,29 +193,36 @@ const EventRow = ({ ev, i, isToday }) => {
   );
 };
 
+const EventList = ({ events, today, emptyMessage }) => {
+  const grouped = groupEventsByMonth(events);
+
+  return (
+    <div className="space-y-12" data-testid="events-list">
+      {events.length === 0 && <p className="text-[#5A5960]">{emptyMessage}</p>}
+      {Object.entries(grouped).map(([month, list]) => (
+        <div key={month}>
+          <h3 className="sticky top-[var(--site-navbar-height)] z-10 bg-[#FAF8F5] py-3 font-mono text-xs uppercase tracking-[0.3em] font-bold text-[#19191B] border-b-2 border-[#19191B]">
+            {month}
+          </h3>
+          {list.map((ev, i) => (
+            <EventRow
+              key={ev.slug}
+              ev={ev}
+              i={i}
+              isToday={ev.date === today}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 export const Events = () => {
   const [cat, setCat] = useState("Tutti");
-  const [today, setToday] = useState(() => dateInRome(new Date()));
-
-  useEffect(() => {
-    let timer;
-    const updateToday = () => {
-      const now = new Date();
-      setToday(dateInRome(now));
-      timer = window.setTimeout(updateToday, 60_000 - (now.getTime() % 60_000));
-    };
-    updateToday();
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const grouped = useMemo(() => {
-    const list = SORTED.filter((e) => cat === "Tutti" || e.category === cat);
-    return list.reduce((acc, e) => {
-      const k = monthFmt.format(toDate(e.date));
-      (acc[k] = acc[k] || []).push(e);
-      return acc;
-    }, {});
-  }, [cat]);
+  const today = useTodayInRome();
+  const scheduled = upcomingEvents(today);
+  const filtered = filterEventsByCategory(scheduled, cat);
 
   return (
     <section
@@ -204,38 +245,22 @@ export const Events = () => {
               </h2>
             </Reveal>
           </div>
-          <div className="flex flex-wrap gap-2" role="tablist">
-            {CATS.map((c) => (
-              <button
-                key={c}
-                data-testid={`events-filter-${c.toLowerCase()}`}
-                onClick={() => setCat(c)}
-                className={`rounded-full border-2 px-5 py-2 text-sm font-bold transition-colors duration-300 ${cat === c ? "bg-[#19191B] border-[#19191B] text-white" : "border-[#19191B] hover:bg-[#F3EFEA]"}`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+          <EventCategoryFilters category={cat} onChange={setCat} />
         </div>
-        <div className="mt-14" data-testid="events-list">
-          {Object.keys(grouped).length === 0 && (
-            <p className="text-[#5A5960]">Nessun evento in questa categoria.</p>
-          )}
-          {Object.entries(grouped).map(([month, list]) => (
-            <div key={month} className="mb-12">
-              <h3 className="sticky top-[var(--site-navbar-height)] z-10 bg-[#FAF8F5] py-3 font-mono text-xs uppercase tracking-[0.3em] font-bold text-[#19191B] border-b-2 border-[#19191B]">
-                {month}
-              </h3>
-              {list.map((ev, i) => (
-                <EventRow
-                  key={ev.slug}
-                  ev={ev}
-                  i={i}
-                  isToday={ev.date === today}
-                />
-              ))}
-            </div>
-          ))}
+        <div className="mt-14">
+          <EventList
+            events={filtered}
+            today={today}
+            emptyMessage={scheduled.length ? "Nessun evento in questa categoria." : "Nessun evento in programma."}
+          />
+        </div>
+        <div className="mt-8">
+          <Link
+            to={CALENDAR_PATH}
+            className="inline-flex items-center gap-2 rounded-full bg-[#19191B] px-5 py-3 text-sm font-bold text-white hover:bg-[#D60B52] transition-colors"
+          >
+            Vedi il calendario completo <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

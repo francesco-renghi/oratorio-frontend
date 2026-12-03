@@ -28,7 +28,7 @@ export const EVENTS = [
     place: "Biblioteca G. Carducci",
     category: "Ragazzi",
     description:
-      "Presentazione del libro «A Città di Castello... Si sogna ancora, nonostante tutto» scritto dal Club della Lettura dell’Università della Terza Età di Città di Castello. Il ricavato verrà devoluto all’Oratorio PerDiQua.",
+      "Presentazione del libro «A Città di Castello... Si sogna ancora, nonostante tutto» scritto dal Club della Lettura dell’Università delle Tre Età di Città di Castello. Il ricavato verrà devoluto all’Oratorio PerDiQua.",
     freeEntry: true,
     poster: "img/eventi/si-sogna-ancora.webp",
     posterAlt:
