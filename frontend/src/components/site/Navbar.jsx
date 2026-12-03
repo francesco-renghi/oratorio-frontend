@@ -67,10 +67,15 @@ export const Navbar = () => {
 	const [open, setOpen] = useState(false);
 	const [projectsOpen, setProjectsOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
+	const [phoneScrolled, setPhoneScrolled] = useState(false);
 	const pendingSection = useRef(null);
 
 	useEffect(() => {
-		const onScroll = () => setScrolled(window.scrollY > 40);
+		const onScroll = () => {
+			const { scrollY } = window;
+			setScrolled(scrollY > 40);
+			setPhoneScrolled(scrollY > 8);
+		};
 		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
@@ -94,10 +99,13 @@ export const Navbar = () => {
 	};
 
 	return (
-		<header className="site-nav-shell fixed top-0 inset-x-0 z-50 pt-[var(--site-safe-top)]">
+		<header
+			className="site-nav-shell fixed top-0 inset-x-0 z-50 pt-[var(--site-safe-top)]"
+			data-phone-solid={phoneScrolled || open}
+		>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none fixed inset-x-0 top-0 h-[var(--site-safe-top)] bg-[#FAF8F5]"
+				className="site-nav-safe-area pointer-events-none fixed inset-x-0 top-0 h-[var(--site-safe-top)] bg-[#FAF8F5]"
 			/>
 			<div
 				id="site-navbar"
@@ -161,7 +169,7 @@ export const Navbar = () => {
 						initial={{ height: 0 }}
 						animate={{ height: "auto" }}
 						exit={{ height: 0 }}
-						className="xl:hidden overflow-hidden bg-[#FAF8F5]"
+						className="xl:hidden overflow-hidden"
 					>
 						<div
 							className="site-nav-menu-items px-5 pb-8 pt-2 flex flex-col overflow-y-auto"
@@ -195,7 +203,7 @@ export const Navbar = () => {
 														key={projectId}
 														data-testid={`nav-mobile-link-${projectId}`}
 														onClick={() => go(projectId)}
-														className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold transition-colors hover:bg-white"
+												className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold transition-colors hover:bg-[#F3EFEA]"
 													>
 														{name}
 													</button>
