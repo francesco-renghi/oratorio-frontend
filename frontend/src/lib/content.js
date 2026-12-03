@@ -1,169 +1,168 @@
 const u = (id) =>
-	`https://images.unsplash.com/${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1400`;
+  `https://images.unsplash.com/${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1400`;
 
 export const IMG = {
-	hero: u("photo-1533222481259-ce20eda1e20b"),
-	parachute: u("photo-1606092195730-5d7b9af1efc5"),
-	community: u("photo-1622659097509-4d56de14539e"),
-	sports: u("photo-1604651684549-962bd68d7c5c"),
-	creative: u("photo-1767330855651-238523c49601"),
-	territory: u("photo-1609881142770-5ee704f50b6a"),
-	kids: u("photo-1609422644211-a85c36ee36a7"),
-	music: u("photo-1563902315161-7d8184684f79"),
-	field: u("photo-1516283250450-174387a1af6b"),
-	volunteers: u("photo-1758599669406-d5179ccefcb9"),
+  hero: u("photo-1533222481259-ce20eda1e20b"),
+  parachute: u("photo-1606092195730-5d7b9af1efc5"),
+  community: u("photo-1622659097509-4d56de14539e"),
+  sports: u("photo-1604651684549-962bd68d7c5c"),
+  creative: u("photo-1767330855651-238523c49601"),
+  territory: u("photo-1609881142770-5ee704f50b6a"),
+  kids: u("photo-1609422644211-a85c36ee36a7"),
+  music: u("photo-1563902315161-7d8184684f79"),
+  field: u("photo-1516283250450-174387a1af6b"),
+  volunteers: u("photo-1758599669406-d5179ccefcb9"),
 };
 
 export const CAMPINO_NAME = "CampinoPDQ";
 
 export const ACTIVITIES = [
-	{
-		key: "doposcuola",
-		title: "Doposcuola",
-		tag: "Infanzia, Primaria e Medie",
-		text: "Compiti insieme e svago, con calma e un sorriso.",
-		img: IMG.creative,
-		color: "#009FE3",
-		span: "md:col-span-7 md:row-span-2",
-	},
-	{
-		key: "estate",
-		title: "Grest",
-		tag: "3–6 e 6–14 anni · giugno/luglio/agosto",
-		text: "Settimane di giochi, gite e tantissimi laboratori. Il cuore dell'estate a Cerbara.",
-		img: IMG.parachute,
-		color: "#D60B52",
-		span: "md:col-span-5",
-	},
-	{
-		key: "sport",
-		title: "Sport & Tornei",
-		tag: CAMPINO_NAME,
-		text: "Calcetto, pallavolo, pallacanestro giochi di squadra dove vince chi partecipa. PRESTO IN ARRIVO!",
-		img: IMG.kids,
-		color: "#F39200",
-		span: "md:col-span-5",
-	},
-	{
-		key: "laboratori",
-		title: "Laboratori creativi",
-		tag: "Teatro · musica · arte",
-		text: "Mani in pasta, voce e fantasia: ognuno trova il suo talento.",
-		img: IMG.music,
-		color: "#F39200",
-		span: "md:col-span-4",
-	},
-	{
-		key: "giovani",
-		title: "Spazio Giovani",
-		tag: "Adolescenti",
-		text: "Un luogo dove stare, parlare, crescere e diventare animatori.",
-		img: IMG.community,
-		color: "#D60B52",
-		span: "md:col-span-4",
-	},
-	{
-		key: "famiglie",
-		title: "Feste di comunità",
-		tag: "Per tutte le età",
-		text: "Il paese si ritrova PerDiQua!",
-		img: IMG.volunteers,
-		color: "#009FE3",
-		span: "md:col-span-4",
-	},
+  {
+    key: "doposcuola",
+    title: "Doposcuola",
+    tag: "Infanzia, Primaria e Medie",
+    text: "Compiti insieme e svago, con calma e un sorriso.",
+    img: IMG.creative,
+    color: "#009FE3",
+    span: "md:col-span-7 md:row-span-2",
+  },
+  {
+    key: "estate",
+    title: "Grest",
+    tag: "3–14 anni · giugno/luglio/agosto",
+    text: "Settimane di giochi, gite e tantissimi laboratori. Il cuore dell’estate a Cerbara.",
+    img: IMG.parachute,
+    color: "#D60B52",
+    span: "md:col-span-5",
+  },
+  {
+    key: "sport",
+    title: "Sport & Tornei",
+    tag: CAMPINO_NAME,
+    text: "Calcetto, pallavolo, pallacanestro e giochi di squadra dove vince chi partecipa. PRESTO IN ARRIVO IL NUOVO CAMPO MULTISPORT!",
+    img: IMG.kids,
+    color: "#F39200",
+    span: "md:col-span-5",
+  },
+  {
+    key: "laboratori",
+    title: "Laboratori creativi",
+    tag: "Teatro · musica · arte",
+    text: "Mani in pasta, voce e fantasia: ognuno trova il suo talento.",
+    img: IMG.music,
+    color: "#F39200",
+    span: "md:col-span-4",
+  },
+  {
+    key: "giovani",
+    title: "Spazio Giovani",
+    tag: "Adolescenti",
+    text: "Un luogo dove stare, parlare, crescere e diventare animatori.",
+    img: IMG.community,
+    color: "#D60B52",
+    span: "md:col-span-4",
+  },
+  {
+    key: "famiglie",
+    title: "Feste di comunità",
+    tag: "Per tutte le età",
+    text: "Il paese si ritrova PerDiQua!",
+    img: IMG.volunteers,
+    color: "#009FE3",
+    span: "md:col-span-4",
+  },
 ];
 
 export const GALLERY = [
-	{
-		src: IMG.hero,
-		alt: "Ragazzi che giocano all'aperto",
-		cls: "md:col-span-2 md:row-span-2",
-	},
-	{ src: IMG.territory, alt: "Colline dell'Alta Valle del Tevere", cls: "" },
-	{ src: IMG.sports, alt: "Bambini durante un'attività sportiva", cls: "" },
-	{
-		src: IMG.creative,
-		alt: "Laboratorio creativo con volontari",
-		cls: "md:col-span-2",
-	},
-	{ src: IMG.music, alt: "Festa con musica e mani alzate", cls: "" },
-	{
-		src: IMG.parachute,
-		alt: "Gioco del paracadute colorato",
-		cls: "md:col-span-2",
-	},
-	{ src: IMG.volunteers, alt: "Gruppo di volontari", cls: "" },
+  {
+    src: IMG.hero,
+    alt: "Ragazzi che giocano all’aperto",
+    cls: "md:col-span-2 md:row-span-2",
+  },
+  { src: IMG.territory, alt: "Colline dell’Alta Valle del Tevere", cls: "" },
+  { src: IMG.sports, alt: "Bambini durante un’attività sportiva", cls: "" },
+  {
+    src: IMG.creative,
+    alt: "Laboratorio creativo con volontari",
+    cls: "md:col-span-2",
+  },
+  { src: IMG.music, alt: "Festa con musica e mani alzate", cls: "" },
+  {
+    src: IMG.parachute,
+    alt: "Gioco del paracadute colorato",
+    cls: "md:col-span-2",
+  },
+  { src: IMG.volunteers, alt: "Gruppo di volontari", cls: "" },
 ];
 
-// DATI DELL'ASSOCIAZIONE
+// DATI DELL’ASSOCIAZIONE
 export const ORG = {
-	cf: "90029390540",
-	iban: "IT42 K034 4021 6000 0000 8165 400",
-	phone: "+39 333 237 8994",
-	phoneHref: "tel:+393332378994",
-	address:
-		"Via Maria Mattia Pierini 5, Cerbara · 06012 Città di Castello (PG)",
-	mapsUrl: "https://maps.app.goo.gl/XGEV78pYy32RMj9Z6",
-	runts: "8053",
+  cf: "90029390540",
+  iban: "IT42 K034 4021 6000 0000 8165 400",
+  phone: "+39 333 237 8994",
+  phoneHref: "tel:+393332378994",
+  address: "Via Maria Mattia Pierini 5, Cerbara · 06012 Città di Castello (PG)",
+  mapsUrl: "https://maps.app.goo.gl/XGEV78pYy32RMj9Z6",
+  runts: "8053",
 };
 
-// PAGINE SOCIAL DELL'ORATORIO
+// PAGINE SOCIAL DELL’ORATORIO
 export const SOCIAL = [
-	{
-		key: "facebook",
-		label: "Facebook",
-		url: "https://www.facebook.com/oratorioperdiqua/",
-	},
-	{
-		key: "instagram",
-		label: "Instagram",
-		url: "https://www.instagram.com/oratorioperdiqua_odv/",
-	},
-	{
-		key: "youtube",
-		label: "YouTube",
-		url: "https://www.youtube.com/@oratorioperdiqua2537",
-	},
+  {
+    key: "facebook",
+    label: "Facebook",
+    url: "https://www.facebook.com/oratorioperdiqua/",
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    url: "https://www.instagram.com/oratorioperdiqua_odv/",
+  },
+  {
+    key: "youtube",
+    label: "YouTube",
+    url: "https://www.youtube.com/@oratorioperdiqua2537",
+  },
 ];
 
 // PARROCCHIA DI CERBARA
 //   text   breve testo di presentazione
 //   links  collegamenti (sito, pagina social, orari): { label: "Sito della Parrocchia", url: "https://..." }
 export const PARISH = {
-	text: "L'Oratorio PerDiQua cresce accanto alla Parrocchia di Cerbara e ne condivide la vita di comunità.",
-	links: [],
+  text: "L’Oratorio PerDiQua cresce accanto alla Parrocchia di Cerbara e ne condivide la vita di comunità.",
+  links: [],
 };
 
 // Percorso di un file salvato in frontend/public (es. "img/libro/copertina.jpg").
 export const asset = (path) =>
-	path ? `${process.env.PUBLIC_URL}/${path}` : "";
+  path ? `${process.env.PUBLIC_URL}/${path}` : "";
 
 // MODULO CONTATTI
-//   email            casella dell'Oratorio: se compilata, sul sito compare come link email cliccabile.
+//   email            casella dell’Oratorio: se compilata, sul sito compare come link email cliccabile.
 //   formEndpoint     indirizzo del servizio esterno che recapita i messaggi. Finché è vuoto il modulo resta disattivato.
 //   formExtraFields  campi fissi richiesti dal servizio scelto (es. la chiave pubblica del modulo).
 export const CONTACT = {
-	email: "oratorioperdiqua@gmail.com",
-	formEndpoint: "https://formspree.io/f/xyewrjlr",
-	formExtraFields: {},
+  email: "oratorioperdiqua@gmail.com",
+  formEndpoint: "https://formspree.io/f/xyewrjlr",
+  formExtraFields: {},
 };
 
 export const scrollToId = (id, { immediate = false } = {}) => {
-	const el = document.getElementById(id);
-	if (!el) return;
-	let top = 0;
-	if (id !== "top") {
-		const navbar = document.getElementById("site-navbar");
-		const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0;
-		const start = el.querySelector("[data-scroll-start]");
-		const sectionPadding = start
-			? 0
-			: Number.parseFloat(getComputedStyle(el).paddingTop);
-		const sectionTop =
-			(start ?? el).getBoundingClientRect().top + sectionPadding;
-		top = window.scrollY + sectionTop - navbarBottom - 12;
-	}
+  const el = document.getElementById(id);
+  if (!el) return;
+  let top = 0;
+  if (id !== "top") {
+    const navbar = document.getElementById("site-navbar");
+    const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0;
+    const start = el.querySelector("[data-scroll-start]");
+    const sectionPadding = start
+      ? 0
+      : Number.parseFloat(getComputedStyle(el).paddingTop);
+    const sectionTop =
+      (start ?? el).getBoundingClientRect().top + sectionPadding;
+    top = window.scrollY + sectionTop - navbarBottom - 12;
+  }
 
-	if (window.__lenis) window.__lenis.scrollTo(top, { immediate });
-	else window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
+  if (window.__lenis) window.__lenis.scrollTo(top, { immediate });
+  else window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
 };
