@@ -10,35 +10,35 @@ import EXCERPT_PAGES from "./estrattoLibro.json";
 //   cover     copertina del libro (mostrata nella pagina e nel richiamo in homepage)
 //   storia    «La storia»: un elenco di paragrafi, ognuno tra virgolette e seguito da una virgola
 //   progetto  «Il progetto»: come sopra
-//   gallery   illustrazioni e mockup: { src: "img/libro/tavola-1.jpg", alt: "Descrizione dell'immagine" },
+//   gallery   illustrazioni e mockup: { src: "img/libro/tavola-1.jpg", alt: "Descrizione dell’immagine" },
 
 export const LIBRO = {
-	title: "Il Giorno dopo Oggi",
-	author: "Francesco Falomi",
-	tagline: "Il nostro primo libro!",
-	teaser: "Il nostro primo libro!",
-	email: "ilgiornodopooggi@gmail.com",
-	instagram: "https://www.instagram.com/ilgiornodopooggi/",
-	cover: "img/libro/copertina.webp",
-	coverSize: { width: 1000, height: 1513 },
-	coverShadowColor: "#39275B",
-	coverPanels: {
-		front: "img/libro/copertina-fronte.webp",
-		spine: "img/libro/copertina-dorso.webp",
-		back: "img/libro/copertina-retro.webp",
-		frontFlap: "img/libro/copertina-aletta-anteriore.webp",
-		backFlap: "img/libro/copertina-aletta-posteriore.webp",
-	},
-	excerpt: EXCERPT_PAGES,
-	storia: [
-		"Nel villaggio di Cobea, i Cobin vivono all'interno di campanule lilla immersi in una quiete ordinata ma distante. Ognuno custodisce la propria pianta, il proprio silenzio e il proprio piccolo spazio, dimenticando a poco a poco la fatica e la bellezza dell'incontro, fino a rendere quasi estranea persino la promessa del «domani».",
-		"Accanto a loro veglia Vidron, l'anziano saggio dal fiore sbiadito, mentre il Grande Albero di Ginkgo resta il luogo dove i giovani gnomi provano ancora a stare insieme. Quando il piccolo e curioso Tomlip inizia a scoprire ciò che si muove oltre le abitudini del villaggio, l'equilibrio apparente della valle viene messo alla prova.",
-		"Il Giorno dopo Oggi è un racconto che intreccia natura, memoria e comunità per chiedersi cosa significhi davvero tornare a fiorire insieme.",
-	],
-	progetto: [
-		"Questo libro nasce da un viaggio. Non dallo spettacolo del Re Leone in sé, ma da tutto ciò che è accaduto intorno alla sua creazione, dopo la scomparsa di Virginia: i giorni vissuti uno accanto all'altro, e la scoperta di qualcosa di straordinario che cresceva piano, un giorno dopo l'altro.",
-		"Tutto si raccoglie in due parole semplici, quelle con cui ci si saluta la sera: «a domani».",
-		"Il Giorno dopo Oggi racconta proprio questo passaggio: il momento in cui l'io è diventato noi.",
-	],
-	gallery: [],
+  title: "Il Giorno dopo Oggi",
+  author: "Francesco Falomi",
+  tagline: "Il nostro primo libro!",
+  teaser: "Il nostro primo libro!",
+  email: "ilgiornodopooggi@gmail.com",
+  instagram: "https://www.instagram.com/ilgiornodopooggi/",
+  cover: "img/libro/copertina.webp",
+  coverSize: { width: 1000, height: 1513 },
+  coverShadowColor: "#39275B",
+  coverPanels: {
+    front: "img/libro/copertina-fronte.webp",
+    spine: "img/libro/copertina-dorso.webp",
+    back: "img/libro/copertina-retro.webp",
+    frontFlap: "img/libro/copertina-aletta-anteriore.webp",
+    backFlap: "img/libro/copertina-aletta-posteriore.webp",
+  },
+  excerpt: EXCERPT_PAGES,
+  storia: [
+    "Nel villaggio di Cobea, i Cobin vivono all’interno di campanule lilla immersi in una quiete ordinata ma distante. Ognuno custodisce la propria pianta, il proprio silenzio e il proprio piccolo spazio, dimenticando a poco a poco la fatica e la bellezza dell’incontro, fino a rendere quasi estranea persino la promessa del «domani».",
+    "Accanto a loro veglia Vidron, l’anziano saggio dal fiore sbiadito, mentre il Grande Albero di Ginkgo resta il luogo dove i giovani gnomi provano ancora a stare insieme. Quando il piccolo e curioso Tomlip inizia a scoprire ciò che si muove oltre le abitudini del villaggio, l’equilibrio apparente della valle viene messo alla prova.",
+    "Il Giorno dopo Oggi è un racconto che intreccia natura, memoria e comunità per chiedersi cosa significhi davvero tornare a fiorire insieme.",
+  ],
+  progetto: [
+    "Questo libro nasce da un viaggio. Non dallo spettacolo del Re Leone in sé, ma da tutto ciò che è accaduto intorno alla sua creazione, dopo la scomparsa di Virginia: i giorni vissuti uno accanto all’altro, e la scoperta di qualcosa di straordinario che cresceva piano, un giorno dopo l’altro.",
+    "Tutto si raccoglie in due parole semplici, quelle con cui ci si saluta la sera: «a domani».",
+    "Il Giorno dopo Oggi racconta proprio questo passaggio: il momento in cui l’io è diventato noi.",
+  ],
+  gallery: [],
 };
