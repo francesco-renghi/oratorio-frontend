@@ -23,10 +23,12 @@
 //   gallery   foto: { src: "img/teatro/foto-1.jpg", alt: "Descrizione della foto" }
 //             thumbnail è il percorso facoltativo di una miniatura; src si apre nel visualizzatore.
 //             width e height indicano le dimensioni in pixel della miniatura (o di src, se usata nella griglia).
-//             caption è la didascalia visiva; layout indica le celle occupate nella griglia a mosaico.
+//             layout indica le celle occupate nella griglia a mosaico.
 //   galleryVisible impostalo a false per conservare i dati senza mostrare la galleria
 //   galleryTitle titolo facoltativo della galleria
 //   galleryMosaic impostalo a true per usare la griglia fotografica della homepage
+//   galleryRowBreaks indici delle foto che aprono una nuova riga a larghezze proporzionali
+//   galleryColor colore facoltativo per l’accento del titolo e dell’etichetta della galleria
 //   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
 //   videos    video: { title: "Titolo del video", url: "https://..." }
 
@@ -42,6 +44,12 @@ export const PRODUCTIONS = [
     slug: "un-viaggio-perdiqua",
     title: "Un Viaggio PerDiQua",
     titleAccent: "PerDiQua",
+    galleryEyebrow: "Galleria",
+    galleryTitle: "Lo spettacolo in immagini",
+    galleryTitleAccent: "in immagini",
+    galleryMosaic: true,
+    galleryRowBreaks: [2, 5, 7, 10, 12, 14, 16, 19, 21],
+    galleryColor: "#71BEC8",
     color: "#246C79",
     homePosterColor: "#B92425",
     image: "img/teatro/un-viaggio-perdiqua.webp",
@@ -85,7 +93,169 @@ export const PRODUCTIONS = [
       },
     ],
     groups: [{ title: "Le persone", people: [] }],
-    gallery: [],
+    gallery: [
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0131.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0131-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Bambini e ragazzi in maglietta bianca con i personaggi dello spettacolo, schierati davanti al sipario rosso.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0064.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0064-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Dante, in mantello rosso e corona d’alloro, si rivolge a tre interpreti in costumi da animali davanti al fondale della selva.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0138.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0138-mini.webp",
+        width: 500,
+        height: 840,
+        alt: "Un giovane in abito scuro legge da un leggio coperto di stoffa rossa e decorato con rami verdi.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0096.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0096-mini.webp",
+        width: 840,
+        height: 784,
+        alt: "Dante, inginocchiato con le mani alzate, guarda un personaggio in tunica bianca con corona dorata.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0707.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0707-mini.webp",
+        width: 587,
+        height: 840,
+        alt: "Dante, di profilo con il mantello rosso e la corona d’alloro, tiene un libro davanti al sipario.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0164.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0164-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Fiamme di carta circondano la porta di scena, accanto al cartello «Lasciate ogne speranza voi ch’intrate».",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0227.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0227-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Bambini e ragazzi alzano le braccia insieme davanti alla vela di scena, illuminati di rosso.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0193.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0193-mini.webp",
+        width: 561,
+        height: 840,
+        alt: "Un personaggio con lunghi capelli bianchi impugna un remo tra le fiamme di carta, sotto la luce rossa.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0313.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0313-mini.webp",
+        width: 840,
+        height: 619,
+        alt: "Un’interprete in abito chiaro con collare dorato e diadema a forma di serpente recita davanti alle rocce di scena.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0265.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0265-mini.webp",
+        width: 560,
+        height: 840,
+        alt: "Due interpreti in abiti d’epoca si prendono per mano tra la foschia e le luci rosse di scena.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0332.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0332-mini.webp",
+        width: 840,
+        height: 708,
+        alt: "Due interpreti in tunica sono in piedi tra le rocce di scena, davanti a un fondale con bagliori di lava.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0405.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0405-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Bambini e ragazzi cantano davanti al sipario rosso, con le magliette illustrate dello spettacolo.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0421.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0421-mini.webp",
+        width: 840,
+        height: 646,
+        alt: "Dante si inginocchia accanto a un ulivo di scena fra due personaggi in veste chiara, uno dei quali regge un bastone.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0454.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0454-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "I bambini avanzano sul palco sollevando un piede, con Dante e altri due personaggi in costume alle loro spalle.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0489.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0489-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Accanto all’ulivo, Dante si volta verso un personaggio che avanza curvo sotto un masso di scena.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0545.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0545-mini.webp",
+        width: 840,
+        height: 692,
+        alt: "Tra fiori colorati e rocce azzurre, un’interprete in bianco tende una conchiglia verso Dante inginocchiato.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0501.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0501-mini.webp",
+        width: 583,
+        height: 840,
+        alt: "Una figura in veste bianca regge un bastone ornato di fiori dall’alto delle rocce mentre Dante passa in primo piano.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0621.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0621-mini.webp",
+        width: 840,
+        height: 692,
+        alt: "Una figura con il mantello verde avvicina un piccolo fiore azzurro alla spalla di Dante, accanto a una scala decorata.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0674.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0674-mini.webp",
+        width: 664,
+        height: 840,
+        alt: "Un interprete con un bastone dorato guarda una figura in mantello viola sulle rocce azzurre, tra fiori e ghirlande.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0579.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0579-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Due interpreti in abito rosso e bianco uniscono le mani sopra la testa di una figura con corona d’alloro, fra i fiori di scena.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0622.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0622-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Dante guarda tre figure in costume in cima alla scenografia azzurra, sotto ghirlande di fiori.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0701.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0701-mini.webp",
+        width: 840,
+        height: 560,
+        alt: "Il coro dei bambini e dei ragazzi canta in fila davanti al sipario rosso, ai microfoni sul bordo del palco.",
+      },
+      {
+        src: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0559.webp",
+        thumbnail: "img/teatro/un-viaggio-perdiqua/galleria/dsc-0559-mini.webp",
+        width: 840,
+        height: 520,
+        alt: "Vista dalla platea di bambini e ragazzi che alzano le braccia nella scenografia con ghirlande, fiori e rocce azzurre.",
+      },
+    ],
     videos: [],
   },
   {
@@ -93,8 +263,10 @@ export const PRODUCTIONS = [
     title: "Re Leone – Lei Vive in Noi",
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
-    editorialColor: "#A45700",
+    // editorialColor: "#A45700",
+    galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
+    galleryTitleAccent: "in immagini",
     galleryMosaic: true,
     galleryAlbum: {
       label: "Guarda tutte le foto",
@@ -181,7 +353,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/26-ottobre-47.webp",
         thumbnail: "img/teatro/re-leone/galleria/26-ottobre-47-mini.webp",
-        caption: "Il battesimo alla Rupe dei Re",
         layout: "sm:col-span-2",
         width: 720,
         height: 449,
@@ -190,7 +361,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-81.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-81-mini.webp",
-        caption: "Tra l’erba alta",
         layout: "md:row-span-2",
         width: 428,
         height: 720,
@@ -199,7 +369,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-67.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-67-mini.webp",
-        caption: "Gnu",
         width: 720,
         height: 480,
         alt: "Una giovane interprete in costume di perline manovra un grande uccello dal becco arancione.",
@@ -207,7 +376,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-174.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-174-mini.webp",
-        caption: "One by One",
         layout: "md:row-span-2",
         width: 480,
         height: 720,
@@ -216,7 +384,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-8.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-8-mini.webp",
-        caption: "Scar & Zazu",
         width: 720,
         height: 538,
         alt: "Un leone dalla criniera appuntita si china verso il pupazzo di un uccello dal becco arancione.",
@@ -224,7 +391,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-107.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-107-mini.webp",
-        caption: "Mano nella mano",
         layout: "md:row-span-2",
         width: 542,
         height: 720,
@@ -233,7 +399,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/26-ottobre-229.webp",
         thumbnail: "img/teatro/re-leone/galleria/26-ottobre-229-mini.webp",
-        caption: "Rafiki",
         layout: "md:col-span-2",
         width: 720,
         height: 460,
@@ -242,7 +407,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-82.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-82-mini.webp",
-        caption: "Il canto di Mufasa",
         width: 643,
         height: 720,
         alt: "Un interprete con una maschera da leone e un costume dorato canta tra i fili d’erba della scenografia.",
@@ -250,7 +414,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-79.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-79-mini.webp",
-        caption: "Guardando le iene",
         width: 720,
         height: 480,
         alt: "Una giovane interprete con un fiore dipinto sulla guancia si sporge da una roccia di scena.",
@@ -258,7 +421,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/26-ottobre-292.webp",
         thumbnail: "img/teatro/re-leone/galleria/26-ottobre-292-mini.webp",
-        caption: "Le iene",
         width: 720,
         height: 543,
         alt: "In una scena in bianco e nero, tre iene in costume si chinano attorno a un personaggio a terra.",
@@ -266,7 +428,6 @@ export const PRODUCTIONS = [
       {
         src: "img/teatro/re-leone/galleria/22-marzo-193.webp",
         thumbnail: "img/teatro/re-leone/galleria/22-marzo-193-mini.webp",
-        caption: "Grazie Virgi",
         width: 720,
         height: 564,
         alt: "Tre persone mostrano sul palco lo striscione azzurro «Grazie Virgi» dell’A.I.P.D. Perugia.",
