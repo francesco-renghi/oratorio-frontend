@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import {
 	Dialog,
-	DialogContent,
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { PageDialogContent, controlFocus } from "./InternalPage";
 import { asset } from "@/lib/content";
 import "./book-preview.css";
 
@@ -15,7 +15,7 @@ const VIEWS = [
 ];
 
 const controlClass =
-	"rounded-full border-2 border-[#19191B] px-4 py-2 text-sm font-bold transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39275B]";
+	`inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#19191B] px-4 py-2 text-center text-sm font-bold transition-colors hover:bg-white motion-reduce:transition-none ${controlFocus} focus-visible:outline-[#39275B]`;
 
 function FlapDetails({ panels }) {
 	return (
@@ -25,7 +25,7 @@ function FlapDetails({ panels }) {
 					Ingrandisci le alette
 				</button>
 			</DialogTrigger>
-			<DialogContent
+			<PageDialogContent
 				aria-describedby={undefined}
 				className="max-w-3xl grid-cols-1 overflow-hidden rounded-3xl bg-[#FAF8F5] p-0"
 			>
@@ -54,7 +54,7 @@ function FlapDetails({ panels }) {
 						))}
 					</div>
 				</div>
-			</DialogContent>
+			</PageDialogContent>
 		</Dialog>
 	);
 }

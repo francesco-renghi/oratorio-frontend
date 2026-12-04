@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, CalendarDays, ChevronDown, Copy, History, MessageCircle, Share2 } from "lucide-react";
+import { CalendarDays, ChevronDown, Copy, History, MessageCircle, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   EventCategoryFilters,
@@ -8,7 +8,7 @@ import {
   EventRow,
   getEventColors,
 } from "@/components/site/Events";
-import { Eyebrow } from "@/components/site/Reveal";
+import { PageBackLink, PageHeading, PageReveal, controlFocus, pageContainer, pageTitle, pageTop } from "@/components/site/InternalPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
@@ -30,9 +30,8 @@ const views = [
   { value: "in-programma", label: "In programma", icon: CalendarDays, empty: "Nessun evento in programma." },
   { value: "passati", label: "Passati", icon: History, empty: "Nessun evento passato." },
 ];
-const pageClass = "mx-auto px-5 pt-36 pb-24 md:px-10 md:pt-44 md:pb-36";
 const tabClass = "relative min-h-11 gap-2 rounded-full px-3 py-2 font-bold transition-colors duration-200 hover:text-[#19191B] data-[state=active]:bg-transparent data-[state=active]:text-[#19191B] data-[state=active]:shadow-none motion-reduce:transition-none sm:px-4";
-const outlineButtonClass = "min-h-11 items-center gap-2 rounded-full border border-[#19191B] px-4 py-2 text-sm font-bold transition-colors hover:bg-[#F3EFEA]";
+const outlineButtonClass = `min-h-11 items-center gap-2 rounded-full border-2 border-[#19191B] px-4 py-2 text-sm font-bold transition-colors hover:bg-[#F3EFEA] motion-reduce:transition-none ${controlFocus}`;
 
 const AgendaRow = ({ event, today }) => {
   const [pressed, setPressed] = useState(false);
@@ -70,6 +69,7 @@ const AgendaRow = ({ event, today }) => {
         <h3 className="font-display text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
           {event.title}
         </h3>
+        <span className="sr-only">{event.category}</span>
         <EventMetadata ev={event} color={color} isToday={event.date === today} />
       </div>
       {event.poster && (
@@ -104,7 +104,7 @@ const Agenda = ({ events, today, emptyMessage, expandable = false }) => (
 
       return expandable ? (
         <details key={month} open={index === 0} className="group rounded-lg border border-[#E7E2DA]">
-          <summary className="min-h-11 cursor-pointer list-none rounded-lg bg-[#F3EFEA] px-3 py-3 transition-colors hover:bg-[#E7E2DA] group-open:rounded-b-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+          <summary className={`min-h-11 cursor-pointer list-none rounded-lg bg-[#F3EFEA] px-3 py-3 transition-colors hover:bg-[#E7E2DA] group-open:rounded-b-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden ${controlFocus}`}>
             <h2 className="flex items-center justify-between gap-3 font-mono text-xs font-bold uppercase tracking-[0.25em]">
               {month}
               <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
@@ -140,23 +140,19 @@ export const Calendario = () => {
   const year = archivedByYear.has(selectedYear) ? selectedYear : years[0];
 
   return (
-    <section className={`${pageClass} max-w-[1040px]`} data-testid="calendar-page">
-      <header className="flex flex-col items-start gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <Eyebrow color="#F39200">Calendario</Eyebrow>
-          <h1 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
-            Calendario <span className="font-serif italic font-normal text-[#F39200]">degli eventi.</span>
-          </h1>
-        </div>
-        <Link
+    <section className={`mx-auto w-full max-w-[1040px] px-5 pb-24 md:px-10 md:pb-36 ${pageTop}`} data-testid="calendar-page">
+      <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <PageHeading eyebrow="Calendario" color="#F39200">
+          Calendario <span className="font-serif italic font-normal text-[#F39200]">degli eventi.</span>
+        </PageHeading>
+        <PageBackLink
           to="/"
           state={{ scrollTo: "eventi" }}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#5A5960] underline underline-offset-4 transition-colors hover:text-[#19191B]"
+          className="underline"
         >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
           Torna agli eventi in homepage
-        </Link>
-      </header>
+        </PageBackLink>
+      </div>
       <Tabs
         className="mt-8 [overflow-anchor:none]"
         value={active}
@@ -191,7 +187,7 @@ export const Calendario = () => {
                   <select
                     value={year}
                     onChange={(event) => setSelectedYear(event.target.value)}
-                    className="min-h-11 cursor-pointer rounded-full border border-[#E7E2DA] bg-white px-3 text-base font-semibold text-[#19191B]"
+                    className={`min-h-11 cursor-pointer rounded-full border border-[#E7E2DA] bg-white px-3 text-base font-semibold text-[#19191B] ${controlFocus}`}
                   >
                     {years.map((option) => <option key={option} value={option}>{option}</option>)}
                   </select>
@@ -293,19 +289,20 @@ export const EventDetail = () => {
   const event = EVENTS.find((item) => item.slug === slug);
 
   return (
-    <section className={`${pageClass} max-w-[1400px]`} data-testid="event-detail">
-      <Link
+    <section className={`${pageContainer} ${pageTop} pb-24 md:pb-36`} data-testid="event-detail">
+      <PageBackLink
         to={event && event.date < today ? PAST_EVENTS_PATH : CALENDAR_PATH}
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#5A5960] hover:text-[#19191B]"
       >
-        <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Calendario
-      </Link>
+        Calendario
+      </PageBackLink>
       {event ? (
-        <EventRow key={event.slug} ev={event} isToday={event.date === today} detail>
-          <EventSharing event={event} />
-        </EventRow>
+        <PageReveal key={event.slug} y={16}>
+          <EventRow ev={event} isToday={event.date === today} detail>
+            <EventSharing event={event} />
+          </EventRow>
+        </PageReveal>
       ) : (
-        <h1 className="mt-6 font-display text-4xl font-extrabold">Evento non trovato</h1>
+        <h1 className={`mt-6 ${pageTitle}`}>Evento non trovato</h1>
       )}
     </section>
   );

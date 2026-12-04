@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.5c6a1807.css",
-    "main.js": "./static/js/main.7a54b422.js",
+    "main.css": "./static/css/main.c1f5e440.css",
+    "main.js": "./static/js/main.31019e00.js",
     "static/media/bricolage-grotesque-latin-wght-normal.woff2": "./static/media/bricolage-grotesque-latin-wght-normal.33dc50de61baed86588e.woff2",
     "static/media/jetbrains-mono-latin-700-normal.woff": "./static/media/jetbrains-mono-latin-700-normal.910bb30c8bd5964b3635.woff",
     "static/media/jetbrains-mono-latin-400-normal.woff": "./static/media/jetbrains-mono-latin-400-normal.1fef352a4021940e309a.woff",
@@ -50,11 +50,11 @@
     "static/media/jetbrains-mono-cyrillic-ext-400-normal.woff2": "./static/media/jetbrains-mono-cyrillic-ext-400-normal.7347c7bfed47f1ef0b25.woff2",
     "static/media/jetbrains-mono-cyrillic-ext-700-normal.woff2": "./static/media/jetbrains-mono-cyrillic-ext-700-normal.5ec92f9402c68a8c4489.woff2",
     "index.html": "./index.html",
-    "main.5c6a1807.css.map": "./static/css/main.5c6a1807.css.map",
-    "main.7a54b422.js.map": "./static/js/main.7a54b422.js.map"
+    "main.c1f5e440.css.map": "./static/css/main.c1f5e440.css.map",
+    "main.31019e00.js.map": "./static/js/main.31019e00.js.map"
   },
   "entrypoints": [
-    "static/css/main.5c6a1807.css",
-    "static/js/main.7a54b422.js"
+    "static/css/main.c1f5e440.css",
+    "static/js/main.31019e00.js"
   ]
 }

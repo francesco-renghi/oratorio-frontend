@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal, Eyebrow } from "./Reveal";
 import { Zoomable } from "./Editorial";
+import { controlFocus, pageLead, pageTitle } from "./InternalPage";
 import {
   CALENDAR_PATH,
   eventPath,
@@ -80,7 +81,7 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
           data-testid={`events-filter-${name.toLowerCase()}`}
           onClick={() => onChange(name)}
           className={`rounded-full border-2 border-[#19191B] text-sm font-bold transition-colors duration-300 hover:bg-[#F3EFEA] ${
-            compact ? "min-h-11 px-3 py-1.5 motion-reduce:transition-none" : "px-5 py-2"
+            compact ? `min-h-11 px-3 py-1.5 motion-reduce:transition-none ${controlFocus}` : "px-5 py-2"
           }`}
           style={selected ? {
             backgroundColor: color,
@@ -98,63 +99,74 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
 export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
   const d = toEventDate(ev.date);
   const Heading = detail ? "h1" : "h4";
+  const Article = detail ? "article" : motion.article;
   const { color, badgeText } = getEventColors(ev.category);
+  const date = (
+    <div className={detail
+      ? "flex min-w-0 flex-wrap items-center gap-2"
+      : "flex min-w-0 flex-col items-center gap-1 text-center"}>
+      <time
+        dateTime={ev.date}
+        className={detail
+          ? "flex w-fit max-w-full flex-wrap items-baseline gap-x-2 gap-y-1 rounded-lg px-3 py-2"
+          : "block max-w-full break-words"}
+        style={detail ? { backgroundColor: `${color}1A` } : undefined}
+      >
+        <span className="sr-only">{formatEventDate(ev.date)}</span>
+        <span
+          aria-hidden="true"
+          className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
+        >
+          {formatEventWeekday(d)}
+        </span>
+        <span
+          aria-hidden="true"
+          className={detail
+            ? "block font-display text-3xl font-extrabold leading-none tracking-tighter"
+            : "block font-display text-5xl font-extrabold leading-none tracking-tighter md:text-7xl"}
+          style={detail ? undefined : { color }}
+        >
+          {d.getUTCDate()}
+        </span>
+        <span
+          aria-hidden="true"
+          className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
+        >
+          {shortM.format(d)}{detail && <span className="ml-1">{d.getUTCFullYear()}</span>}
+        </span>
+      </time>
+      {isToday && <TodayBadge />}
+    </div>
+  );
   return (
-    <motion.article
+    <Article
       data-testid={`event-item-${ev.slug}`}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{
-        duration: 0.7,
-        delay: Math.min(i, 4) * 0.06,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className={`group grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-4 gap-y-6 border-b border-[#E7E2DA] px-2 py-6 transition-colors duration-500 hover:bg-white md:gap-x-8 md:px-4 md:py-7 ${
-        ev.poster
-          ? "md:grid-cols-[120px_minmax(0,1fr)_184px]"
-          : "md:grid-cols-[120px_minmax(0,1fr)]"
-      }`}
+      {...(!detail && {
+        initial: { opacity: 0, y: 30 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.1 },
+        transition: { duration: 0.7, delay: Math.min(i, 4) * 0.06, ease: [0.16, 1, 0.3, 1] },
+      })}
+      className={detail
+        ? "mt-5 grid items-center gap-10 lg:grid-cols-12 lg:gap-12"
+        : `group grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-4 gap-y-6 border-b border-[#E7E2DA] px-2 py-6 transition-colors duration-500 hover:bg-white md:gap-x-8 md:px-4 md:py-7 ${
+          ev.poster ? "md:grid-cols-[120px_minmax(0,1fr)_184px]" : "md:grid-cols-[120px_minmax(0,1fr)]"
+        }`}
     >
-      <div className="flex min-w-0 flex-col items-center gap-1 text-center">
-        <time dateTime={ev.date} className="block max-w-full break-words">
-          <span className="sr-only">{formatEventDate(ev.date)}</span>
-          <span
-            aria-hidden="true"
-            className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
-          >
-            {formatEventWeekday(d)}
-          </span>
-          <span
-            aria-hidden="true"
-            className="block font-display text-5xl font-extrabold leading-none tracking-tighter md:text-7xl"
-            style={{ color }}
-          >
-            {d.getUTCDate()}
-          </span>
-          <span
-            aria-hidden="true"
-            className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]"
-          >
-            {shortM.format(d)}{detail && <span className="block">{d.getUTCFullYear()}</span>}
-          </span>
-        </time>
-        {isToday && <TodayBadge />}
-      </div>
-      <div className="min-w-0 space-y-3 break-words">
-        <div className="space-y-2">
+      {!detail && date}
+      <div className={detail
+        ? `min-w-0 space-y-5 break-words ${ev.poster ? "lg:col-span-7" : "lg:col-span-9"}`
+        : "min-w-0 space-y-3 break-words"}>
+        <div className={detail ? "space-y-4" : "space-y-2"}>
           <span
             className="inline-block rounded-full px-3 py-1 text-[11px] font-mono uppercase tracking-[0.15em] font-bold"
-            style={{ backgroundColor: `${color}`, color: badgeText }}
+            style={{ backgroundColor: color, color: detail && ev.category !== "Feste" ? "#19191B" : badgeText }}
           >
             {ev.category}
           </span>
           <Heading
-            className={`font-display font-extrabold tracking-tight ${
-              detail
-                ? "text-3xl md:text-5xl"
-                : "text-2xl md:text-4xl transition-transform duration-500 group-hover:translate-x-2"
-            }`}
+            className={detail ? pageTitle
+              : "font-display font-extrabold tracking-tight text-2xl md:text-4xl transition-transform duration-500 group-hover:translate-x-2"}
           >
             {detail ? ev.title : (
               <Link to={eventPath(ev.slug)} className="underline-offset-4 hover:underline focus-visible:underline">
@@ -163,10 +175,11 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
               </Link>
             )}
           </Heading>
+          {detail && date}
           <EventMetadata ev={ev} color={color} />
         </div>
         {ev.description && (
-          <p className="max-w-2xl text-[#5A5960]">{ev.description}</p>
+          <p className={detail ? pageLead : "max-w-2xl text-[#5A5960]"}>{ev.description}</p>
         )}
         {ev.freeEntry && (
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5A5960]">
@@ -176,20 +189,23 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
         {children}
       </div>
       {ev.poster && (
-        <div className="col-span-2 mx-auto w-full max-w-[184px] pb-3 pr-3 md:col-span-1">
+        <div className={detail
+          ? "mx-auto w-full max-w-[332px] pr-3 lg:col-span-5"
+          : "col-span-2 mx-auto w-full max-w-[184px] pb-3 pr-3 md:col-span-1"}>
           <Zoomable
+            internal={detail}
             src={ev.poster}
             width={ev.posterSize?.width}
             height={ev.posterSize?.height}
             loading="lazy"
             alt={ev.posterAlt || `Locandina di ${ev.title}`}
             color={color}
-            shadowOffset={5}
+            shadowOffset={detail ? 12 : 5}
             testid={`event-poster-${ev.slug}`}
           />
         </div>
       )}
-    </motion.article>
+    </Article>
   );
 };
 

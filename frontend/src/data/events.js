@@ -21,6 +21,21 @@ import { CAMPINO_NAME } from "@/lib/content";
 
 export const EVENTS = [
   {
+    slug: "mostrareleone-2026",
+    title: 'Mostra Scenografica: "Re Leone - Lei Vive in Noi"',
+    date: "2026-05-23",
+    time: "10:00",
+    place: "Palazzo del Podestà",
+    category: "Feste",
+    description:
+      'Apertura ufficiale della mostra dedicata alle scenografie, costumi e maschere del musical "Re Leone - Lei Vive in Noi"',
+    freeEntry: true,
+    poster: "img/eventi/mostra-re-leone.webp",
+    posterAlt:
+      "Locandina della mostra scenografica Re Leone – Lei Vive in Noi, al Palazzo del Podestà dal 23 maggio al 2 giugno 2026",
+    posterSize: { width: 1273, height: 1800 },
+  },
+  {
     slug: "sisognaancora-2026",
     title: "Si Sogna Ancora",
     date: "2026-12-03",

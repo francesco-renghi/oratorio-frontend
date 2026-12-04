@@ -1,5 +1,5 @@
 import { MapPin } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { PageReveal, pageContainer, sectionTitle } from "./InternalPage";
 
 const monthFormat = new Intl.DateTimeFormat("it-IT", {
 	month: "long",
@@ -80,21 +80,23 @@ export function ProductionDates({ performances = [], color }) {
 			data-testid="production-dates"
 			className="border-t border-[#E7E2DA] py-14 md:py-20"
 		>
-			<div className="mx-auto max-w-[1400px] px-5 md:px-10">
-				<Reveal>
+			<div className={`${pageContainer}${singleDate ? " grid gap-8 lg:grid-cols-12" : ""}`}>
+				<PageReveal className={singleDate ? "lg:col-span-4" : undefined}>
 					<h2
 						id="production-dates-title"
-						className="font-display text-3xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-4xl lg:text-center lg:text-5xl"
+						className={sectionTitle}
 					>
 						{singleDate ? "Data dello spettacolo" : "Date degli spettacoli"}
 					</h2>
-				</Reveal>
-				<ul className="mt-9 flex flex-wrap justify-center gap-6">
+				</PageReveal>
+				<ul className={singleDate ? "lg:col-span-7 lg:col-start-6" : "mt-9 flex flex-wrap gap-6"}>
 					{performances.map((group) => (
-						<li key={group.dates[0]} className="w-full min-w-0 max-w-md sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-							<Reveal className="h-full" y={20}>
+						<li key={group.dates[0]} className={singleDate
+							? "w-full max-w-md"
+							: "w-full min-w-0 max-w-md sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"}>
+							<PageReveal className="h-full" y={20}>
 								<Ticket group={group} color={color} />
-							</Reveal>
+							</PageReveal>
 						</li>
 					))}
 				</ul>
