@@ -1,10 +1,11 @@
 import { useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { PageDialogContent, controlFocus } from "./InternalPage";
 import { asset } from "@/lib/content";
 
 const buttonClass =
-	"inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[#19191B] px-3 py-2 text-sm font-bold transition-colors hover:bg-[#39275B] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#39275B] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#19191B]";
+	`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[#19191B] px-3 py-2 text-sm font-bold transition-colors hover:bg-[#39275B] hover:text-white motion-reduce:transition-none ${controlFocus} focus-visible:outline-[#39275B] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#19191B]`;
 
 export default function BookReader({ pages }) {
 	const [index, setIndex] = useState(0);
@@ -58,12 +59,12 @@ export default function BookReader({ pages }) {
 				<button
 					type="button"
 					data-testid="libro-estratto-trigger"
-					className="mt-6 rounded-full border-2 border-[#19191B] px-6 py-3 font-bold transition-colors hover:bg-[#39275B] hover:text-white"
+					className={`mt-6 ${buttonClass} px-6 py-2.5 text-base`}
 				>
 					Leggi un estratto
 				</button>
 			</DialogTrigger>
-			<DialogContent
+			<PageDialogContent
 				data-testid="libro-estratto"
 				aria-describedby={undefined}
 				onOpenAutoFocus={(event) => {
@@ -99,7 +100,7 @@ export default function BookReader({ pages }) {
 							id={selectId}
 							value={index}
 							onChange={(event) => changePage(Number(event.target.value))}
-							className="max-w-full rounded-xl border border-[#19191B] bg-white px-2 py-2 font-mono text-sm text-[#19191B]"
+							className={`min-h-11 max-w-full rounded-xl border border-[#19191B] bg-white px-2 py-2 font-mono text-sm text-[#19191B] ${controlFocus}`}
 						>
 							{pages.map((item, position) => (
 								<option key={position} value={position}>
@@ -157,13 +158,13 @@ export default function BookReader({ pages }) {
 						onPointerDown={swipeStart}
 						onPointerUp={swipeEnd}
 						onPointerCancel={() => { swipe.current = null; }}
-						className={
+						className={`${controlFocus} ${
 							isZoomed
 								? "min-h-0 min-w-0 overflow-auto overscroll-contain rounded-lg bg-white"
 								: showsText
 									? "min-h-0 min-w-0 touch-pan-y overflow-y-auto overscroll-contain rounded-lg bg-white"
 									: "min-h-0 min-w-0 touch-pan-y overflow-hidden rounded-lg bg-[#E7E2DA]"
-						}
+						}`}
 					>
 						{showsText ? (
 							<div className="mx-auto max-w-2xl space-y-4 px-5 py-6 text-base leading-relaxed sm:px-10 sm:text-lg">
@@ -185,7 +186,7 @@ export default function BookReader({ pages }) {
 						)}
 					</div>
 				</div>
-			</DialogContent>
+			</PageDialogContent>
 		</Dialog>
 	);
 }

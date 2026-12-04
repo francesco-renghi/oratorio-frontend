@@ -8,16 +8,26 @@
 //
 //   slug      nome breve unico per l’indirizzo, senza spazi né accenti
 //   title     titolo
+//   titleAccent parte finale del titolo da mostrare in corsivo nell’intestazione
 //   color     colore del contorno della scheda (codice colore, es. "#F39200")
+//   editorialColor colore facoltativo per l’accento del titolo e le etichette
 //   image     locandina: mostrata intera nella scheda e ingrandibile nella pagina
 //   summary   due o tre righe tratte dalla sinossi, mostrate nella scheda e in cima alla pagina
 //   email     casella dedicata allo spettacolo, oppure ""
 //   instagram pagina Instagram dello spettacolo, oppure ""
 //   link      collegamento esterno: { label: "Testo del pulsante", url: "https://..." } oppure null
 //   performances gruppi di date dello stesso mese e luogo: { dates: ["2026-03-21"], venue: "Teatro", city: "Citta" }
-//   sections  capitoli di testo; ognuno può avere anche list: ["voce", ...] e stats: [{ value: "7", label: "Repliche" }]: { title: "Titolo", paragraphs: ["Primo paragrafo.", "Secondo paragrafo."] }
+//   sections  capitoli di testo: { eyebrow: "Etichetta", title: "Titolo", paragraphs: ["Primo paragrafo."] }
+//             possono includere list: ["voce", ...] e stats: [{ value: "7", label: "Repliche" }].
 //   groups    elenchi di persone: { title: "Cast", people: [{ name: "Nome Cognome", role: "Ruolo" }] }
 //   gallery   foto: { src: "img/teatro/foto-1.jpg", alt: "Descrizione della foto" }
+//             thumbnail è il percorso facoltativo di una miniatura; src si apre nel visualizzatore.
+//             width e height indicano le dimensioni in pixel della miniatura (o di src, se usata nella griglia).
+//             caption è la didascalia visiva; layout indica le celle occupate nella griglia a mosaico.
+//   galleryVisible impostalo a false per conservare i dati senza mostrare la galleria
+//   galleryTitle titolo facoltativo della galleria
+//   galleryMosaic impostalo a true per usare la griglia fotografica della homepage
+//   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
 //   videos    video: { title: "Titolo del video", url: "https://..." }
 
 export const TEATRO_INTRO = [
@@ -31,6 +41,7 @@ export const PRODUCTIONS = [
   {
     slug: "un-viaggio-perdiqua",
     title: "Un Viaggio PerDiQua",
+    titleAccent: "PerDiQua",
     color: "#246C79",
     homePosterColor: "#B92425",
     image: "img/teatro/un-viaggio-perdiqua.webp",
@@ -43,6 +54,7 @@ export const PRODUCTIONS = [
     performances: [{ dates: ["2023-03-25"] }],
     sections: [
       {
+        eyebrow: "In scena",
         title: "La trama",
         paragraphs: [
           "Lo spettacolo ripercorre il viaggio di Dante attraverso i tre regni dell’Oltretomba: Inferno, Purgatorio e Paradiso. La rappresentazione affronta l’universalità della natura umana, le sue debolezze, i vizi, i peccati e le virtù, attraverso il capolavoro dantesco.",
@@ -50,6 +62,7 @@ export const PRODUCTIONS = [
         ],
       },
       {
+        eyebrow: "Dietro le quinte",
         title: "La nascita del progetto",
         paragraphs: [
           "Il progetto è nato circa quattro mesi prima della rappresentazione, dalla volontà dei giovani volontari dell’Oratorio di realizzare uno spettacolo teatrale.",
@@ -64,9 +77,10 @@ export const PRODUCTIONS = [
         ],
       },
       {
+        eyebrow: "Cerbara",
         title: "Il coinvolgimento della comunità",
         paragraphs: [
-          "Anche numerose attività economiche della frazione di Cerbara hanno contribuito alla realizzazione dello spettacolo.",
+          "Numerose attività economiche della frazione di Cerbara hanno contribuito alla realizzazione dello spettacolo.",
         ],
       },
     ],
@@ -77,7 +91,15 @@ export const PRODUCTIONS = [
   {
     slug: "re-leone",
     title: "Re Leone – Lei Vive in Noi",
+    titleAccent: "Lei Vive in Noi",
     color: "#F39200",
+    editorialColor: "#A45700",
+    galleryTitle: "Lo spettacolo in immagini",
+    galleryMosaic: true,
+    galleryAlbum: {
+      label: "Guarda tutte le foto",
+      url: "https://photos.app.goo.gl/WWffJ2tWPj8mTJGQ6",
+    },
     image: "img/teatro/re-leone.webp",
     posterSize: { width: 1100, height: 1556 },
     summary:
@@ -107,6 +129,7 @@ export const PRODUCTIONS = [
     ],
     sections: [
       {
+        eyebrow: "Dietro le quinte",
         title: "La nascita del progetto",
         paragraphs: [
           "Il progetto nasce nei primi mesi del 2024 da un’idea di Francesco Falomi e Virginia Berliocchi, responsabili dell’Oratorio PerDiQua di Cerbara.",
@@ -116,7 +139,8 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        title: "La trama dello spettacolo",
+        eyebrow: "In scena",
+        title: "La trama",
         paragraphs: [
           "Liberamente ispirato al musical The Lion King di Broadway, lo spettacolo, articolato in due atti, racconta il viaggio di Simba, giovane leone destinato a diventare re.",
           "In seguito alla morte del padre Mufasa e all’inganno dello zio Scar, Simba abbandona la propria terra. Durante il suo esilio, grazie all’amicizia di Timon e Pumbaa, intraprende un percorso di crescita e riscoperta di sé stesso. L’incontro con Nala e la guida spirituale di Rafiki lo conducono ad affrontare il proprio passato, riconoscere le proprie responsabilità e riconquistare il suo posto nel cerchio della vita.",
@@ -124,6 +148,7 @@ export const PRODUCTIONS = [
         ],
       },
       {
+        eyebrow: "Chi ha partecipato",
         title: "Un progetto di comunità e volontariato",
         paragraphs: [
           "L’aspetto distintivo dello spettacolo è la sua dimensione collettiva. Non soltanto una compagnia teatrale, ma una comunità che si è ritrovata attorno a un progetto condiviso.",
@@ -140,7 +165,8 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        title: "Il significato del progetto",
+        eyebrow: "Lei Vive in Noi",
+        title: "Il significato",
         paragraphs: [
           "Il valore dello spettacolo risiede nella capacità di trasformare un’esperienza dolorosa in un percorso collettivo di crescita, bellezza e rinascita.",
           "Il cerchio della vita, tema centrale della vicenda di Simba, diventa anche la metafora del percorso vissuto dalla comunità di Cerbara. Il ricordo di Virginia continua attraverso l’impegno concreto delle persone, le relazioni nate durante la preparazione dello spettacolo e la volontà di costruire qualcosa insieme.",
@@ -151,7 +177,101 @@ export const PRODUCTIONS = [
       { title: "Cast", people: [] },
       { title: "Crediti", people: [] },
     ],
-    gallery: [],
+    gallery: [
+      {
+        src: "img/teatro/re-leone/galleria/26-ottobre-47.webp",
+        thumbnail: "img/teatro/re-leone/galleria/26-ottobre-47-mini.webp",
+        caption: "Il battesimo alla Rupe dei Re",
+        layout: "sm:col-span-2",
+        width: 720,
+        height: 449,
+        alt: "Gli animali della savana si radunano attorno alla rupe dove viene presentato il cucciolo di leone.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-81.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-81-mini.webp",
+        caption: "Tra l’erba alta",
+        layout: "md:row-span-2",
+        width: 428,
+        height: 720,
+        alt: "Un interprete con una maschera da leone alza la mano accanto a un giovane in costume giallo.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-67.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-67-mini.webp",
+        caption: "Gnu",
+        width: 720,
+        height: 480,
+        alt: "Una giovane interprete in costume di perline manovra un grande uccello dal becco arancione.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-174.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-174-mini.webp",
+        caption: "One by One",
+        layout: "md:row-span-2",
+        width: 480,
+        height: 720,
+        alt: "Un percussionista in costume verde suona un tamburo davanti al fondale blu.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-8.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-8-mini.webp",
+        caption: "Scar & Zazu",
+        width: 720,
+        height: 538,
+        alt: "Un leone dalla criniera appuntita si china verso il pupazzo di un uccello dal becco arancione.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-107.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-107-mini.webp",
+        caption: "Mano nella mano",
+        layout: "md:row-span-2",
+        width: 542,
+        height: 720,
+        alt: "Due interpreti con maschere da leone si tengono per mano, inginocchiati sul palco.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/26-ottobre-229.webp",
+        thumbnail: "img/teatro/re-leone/galleria/26-ottobre-229-mini.webp",
+        caption: "Rafiki",
+        layout: "md:col-span-2",
+        width: 720,
+        height: 460,
+        alt: "Rafiki, con il viso dipinto e un collare di perline, si china davanti alla sagoma di un albero.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-82.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-82-mini.webp",
+        caption: "Il canto di Mufasa",
+        width: 643,
+        height: 720,
+        alt: "Un interprete con una maschera da leone e un costume dorato canta tra i fili d’erba della scenografia.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-79.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-79-mini.webp",
+        caption: "Guardando le iene",
+        width: 720,
+        height: 480,
+        alt: "Una giovane interprete con un fiore dipinto sulla guancia si sporge da una roccia di scena.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/26-ottobre-292.webp",
+        thumbnail: "img/teatro/re-leone/galleria/26-ottobre-292-mini.webp",
+        caption: "Le iene",
+        width: 720,
+        height: 543,
+        alt: "In una scena in bianco e nero, tre iene in costume si chinano attorno a un personaggio a terra.",
+      },
+      {
+        src: "img/teatro/re-leone/galleria/22-marzo-193.webp",
+        thumbnail: "img/teatro/re-leone/galleria/22-marzo-193-mini.webp",
+        caption: "Grazie Virgi",
+        width: 720,
+        height: 564,
+        alt: "Tre persone mostrano sul palco lo striscione azzurro «Grazie Virgi» dell’A.I.P.D. Perugia.",
+      },
+    ],
     videos: [],
   },
 ];

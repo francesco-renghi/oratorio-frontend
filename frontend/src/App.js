@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
+import { HashRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@fontsource-variable/bricolage-grotesque";
@@ -48,6 +49,11 @@ const Home = () => (
 	</>
 );
 
+const InternalMotion = () => {
+	const reducedMotion = useReducedMotion();
+	return reducedMotion ? <div data-lenis-prevent><Outlet /></div> : <Outlet />;
+};
+
 // A ogni cambio pagina: torna in cima, oppure scorre alla sezione richiesta dal menu.
 const ScrollManager = () => {
 	const { pathname, state, key } = useLocation();
@@ -92,12 +98,14 @@ function App() {
 				<Navbar />
 				<main className="pt-[var(--site-safe-top)]">
 					<Routes>
-						<Route path="/campino" element={<Campino />} />
-						<Route path="/libro" element={<Libro />} />
-						<Route path="/teatro" element={<Teatro />} />
-						<Route path="/teatro/:slug" element={<Produzione />} />
-						<Route path="/eventi" element={<Calendario />} />
-						<Route path="/eventi/:slug" element={<EventDetail />} />
+						<Route element={<InternalMotion />}>
+							<Route path="/campino" element={<Campino />} />
+							<Route path="/libro" element={<Libro />} />
+							<Route path="/teatro" element={<Teatro />} />
+							<Route path="/teatro/:slug" element={<Produzione />} />
+							<Route path="/eventi" element={<Calendario />} />
+							<Route path="/eventi/:slug" element={<EventDetail />} />
+						</Route>
 						<Route path="*" element={<Home />} />
 					</Routes>
 				</main>
