@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { CalendarDays, ChevronDown, Copy, History, MessageCircle, Share2 } from "lucide-react";
+import { CalendarDays, CalendarPlus, ChevronDown, Copy, History, MessageCircle, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   EventCategoryFilters,
@@ -12,6 +12,8 @@ import { PageBackLink, PageHeading, PageReveal, controlFocus, pageContainer, pag
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
+import { downloadEventCalendar } from "@/lib/event-calendar.mjs";
+import { publicEventUrl } from "@/lib/event-links.mjs";
 import {
   CALENDAR_PATH,
   PAST_EVENTS_PATH,
@@ -32,6 +34,17 @@ const views = [
 ];
 const tabClass = "relative min-h-11 gap-2 rounded-full px-3 py-2 font-bold transition-colors duration-200 hover:text-[#19191B] data-[state=active]:bg-transparent data-[state=active]:text-[#19191B] data-[state=active]:shadow-none motion-reduce:transition-none sm:px-4";
 const outlineButtonClass = `min-h-11 items-center gap-2 rounded-full border-2 border-[#19191B] px-4 py-2 text-sm font-bold transition-colors hover:bg-[#F3EFEA] motion-reduce:transition-none ${controlFocus}`;
+
+const CalendarDownload = ({ events, filename, className = "", children }) => (
+  <button
+    type="button"
+    className={`inline-flex text-left ${outlineButtonClass} ${className}`}
+    onClick={() => downloadEventCalendar(events, filename)}
+  >
+    <CalendarPlus aria-hidden="true" className="h-4 w-4 shrink-0" />
+    {children}
+  </button>
+);
 
 const AgendaRow = ({ event, today }) => {
   const [pressed, setPressed] = useState(false);
@@ -181,6 +194,15 @@ export const Calendario = () => {
           const events = archive ? (archivedByYear.get(year) ?? []) : upcomingEvents(today);
           return (
             <TabsContent key={value} value={value} className="mt-7">
+              {!archive && events.length > 0 && (
+                <CalendarDownload
+                  events={events}
+                  filename="perdiqua-eventi-in-programma.ics"
+                  className="mb-4"
+                >
+                  Aggiungi tutti gli eventi in programma
+                </CalendarDownload>
+              )}
               {archive && years.length > 0 && (
                 <label className="mb-4 inline-flex items-center gap-2 text-sm font-bold text-[#5A5960]">
                   Anno
@@ -239,7 +261,7 @@ const copyText = async (text) => {
 };
 
 const EventSharing = ({ event }) => {
-  const url = `https://oratorioperdiqua.it/#${eventPath(event.slug)}`;
+  const url = publicEventUrl(event.slug);
   const text = `${event.title}\n${formatEventDate(event.date)}`;
   const share = { title: event.title, text, url };
   const canShare = typeof navigator.share === "function" &&
@@ -298,6 +320,9 @@ export const EventDetail = () => {
       {event ? (
         <PageReveal key={event.slug} y={16}>
           <EventRow ev={event} isToday={event.date === today} detail>
+            <CalendarDownload events={[event]} filename={`${event.slug}.ics`} className="w-fit">
+              Aggiungi al calendario
+            </CalendarDownload>
             <EventSharing event={event} />
           </EventRow>
         </PageReveal>

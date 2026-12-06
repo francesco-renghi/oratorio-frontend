@@ -1,5 +1,3 @@
-import { CAMPINO_NAME } from "@/lib/content";
-
 // CALENDARIO EVENTI
 // Per aggiungere, modificare o togliere un evento basta cambiare questo elenco.
 // Ogni evento è un blocco tra parentesi graffe { ... } seguito da una virgola.
@@ -7,13 +5,15 @@ import { CAMPINO_NAME } from "@/lib/content";
 //   slug         nome breve unico, senza spazi né accenti (es. "carnevale-2027")
 //   title        titolo mostrato nel calendario
 //   date         data nel formato "AAAA-MM-GG" (es. "2027-02-07")
-//   time         orario nel formato "HH:MM"
+//   time         orario nel formato "HH:MM". Se manca, l’export è giornaliero.
+//   endTime      facoltativo, ora di fine "HH:MM". Se precede time, è del giorno dopo.
 //   place        luogo
 //   category     una tra: "Ragazzi", "Famiglie", "Feste"
 //   description  una o due frasi di descrizione
 //   freeEntry    true per mostrare «Ingresso libero», false per non mostrare nulla
 //   poster       facoltativo, es. "img/eventi/nome-evento.webp" (sotto frontend/public)
 //   posterAlt    facoltativo, breve descrizione della locandina. Se omesso si usa il titolo.
+//   shareImage   facoltativo, immagine per la condivisione al posto della locandina
 //   posterSize   facoltativo, dimensioni del file in pixel: { width: 864, height: 1232 }.
 //                Riserva lo spazio della locandina durante il caricamento.
 //
@@ -61,6 +61,7 @@ export const EVENTS = [
       "Presentazione ufficiale del nostro primo libro che parla proprio della nostra comunità. Il passaggio dall’IO al NOI...",
     freeEntry: true,
     poster: "img/eventi/il-giorno-dopo-oggi.webp",
+    shareImage: "img/eventi/il-giorno-dopo-oggi-condivisione.jpg",
     posterAlt: "Copertina di Il Giorno dopo Oggi, con foglie gialle di ginkgo",
     posterSize: { width: 1058, height: 1600 },
   },

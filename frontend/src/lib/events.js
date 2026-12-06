@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { EVENTS } from "@/data/events";
+import { CALENDAR_PATH } from "./event-links.mjs";
 
-export const CALENDAR_PATH = "/eventi";
+export { CALENDAR_PATH, eventPath } from "./event-links.mjs";
 export const PAST_EVENTS_PATH = `${CALENDAR_PATH}?vista=passati`;
-export const eventPath = (slug) => `${CALENDAR_PATH}/${encodeURIComponent(slug)}`;
 
 const sortedEvents = [...EVENTS].sort((a, b) => a.date.localeCompare(b.date));
 const fullDate = new Intl.DateTimeFormat("it-IT", {
