@@ -13,6 +13,7 @@ import {
   sectionTitle,
 } from "@/components/site/InternalPage";
 import { ProductionDates } from "@/components/site/ProductionDates";
+import { ProductionPhotoCards } from "@/components/site/ProductionPhotoCards";
 import {
   ContactLinks,
   MediaGallery,
@@ -100,6 +101,7 @@ export default function Produzione() {
     Boolean(p.performances?.length) ||
     p.sections.some((s) => s.paragraphs.length) ||
     p.groups.some((g) => g.people.length) ||
+    Boolean(p.photoGroups?.length) ||
     hasGallery ||
     p.videos.length > 0;
 
@@ -206,6 +208,14 @@ export default function Produzione() {
       {p.groups.map((g) => (
         <People key={g.title} group={g} />
       ))}
+      {p.photoGroups?.length > 0 && (
+        <ProductionPhotoCards
+          key={p.slug}
+          groups={p.photoGroups}
+          color={editorialColor}
+          secondaryColor={p.secondaryColor}
+        />
+      )}
       {hasGallery && (
         <MediaGallery
           key={p.slug}

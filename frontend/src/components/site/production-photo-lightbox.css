@@ -1,0 +1,27 @@
+.production-photo-lightbox {
+	--photo-viewer-side: clamp(0.75rem, 1.6vw, 1.5rem);
+	--photo-viewer-left: calc(env(safe-area-inset-left, 0px) + var(--photo-viewer-side));
+	--photo-viewer-right: calc(env(safe-area-inset-right, 0px) + var(--photo-viewer-side));
+	--photo-viewer-top: calc(var(--site-safe-top, 0px) + 0.5rem);
+	--photo-viewer-bottom: calc(var(--site-safe-bottom, 0px) + 0.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.production-photo-lightbox[data-state="open"] {
+		animation: production-photo-enter 180ms ease-out both !important;
+	}
+
+	.production-photo-lightbox[data-state="closed"] {
+		animation: production-photo-exit 140ms ease-in both !important;
+	}
+}
+
+@keyframes production-photo-enter {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes production-photo-exit {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}

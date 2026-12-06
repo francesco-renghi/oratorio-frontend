@@ -46,7 +46,7 @@ export const Zoomable = ({
           type="button"
           data-testid={testid}
           aria-label={`Ingrandisci: ${alt}`}
-          className={`group relative block w-full max-w-[380px] mx-auto cursor-zoom-in${internal ? ` rounded-md ${controlFocus}` : ""}`}
+          className={`group relative block w-full max-w-[380px] mx-auto cursor-pointer${internal ? ` rounded-md ${controlFocus}` : ""}`}
         >
           <img
             src={asset(src)}
@@ -240,7 +240,7 @@ export const MediaGallery = ({
           ? "w-full min-w-0 cursor-pointer focus-visible:outline-[#FAF8F5] sm:flex-[var(--photo-scale)_1_0%]"
           : mosaic
             ? "aspect-[var(--photo-ratio)] cursor-pointer bg-[#2a2a2e] focus-visible:outline-[#FAF8F5] sm:aspect-auto"
-            : "aspect-[4/3] cursor-zoom-in bg-[#19191B] focus-visible:outline-[#19191B]",
+            : "aspect-[4/3] cursor-pointer bg-[#19191B] focus-visible:outline-[#19191B]",
         mosaic && g.layout,
       )}
       style={{

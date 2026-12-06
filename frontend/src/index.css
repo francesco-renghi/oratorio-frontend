@@ -79,6 +79,9 @@ code {
 	body {
 		@apply text-foreground;
 	}
+	button:enabled {
+		cursor: pointer;
+	}
 	::selection {
 		background: #f39200;
 		color: #19191b;

@@ -16,7 +16,7 @@
 	perspective: 850px;
 	touch-action: pan-y;
 	user-select: none;
-	cursor: grab;
+	cursor: pointer;
 }
 
 @supports (width: 1cqw) {
@@ -36,10 +36,6 @@
 
 .book-preview[data-flaps-open="true"] .book-touch-area {
 	width: min(calc(var(--book-width) + var(--book-flap-width)), calc(100% - 1.5rem));
-}
-
-.book-viewport[data-dragging="true"] {
-	cursor: grabbing;
 }
 
 .book-viewport::before {

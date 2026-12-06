@@ -1,3 +1,9 @@
+const reLeonePhoto = (file, alt, crop) => ({
+  src: `img/teatro/re-leone/palco-e-quinte/${file}.webp`,
+  alt,
+  crop,
+});
+
 // TEATRO
 // Ogni spettacolo o progetto è un blocco { ... } dentro PRODUCTIONS.
 // Per aggiungerne uno nuovo: copia un blocco, cambia i valori e scegli uno "slug" unico.
@@ -11,6 +17,7 @@
 //   titleAccent parte finale del titolo da mostrare in corsivo nell’intestazione
 //   color     colore del contorno della scheda (codice colore, es. "#F39200")
 //   editorialColor colore facoltativo per l’accento del titolo e le etichette
+//   secondaryColor colore facoltativo per i titoli dei gruppi fotografici
 //   image     locandina: mostrata intera nella scheda e ingrandibile nella pagina
 //   summary   due o tre righe tratte dalla sinossi, mostrate nella scheda e in cima alla pagina
 //   email     casella dedicata allo spettacolo, oppure ""
@@ -263,6 +270,7 @@ export const PRODUCTIONS = [
     title: "Re Leone – Lei Vive in Noi",
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
+    secondaryColor: "#d0181f",
     // editorialColor: "#A45700",
     galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
@@ -348,6 +356,281 @@ export const PRODUCTIONS = [
     groups: [
       { title: "Cast", people: [] },
       { title: "Crediti", people: [] },
+    ],
+    // scale regola lo zoom di tutte le foto nella card. 1 = nessuno zoom aggiuntivo.
+    // zoomOrigin fissa il punto dello zoom. "center top" tiene fermo il bordo superiore.
+    photoGroups: [
+      {
+        title: "Sul palco",
+        cards: [
+          {
+            title: "Banzai",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "banzai",
+                "Banzai si china sulle zampe di scena, con la maschera da iena e la criniera bruna.",
+                "50% 45%",
+              ),
+            ],
+          },
+          {
+            title: "Ed",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "ed",
+                "Ed si china accanto alla maschera da iena dagli occhi spalancati, in uno scatto in bianco e nero.",
+                "50% 56%",
+              ),
+            ],
+          },
+          {
+            title: "Mufasa",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "mufassa",
+                "Mufasa canta con un pugno alzato, tra l’erba di scena, sotto la maschera dalla criniera dorata.",
+                "55% 50%",
+              ),
+            ],
+          },
+          {
+            title: "Nala",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "nala",
+                "Nala in piedi sul palco con la maschera da leonessa e il corpetto di perline e conchiglie.",
+                "50% 62%",
+              ),
+            ],
+          },
+          {
+            title: "Nala giovane",
+            scale: 1.25,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "nala-giovane",
+                "Nala giovane di profilo, con un fiore dipinto sulla guancia e un corpetto di perline, tiene le redini dello struzzo di scena.",
+                "35% 50%",
+              ),
+            ],
+          },
+          {
+            title: "Pumbaa",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "pumbaa",
+                "Pumbaa avanza sul palco con il grande muso da facocero e le zanne chiare, sotto la luce verde.",
+                "50% 17%",
+              ),
+            ],
+          },
+          {
+            title: "Rafiki",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "rafiki",
+                "Rafiki si china sul palco illuminato di blu, con il viso dipinto e un collare di perline colorate.",
+                "60% 50%",
+              ),
+            ],
+          },
+          {
+            title: "Sarabi",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "sarabi-1",
+                "Sarabi è inginocchiata sul palco, con la maschera da leonessa e il costume ricamato, davanti al fondale blu.",
+                "50% 60%",
+              ),
+              reLeonePhoto(
+                "sarabi-2",
+                "Sarabi sorride sotto una luce arancione, con il costume ricamato e il collare dorato.",
+                "50% 0%",
+              ),
+            ],
+          },
+          {
+            title: "Scar",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "scar",
+                "Scar indossa una maschera da leone con la criniera appuntita, tra luci rosse e blu.",
+                "50% 0%",
+              ),
+            ],
+          },
+          {
+            title: "Shenzi",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "shenzi",
+                "Shenzi avanza curva con la maschera da iena di profilo, tra le grandi ossa della scenografia.",
+                "70% 50%",
+              ),
+            ],
+          },
+          {
+            title: "Simba",
+            scale: 1.15,
+            zoomOrigin: "top",
+            photos: [
+              reLeonePhoto(
+                "simba",
+                "Simba è inginocchiato sul palco con la maschera da leone dalla criniera chiara, davanti al fondale blu.",
+                "50% 50%",
+              ),
+            ],
+          },
+          {
+            title: "Simba giovane",
+            scale: 1,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "simba-piccolo",
+                "Simba da cucciolo, di profilo, incrocia le braccia sul corpetto di perline.",
+                "50% 28%",
+              ),
+            ],
+          },
+          {
+            title: "Timon",
+            scale: 1.25,
+            zoomOrigin: "center",
+            photos: [
+              reLeonePhoto(
+                "timon",
+                "Il pupazzo arancione di Timon è in primo piano, animato da una figura in costume verde.",
+                "50% 60%",
+              ),
+            ],
+          },
+          {
+            title: "Zazu",
+            scale: 1.45,
+            zoomOrigin: "top",
+            photos: [
+              reLeonePhoto(
+                "zazu",
+                "Il pupazzo di Zazu spalanca il becco e apre un’ala rossa e gialla, accanto a una figura in costume blu.",
+                "50% 65%",
+              ),
+            ],
+          },
+          {
+            title: "Ensemble",
+            scale: 1,
+            zoomOrigin: "center",
+            width: "two-columns",
+            ratio: "12 / 7",
+            photos: [
+              reLeonePhoto(
+                "ensemble-1",
+                "L’ensemble attraversa il palco con le grandi maschere degli gnu, attorno a Simba cucciolo.",
+              ),
+              reLeonePhoto(
+                "ensemble-2",
+                "L’ensemble si muove in gruppo nei costumi da iena, davanti al fondale rosso.",
+                "50% 75%",
+              ),
+              reLeonePhoto(
+                "ensemble-3",
+                "L’ensemble danza con gonne di corda e zolle d’erba di scena sollevate sopra la testa.",
+                "50% 65%",
+              ),
+              reLeonePhoto(
+                "ensemble-4",
+                "L’ensemble danza in fila con le maschere da leonessa e i mantelli dorati.",
+                "100% 50%",
+              ),
+            ],
+          },
+          {
+            title: "One by One",
+            scale: 1,
+            zoomOrigin: "center",
+            width: "full",
+            ratio: "1440 / 380",
+            panOnMobile: true,
+            photos: [
+              reLeonePhoto(
+                "onexone",
+                "Il gruppo canta davanti al sipario, con tuniche colorate e microfoni sul palco.",
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        title: "Dietro le quinte",
+        cards: [
+          {
+            title: "Staff",
+            scale: 1,
+            zoomOrigin: "center",
+            width: "half",
+            ratio: "1440 / 962",
+            photos: [
+              reLeonePhoto(
+                "dietro-quinte",
+                "Lo staff con le magliette dell’Oratorio e i pass posa dietro le quinte insieme a Rafiki e Zazu in costume.",
+              ),
+              reLeonePhoto(
+                "staff-2",
+                "Le volontarie dello staff allargano le braccia sul palco, davanti al cast in costume.",
+              ),
+              reLeonePhoto(
+                "staff-3",
+                "Lo staff canta con le braccia alzate, con le maschere dello spettacolo sullo sfondo.",
+              ),
+              reLeonePhoto(
+                "staff-4",
+                "Foto in bianco e nero di due membri dello staff schiena contro schiena tra le ossa di scena.",
+              ),
+              reLeonePhoto(
+                "staff-5",
+                "Tre volontarie dello staff sorridono insieme dietro le quinte.",
+              ),
+            ],
+          },
+          {
+            title: "Service",
+            scale: 1,
+            zoomOrigin: "center",
+            width: "half",
+            ratio: "3 / 2",
+            photos: [
+              reLeonePhoto(
+                "service-1",
+                "Un tecnico del service lavora al mixer, accanto al copione illuminato.",
+              ),
+              reLeonePhoto(
+                "service-2",
+                "Un tecnico del service segue lo spettacolo con la cuffia intercom, in uno scatto in bianco e nero.",
+              ),
+            ],
+          },
+        ],
+      },
     ],
     gallery: [
       {
