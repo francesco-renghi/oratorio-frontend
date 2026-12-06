@@ -14,16 +14,8 @@
 	filter: blur(64px);
 }
 
-.event-native-share {
-	display: none;
-}
-
 @media (max-width: 767px) and (pointer: coarse),
 	(max-width: 1023px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
-	.event-native-share {
-		display: inline-flex;
-	}
-
 	.site-hero-title {
 		position: relative;
 		isolation: isolate;

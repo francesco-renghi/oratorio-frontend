@@ -39,9 +39,9 @@ const TodayBadge = () => (
   </span>
 );
 
-export const EventMetadata = ({ ev, color, isToday = false }) =>
+export const EventMetadata = ({ ev, color, isToday = false, agenda = false }) =>
   (isToday || ev.time || ev.place) && (
-    <p className={`flex flex-wrap gap-y-1 text-sm font-semibold text-[#19191B] ${
+    <p className={`flex flex-wrap gap-y-1 text-sm text-[#19191B] ${agenda ? "font-medium" : "font-semibold"} ${
       isToday ? "items-center gap-x-3" : "gap-x-4"
     }`}>
       {isToday && <TodayBadge />}
@@ -56,7 +56,7 @@ export const EventMetadata = ({ ev, color, isToday = false }) =>
         </span>
       )}
       {ev.place && (
-        <span className="flex min-w-0 max-w-full items-start gap-1.5">
+        <span className={`flex min-w-0 max-w-full items-start gap-1.5 ${agenda ? "basis-full sm:basis-auto" : ""}`}>
           <MapPin
             aria-hidden="true"
             className="mt-0.5 h-4 w-4 shrink-0"
@@ -69,7 +69,7 @@ export const EventMetadata = ({ ev, color, isToday = false }) =>
   );
 
 export const EventCategoryFilters = ({ category, onChange, compact = false }) => (
-  <div className="flex flex-wrap gap-2" role="group" aria-label="Categorie degli eventi">
+  <div className={`flex flex-wrap ${compact ? "w-full justify-center gap-1.5 sm:w-auto sm:justify-start" : "gap-2"}`} role="group" aria-label="Categorie degli eventi">
     {CATS.map((name) => {
       const selected = category === name;
       const { color } = getEventColors(name);
@@ -80,13 +80,13 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
           aria-pressed={selected}
           data-testid={`events-filter-${name.toLowerCase()}`}
           onClick={() => onChange(name)}
-          className={`rounded-full border-2 border-[#19191B] text-sm font-bold transition-colors duration-300 hover:bg-[#F3EFEA] ${
-            compact ? `min-h-11 px-3 py-1.5 motion-reduce:transition-none ${controlFocus}` : "px-5 py-2"
+          className={`rounded-full text-sm font-bold transition-colors duration-300 hover:bg-[#F3EFEA] ${
+            compact ? `min-h-11 min-w-11 border border-[#D3CDC5] px-2.5 py-1.5 motion-reduce:transition-none ${controlFocus}` : "border-2 border-[#19191B] px-5 py-2"
           }`}
           style={selected ? {
-            backgroundColor: color,
-            borderColor: color,
-            color: name === "Tutti" || name === "Feste" ? "#FFFFFF" : "#19191B",
+            backgroundColor: compact ? "#19191B" : color,
+            borderColor: compact ? "#19191B" : color,
+            color: compact || name === "Tutti" || name === "Feste" ? "#FFFFFF" : "#19191B",
           } : undefined}
         >
           {name}

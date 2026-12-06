@@ -1,6 +1,16 @@
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { CalendarDays, CalendarPlus, ChevronDown, Copy, History, MessageCircle, Share2 } from "lucide-react";
+import {
+  CalendarDays,
+  CalendarPlus,
+  ChevronDown,
+  ChevronRight,
+  Copy,
+  History,
+  MessageCircle,
+  Share2,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   EventCategoryFilters,
@@ -8,7 +18,22 @@ import {
   EventRow,
   getEventColors,
 } from "@/components/site/Events";
-import { PageBackLink, PageHeading, PageReveal, controlFocus, pageContainer, pageTitle, pageTop } from "@/components/site/InternalPage";
+import {
+  PageBackLink,
+  PageHeading,
+  PageReveal,
+  controlFocus,
+  outlineAction,
+  pageContainer,
+  pageTitle,
+  pageTop,
+} from "@/components/site/InternalPage";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
@@ -29,20 +54,36 @@ import {
 } from "@/lib/events";
 
 const views = [
-  { value: "in-programma", label: "In programma", icon: CalendarDays, empty: "Nessun evento in programma." },
-  { value: "passati", label: "Passati", icon: History, empty: "Nessun evento passato." },
+  {
+    value: "in-programma",
+    label: "In programma",
+    icon: CalendarDays,
+    empty: "Nessun evento in programma.",
+  },
+  {
+    value: "passati",
+    label: "Passati",
+    icon: History,
+    empty: "Nessun evento passato.",
+  },
 ];
-const tabClass = "relative min-h-11 gap-2 rounded-full px-3 py-2 font-bold transition-colors duration-200 hover:text-[#19191B] data-[state=active]:bg-transparent data-[state=active]:text-[#19191B] data-[state=active]:shadow-none motion-reduce:transition-none sm:px-4";
-const outlineButtonClass = `min-h-11 items-center gap-2 rounded-full border-2 border-[#19191B] px-4 py-2 text-sm font-bold transition-colors hover:bg-[#F3EFEA] motion-reduce:transition-none ${controlFocus}`;
+const tabClass =
+  "relative min-h-11 gap-2 rounded-full px-3 py-2 font-bold transition-colors duration-200 hover:text-[#19191B] data-[state=active]:bg-transparent data-[state=active]:text-[#19191B] data-[state=active]:shadow-none motion-reduce:transition-none sm:px-4";
+const calendarPrimaryClass = `inline-flex min-h-12 w-full items-center justify-between gap-3 rounded-full bg-[#D60B52] py-2 pl-5 pr-2 text-left font-bold leading-tight text-white transition-colors duration-300 hover:bg-[#B50944] motion-reduce:transition-none sm:w-auto ${controlFocus}`;
+const shareButtonClass = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#19191B] px-5 py-2 font-bold transition-colors duration-300 hover:border-[#009FE3] hover:bg-[#009FE3] data-[state=open]:bg-[#F3EFEA] motion-reduce:transition-none sm:w-auto ${controlFocus}`;
+const shareItemClass =
+  "min-h-11 cursor-pointer gap-3 rounded-xl px-3 font-semibold focus:bg-[#F3EFEA] focus:text-[#19191B] motion-reduce:transition-none";
 
 const CalendarDownload = ({ events, filename, className = "", children }) => (
   <button
     type="button"
-    className={`inline-flex text-left ${outlineButtonClass} ${className}`}
+    className={`${calendarPrimaryClass} ${className}`}
     onClick={() => downloadEventCalendar(events, filename)}
   >
-    <CalendarPlus aria-hidden="true" className="h-4 w-4 shrink-0" />
     {children}
+    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#D60B52]">
+      <CalendarPlus aria-hidden="true" className="h-4 w-4" />
+    </span>
   </button>
 );
 
@@ -61,8 +102,10 @@ const AgendaRow = ({ event, today }) => {
       }}
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
-      className={`grid min-h-20 items-center gap-2.5 rounded-lg px-1 py-2.5 transition-colors duration-200 [-webkit-tap-highlight-color:rgba(25,25,27,0.08)] hover:bg-white focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#19191B] active:bg-[#F3EFEA] data-[pressed=true]:bg-[#F3EFEA] motion-reduce:transition-none sm:gap-4 sm:px-2 ${
-        event.poster ? "grid-cols-[auto_minmax(0,1fr)_auto]" : "grid-cols-[auto_minmax(0,1fr)]"
+      className={`grid min-h-20 items-center gap-x-1.5 rounded-lg px-1 py-2.5 transition-colors duration-200 [-webkit-tap-highlight-color:rgba(25,25,27,0.08)] hover:bg-white focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#19191B] active:bg-[#F3EFEA] data-[pressed=true]:bg-[#F3EFEA] motion-reduce:transition-none min-[375px]:gap-x-2.5 sm:gap-x-4 sm:px-2 ${
+        event.poster
+          ? "grid-cols-[auto_minmax(0,1fr)_auto_auto]"
+          : "grid-cols-[auto_minmax(0,1fr)_auto]"
       }`}
     >
       <time
@@ -71,10 +114,16 @@ const AgendaRow = ({ event, today }) => {
         style={{ backgroundColor: `${color}1A` }}
       >
         <span className="sr-only">{formatEventDate(event.date)}</span>
-        <span aria-hidden="true" className="font-display text-2xl font-extrabold leading-none sm:text-3xl">
+        <span
+          aria-hidden="true"
+          className="font-display text-2xl font-extrabold leading-none sm:text-3xl"
+        >
           {date.getUTCDate()}
         </span>
-        <span aria-hidden="true" className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5A5960]">
+        <span
+          aria-hidden="true"
+          className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5A5960]"
+        >
           {formatEventWeekday(date)}
         </span>
       </time>
@@ -83,7 +132,12 @@ const AgendaRow = ({ event, today }) => {
           {event.title}
         </h3>
         <span className="sr-only">{event.category}</span>
-        <EventMetadata ev={event} color={color} isToday={event.date === today} />
+        <EventMetadata
+          ev={event}
+          color={color}
+          isToday={event.date === today}
+          agenda
+        />
       </div>
       {event.poster && (
         <img
@@ -94,46 +148,69 @@ const AgendaRow = ({ event, today }) => {
           className="aspect-[3/4] w-11 rounded-md border border-[#E7E2DA] object-cover sm:w-14"
         />
       )}
+      <ChevronRight
+        aria-hidden="true"
+        focusable="false"
+        className="size-3 text-[#5A5960] sm:size-4"
+      />
     </Link>
   );
 };
 
-const Agenda = ({ events, today, emptyMessage, expandable = false }) => (
+const Agenda = ({ events, today, emptyMessage, reducedMotion, expandable = false }) => (
   <div
     className={`motion-safe:animate-[calendar-list-fade_180ms_ease-out_both] ${expandable ? "space-y-2" : "space-y-7"}`}
     data-testid="events-list"
   >
     {events.length === 0 && <p className="text-[#5A5960]">{emptyMessage}</p>}
-    {Object.entries(groupEventsByMonth(events)).map(([month, appointments], index) => {
-      const rows = (
-        <ul className="divide-y divide-[#E7E2DA]">
-          {appointments.map((event) => (
-            <li key={event.slug}>
-              <AgendaRow event={event} today={today} />
-            </li>
-          ))}
-        </ul>
-      );
+    {Object.entries(groupEventsByMonth(events)).map(
+      ([month, appointments], index) => {
+        const rows = (
+          <ul className="divide-y divide-[#E7E2DA]">
+            {appointments.map((event, position) => (
+              <motion.li
+                key={event.slug}
+                initial={reducedMotion ? false : { opacity: 0.55, y: 8 }}
+                whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.32, delay: Math.min(position, 4) * 0.045, ease: "easeOut" }}
+                className="focus-within:!transform-none focus-within:!opacity-100 motion-reduce:!transform-none motion-reduce:!opacity-100"
+              >
+                <AgendaRow event={event} today={today} />
+              </motion.li>
+            ))}
+          </ul>
+        );
 
-      return expandable ? (
-        <details key={month} open={index === 0} className="group rounded-lg border border-[#E7E2DA]">
-          <summary className={`min-h-11 cursor-pointer list-none rounded-lg bg-[#F3EFEA] px-3 py-3 transition-colors hover:bg-[#E7E2DA] group-open:rounded-b-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden ${controlFocus}`}>
-            <h2 className="flex items-center justify-between gap-3 font-mono text-xs font-bold uppercase tracking-[0.25em]">
+        return expandable ? (
+          <details
+            key={month}
+            open={index === 0}
+            className="group rounded-lg border border-[#E7E2DA]"
+          >
+            <summary
+              className={`min-h-11 cursor-pointer list-none rounded-lg bg-[#F3EFEA] px-3 py-3 transition-colors hover:bg-[#E7E2DA] group-open:rounded-b-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden ${controlFocus}`}
+            >
+              <h2 className="flex items-center justify-between gap-3 font-mono text-xs font-bold uppercase tracking-[0.25em]">
+                {month}
+                <ChevronDown
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                />
+              </h2>
+            </summary>
+            {rows}
+          </details>
+        ) : (
+          <div key={month} className="border-b border-[#E7E2DA]">
+            <h2 className="sticky top-[var(--site-navbar-height)] z-10 border-b border-[#E7E2DA] bg-[#FAF8F5] py-2 font-mono text-xs font-bold uppercase tracking-[0.25em]">
               {month}
-              <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
             </h2>
-          </summary>
-          {rows}
-        </details>
-      ) : (
-        <div key={month} className="border-b border-[#E7E2DA]">
-          <h2 className="sticky top-[var(--site-navbar-height)] z-10 border-b border-[#E7E2DA] bg-[#FAF8F5] py-2 font-mono text-xs font-bold uppercase tracking-[0.25em]">
-            {month}
-          </h2>
-          {rows}
-        </div>
-      );
-    })}
+            {rows}
+          </div>
+        );
+      },
+    )}
   </div>
 );
 
@@ -142,6 +219,7 @@ export const Calendario = () => {
   const [category, setCategory] = useState("Tutti");
   const [selectedYear, setSelectedYear] = useState(null);
   const today = useTodayInRome();
+  const reducedMotion = useReducedMotion();
   const active = params.get("vista") === "passati" ? "passati" : "in-programma";
   const archivedByYear = new Map();
   for (const event of pastEvents(today)) {
@@ -153,26 +231,37 @@ export const Calendario = () => {
   const year = archivedByYear.has(selectedYear) ? selectedYear : years[0];
 
   return (
-    <section className={`mx-auto w-full max-w-[1040px] px-5 pb-24 md:px-10 md:pb-36 ${pageTop}`} data-testid="calendar-page">
-      <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <PageHeading eyebrow="Calendario" color="#F39200">
-          Calendario <span className="font-serif italic font-normal text-[#F39200]">degli eventi.</span>
-        </PageHeading>
-        <PageBackLink
-          to="/"
-          state={{ scrollTo: "eventi" }}
-          className="underline"
-        >
-          Torna agli eventi in homepage
+    <section
+      className="mx-auto w-full max-w-[1040px] px-5 pb-24 pt-[calc(var(--site-navbar-row-height)+0.75rem)] md:px-10 md:pb-36 md:pt-28"
+      data-testid="calendar-page"
+    >
+      <div className="space-y-3 md:space-y-4">
+        <PageBackLink to="/" state={{ scrollTo: "eventi" }}>
+          Eventi in home
         </PageBackLink>
+        <PageHeading eyebrow="Oratorio PerDiQua" color="#F39200">
+          Calendario{" "}
+          <span className="font-serif italic font-normal text-[#F39200]">
+            degli eventi.
+          </span>
+        </PageHeading>
       </div>
       <Tabs
-        className="mt-8 [overflow-anchor:none]"
+        className="mt-5 [overflow-anchor:none] md:mt-6"
         value={active}
-        onValueChange={(value) => setParams(value === "passati" ? { vista: value } : {})}
+        onValueChange={(value) =>
+          setParams(value === "passati" ? { vista: value } : {})
+        }
       >
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <TabsList aria-label="Vista del calendario" className="relative inline-grid h-auto grid-cols-2 rounded-full bg-[#F3EFEA] text-[#5A5960]">
+        <PageReveal
+          y={8}
+          delay={0.05}
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 focus-within:!transform-none focus-within:!opacity-100 sm:justify-start"
+        >
+          <TabsList
+            aria-label="Vista del calendario"
+            className="relative inline-grid h-auto grid-cols-2 rounded-full bg-[#F3EFEA] text-[#5A5960]"
+          >
             <span
               aria-hidden="true"
               data-testid="calendar-tab-indicator"
@@ -187,22 +276,20 @@ export const Calendario = () => {
               </TabsTrigger>
             ))}
           </TabsList>
-          <EventCategoryFilters category={category} onChange={setCategory} compact />
-        </div>
+          <EventCategoryFilters
+            category={category}
+            onChange={setCategory}
+            compact
+          />
+        </PageReveal>
         {views.map(({ value, empty }) => {
           const archive = value === "passati";
-          const events = archive ? (archivedByYear.get(year) ?? []) : upcomingEvents(today);
+          const events = archive
+            ? (archivedByYear.get(year) ?? [])
+            : upcomingEvents(today);
+          const visibleEvents = filterEventsByCategory(events, category);
           return (
-            <TabsContent key={value} value={value} className="mt-7">
-              {!archive && events.length > 0 && (
-                <CalendarDownload
-                  events={events}
-                  filename="perdiqua-eventi-in-programma.ics"
-                  className="mb-4"
-                >
-                  Aggiungi tutti gli eventi in programma
-                </CalendarDownload>
-              )}
+            <TabsContent key={value} value={value} className="mt-3 md:mt-4">
               {archive && years.length > 0 && (
                 <label className="mb-4 inline-flex items-center gap-2 text-sm font-bold text-[#5A5960]">
                   Anno
@@ -211,17 +298,56 @@ export const Calendario = () => {
                     onChange={(event) => setSelectedYear(event.target.value)}
                     className={`min-h-11 cursor-pointer rounded-full border border-[#E7E2DA] bg-white px-3 text-base font-semibold text-[#19191B] ${controlFocus}`}
                   >
-                    {years.map((option) => <option key={option} value={option}>{option}</option>)}
+                    {years.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </label>
               )}
               <Agenda
                 key={archive ? `${year}-${category}` : category}
                 today={today}
-                events={filterEventsByCategory(events, category)}
-                emptyMessage={events.length ? "Nessun evento in questa categoria." : empty}
+                events={visibleEvents}
+                reducedMotion={reducedMotion}
+                emptyMessage={
+                  events.length ? "Nessun evento in questa categoria." : empty
+                }
                 expandable={archive}
               />
+              {!archive && visibleEvents.length > 0 && (
+                <PageReveal
+                  y={8}
+                  className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 focus-within:!transform-none focus-within:!opacity-100"
+                >
+                  <button
+                    type="button"
+                    aria-describedby="calendar-save-description"
+                    className={`${outlineAction} ${controlFocus} px-4 text-sm`}
+                    onClick={() =>
+                      downloadEventCalendar(
+                        visibleEvents,
+                        "perdiqua-eventi-in-programma.ics",
+                      )
+                    }
+                  >
+                    <CalendarPlus
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                    />
+                    Salva gli eventi in calendario
+                  </button>
+                  <p
+                    id="calendar-save-description"
+                    className="text-sm text-[#5A5960]"
+                  >
+                    {category === "Tutti"
+                      ? "Aggiunge tutti gli appuntamenti in programma."
+                      : "Aggiunge gli appuntamenti della categoria selezionata."}
+                  </p>
+                </PageReveal>
+              )}
             </TabsContent>
           );
         })}
@@ -245,7 +371,8 @@ const copyText = async (text) => {
   field.value = text;
   field.readOnly = true;
   field.tabIndex = -1;
-  field.className = "pointer-events-none fixed left-0 top-0 h-px w-px text-base opacity-0";
+  field.className =
+    "pointer-events-none fixed left-0 top-0 h-px w-px text-base opacity-0";
   document.body.append(field);
   try {
     field.focus({ preventScroll: true });
@@ -262,46 +389,72 @@ const copyText = async (text) => {
 
 const EventSharing = ({ event }) => {
   const url = publicEventUrl(event.slug);
-  const text = `${event.title}\n${formatEventDate(event.date)}`;
+  const date = formatEventDate(event.date);
+  const text = `${event.title}\n${date}`;
+  const whatsappText = [
+    `🎉 ${event.title}`,
+    `📅 ${date}`,
+    event.time && `⏰ ${event.time}`,
+    event.place && `📍 ${event.place}`,
+    `🔗 Vedi i dettagli dell’evento: ${url}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
   const share = { title: event.title, text, url };
-  const canShare = typeof navigator.share === "function" &&
+  const canShare =
+    typeof navigator.share === "function" &&
     (typeof navigator.canShare !== "function" || navigator.canShare(share));
 
   const shareEvent = async () => {
     try {
       await navigator.share(share);
     } catch (error) {
-      if (error?.name !== "AbortError") toast.error("Condivisione non riuscita.");
+      if (error?.name !== "AbortError")
+        toast.error("Condivisione non riuscita.");
     }
   };
 
   const copyLink = async () => {
     if (await copyText(url)) {
-      toast.success("Link copiato");
+      toast.success("Link copiato", { duration: 1800 });
     } else {
       toast.error("Impossibile copiare il link negli appunti.");
     }
   };
 
   return (
-    <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Condividi questo evento">
-      {canShare && (
-        <button type="button" className={`event-native-share ${outlineButtonClass}`} onClick={shareEvent}>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <button type="button" className={shareButtonClass}>
           <Share2 aria-hidden="true" className="h-4 w-4" /> Condividi
         </button>
-      )}
-      <a
-        href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
-        target="_blank"
-        rel="noreferrer"
-        className={`inline-flex ${outlineButtonClass}`}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        sideOffset={8}
+        collisionPadding={16}
+        aria-label="Condividi questo evento"
+        className="w-56 rounded-2xl border-[#E7E2DA] bg-white p-1.5 text-[#19191B] motion-reduce:!animate-none"
       >
-        <MessageCircle aria-hidden="true" className="h-4 w-4" /> WhatsApp
-      </a>
-      <button type="button" className={`inline-flex ${outlineButtonClass}`} onClick={copyLink}>
-        <Copy aria-hidden="true" className="h-4 w-4" /> Copia link
-      </button>
-    </div>
+        {canShare && (
+          <DropdownMenuItem onSelect={shareEvent} className={shareItemClass}>
+            <Share2 aria-hidden="true" /> Condividi tramite…
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem asChild className={shareItemClass}>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(whatsappText)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle aria-hidden="true" /> WhatsApp
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={copyLink} className={shareItemClass}>
+          <Copy aria-hidden="true" /> Copia link
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 
@@ -309,21 +462,30 @@ export const EventDetail = () => {
   const { slug } = useParams();
   const today = useTodayInRome();
   const event = EVENTS.find((item) => item.slug === slug);
+  const isPast = Boolean(event && event.date < today);
 
   return (
-    <section className={`${pageContainer} ${pageTop} pb-24 md:pb-36`} data-testid="event-detail">
-      <PageBackLink
-        to={event && event.date < today ? PAST_EVENTS_PATH : CALENDAR_PATH}
-      >
+    <section
+      className={`${pageContainer} ${pageTop} pb-24 md:pb-36`}
+      data-testid="event-detail"
+    >
+      <PageBackLink to={isPast ? PAST_EVENTS_PATH : CALENDAR_PATH}>
         Calendario
       </PageBackLink>
       {event ? (
         <PageReveal key={event.slug} y={16}>
           <EventRow ev={event} isToday={event.date === today} detail>
-            <CalendarDownload events={[event]} filename={`${event.slug}.ics`} className="w-fit">
-              Aggiungi al calendario
-            </CalendarDownload>
-            <EventSharing event={event} />
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              {!isPast && (
+                <CalendarDownload
+                  events={[event]}
+                  filename={`${event.slug}.ics`}
+                >
+                  Aggiungi al calendario
+                </CalendarDownload>
+              )}
+              <EventSharing event={event} />
+            </div>
           </EventRow>
         </PageReveal>
       ) : (

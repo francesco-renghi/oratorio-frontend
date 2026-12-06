@@ -6,7 +6,8 @@
 //   title        titolo mostrato nel calendario
 //   date         data nel formato "AAAA-MM-GG" (es. "2027-02-07")
 //   time         orario nel formato "HH:MM". Se manca, l’export è giornaliero.
-//   endTime      facoltativo, ora di fine "HH:MM". Se precede time, è del giorno dopo.
+//   endTime      ora di fine "HH:MM", solo per l’export .ics. Lascia "" se sconosciuta.
+//                Se precede time, è del giorno dopo.
 //   place        luogo
 //   category     una tra: "Ragazzi", "Famiglie", "Feste"
 //   description  una o due frasi di descrizione
@@ -25,6 +26,7 @@ export const EVENTS = [
     title: 'Mostra Scenografica: "Re Leone - Lei Vive in Noi"',
     date: "2026-05-23",
     time: "10:00",
+    endTime: "",
     place: "Palazzo del Podestà",
     category: "Feste",
     description:
@@ -40,6 +42,7 @@ export const EVENTS = [
     title: "Si Sogna Ancora",
     date: "2026-12-03",
     time: "16:00",
+    endTime: "17:30",
     place: "Biblioteca G. Carducci",
     category: "Ragazzi",
     description:
@@ -55,6 +58,7 @@ export const EVENTS = [
     title: "Presentazione «Il Giorno dopo Oggi»",
     date: "2026-12-13",
     time: "17:30",
+    endTime: "19:30",
     place: "Chiostro di San Domenico",
     category: "Famiglie",
     description:
@@ -70,6 +74,7 @@ export const EVENTS = [
     title: "Segui la Stella",
     date: "2026-12-19",
     time: "17:00",
+    endTime: "22:00",
     place: "Pro Loco di Cerbara",
     category: "Feste",
     description:
@@ -84,6 +89,7 @@ export const EVENTS = [
     title: "Di Fiore in Verso: Il Gelsomino Notturno",
     date: "2026-12-20",
     time: "18:00",
+    endTime: "20:00",
     place: "Oratorio PerDiQua",
     category: "Famiglie",
     description:
@@ -95,6 +101,7 @@ export const EVENTS = [
     title: "Follow the Star - One Way Worship",
     date: "2026-12-27",
     time: "21:00",
+    endTime: "23:00",
     place: "Oratorio Ored’Oro, Trestina",
     category: "Feste",
     description:
@@ -110,6 +117,7 @@ export const EVENTS = [
     title: "Follow the Star - One Way Worship",
     date: "2027-01-05",
     time: "21:00",
+    endTime: "23:00",
     place: "Oratorio Ored’Oro, Trestina",
     category: "Feste",
     description:
