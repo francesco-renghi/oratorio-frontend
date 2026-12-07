@@ -14,9 +14,11 @@ import EXCERPT_PAGES from "./estrattoLibro.json";
 
 export const LIBRO = {
   title: "Il Giorno dopo Oggi",
+  editorialColor: "#c8d5a9",
   author: "Francesco Falomi",
   tagline: "Il nostro primo libro!",
-  teaser: "Il nostro primo libro!",
+  teaser:
+    'Un racconto che nasce dalla nostra comunità dedicato a chi promette ancora il "domani". Il villaggio di Cobea aspetta soltanto di essere scoperto. In uscita il 13 dicembre 2026, con la presentazione ufficiale al Chiostro di San Domenico.',
   email: "ilgiornodopooggi@gmail.com",
   instagram: "https://www.instagram.com/ilgiornodopooggi/",
   cover: "img/libro/copertina.webp",
@@ -36,7 +38,7 @@ export const LIBRO = {
     "Il Giorno dopo Oggi è un racconto che intreccia natura, memoria e comunità per chiedersi cosa significhi davvero tornare a fiorire insieme.",
   ],
   progetto: [
-    "Questo libro nasce da un viaggio. Non dallo spettacolo del Re Leone in sé, ma da tutto ciò che è accaduto intorno alla sua creazione, dopo la scomparsa di Virginia: i giorni vissuti uno accanto all’altro, e la scoperta di qualcosa di straordinario che cresceva piano, un giorno dopo l’altro.",
+    'Questo libro nasce da un viaggio. Da tutto ciò che è accaduto intorno alla creazione dello spettacolo "Re Leone - Lei Vive in Noi", dopo la scomparsa di Virginia: i giorni vissuti uno accanto all’altro, e la scoperta di qualcosa di straordinario che cresceva piano, un giorno dopo l’altro.',
     "Tutto si raccoglie in due parole semplici, quelle con cui ci si saluta la sera: «a domani».",
     "Il Giorno dopo Oggi racconta proprio questo passaggio: il momento in cui l’io è diventato noi.",
   ],

@@ -14,6 +14,7 @@ import {
 } from "@/components/site/InternalPage";
 import { ProductionDates } from "@/components/site/ProductionDates";
 import { ProductionPhotoCards } from "@/components/site/ProductionPhotoCards";
+import { Eyebrow } from "@/components/site/Reveal";
 import {
   ContactLinks,
   MediaGallery,
@@ -50,17 +51,22 @@ const People = ({ group }) =>
     </section>
   );
 
-const Videos = ({ videos }) =>
+const Videos = ({ videos, eyebrow, color }) =>
   videos.length > 0 && (
     <section
       data-testid="production-videos"
       className="py-14 md:py-20 border-t border-[#E7E2DA]"
     >
-      <div className={pageContainer}>
-        <PageReveal>
+      <div className={`${pageContainer} grid gap-8 lg:grid-cols-12`}>
+        <PageReveal className="lg:col-span-4">
+          {eyebrow && (
+            <div className="mb-4">
+              <Eyebrow color={color}>{eyebrow}</Eyebrow>
+            </div>
+          )}
           <h2 className={sectionTitle}>Video</h2>
         </PageReveal>
-        <div className="mt-8 grid max-w-3xl gap-6">
+        <div className="grid min-w-0 gap-6 lg:col-span-7 lg:col-start-6">
           {videos.map((v) => (
             <div key={v.url}>
               {v.embedUrl && (
@@ -217,7 +223,7 @@ export default function Produzione() {
           color={editorialColor}
         />
       ))}
-      <Videos videos={p.videos} />
+      <Videos videos={p.videos} eyebrow={p.videoEyebrow} color={editorialColor} />
       {p.groups.map((g) => (
         <People key={g.title} group={g} />
       ))}

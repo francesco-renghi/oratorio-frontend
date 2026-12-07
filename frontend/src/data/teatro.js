@@ -38,6 +38,7 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   galleryRowBreaks indici delle foto che aprono una nuova riga a larghezze proporzionali
 //   galleryColor colore facoltativo per l’accento del titolo e dell’etichetta della galleria
 //   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
+//   videoEyebrow etichetta facoltativa sopra il titolo della sezione video
 //   videos    video: { title: "Titolo del video", url: "https://...", embedUrl: "https://..." }
 
 export const TEATRO_INTRO = [
@@ -344,7 +345,7 @@ export const PRODUCTIONS = [
           { value: "40", label: "Collaboratori dietro le quinte" },
           { value: "14", label: "Giovani del cast principale" },
           { value: "7", label: "Rappresentazioni sold out" },
-          { value: "1.000", label: "Spettatori al Teatro Lyrick" },
+          { value: "3100+", label: "Spettatori totali" },
         ],
       },
       {
@@ -565,6 +566,18 @@ export const PRODUCTIONS = [
                 "L’ensemble danza in fila con le maschere da leonessa e i mantelli dorati.",
                 "100% 50%",
               ),
+              reLeonePhoto(
+                "ensemble-5",
+                "Un interprete con una maschera da leone apre le braccia, circondato dall’ensemble in costumi colorati.",
+              ),
+              reLeonePhoto(
+                "ensemble-6",
+                "Due interpreti si tengono per mano al centro del palco, tra ventagli colorati e un fondale blu.",
+              ),
+              reLeonePhoto(
+                "ensemble-7",
+                "L’ensemble in costume da iena solleva bastoni attorno a una roccia di scena, davanti al fondale rosso.",
+              ),
             ],
           },
           {
@@ -612,6 +625,10 @@ export const PRODUCTIONS = [
               reLeonePhoto(
                 "staff-5",
                 "Tre volontarie dello staff sorridono insieme dietro le quinte.",
+              ),
+              reLeonePhoto(
+                "staff-6",
+                "Lo staff con magliette nere e pass rossi apre le braccia sul palco, davanti al cast in costume.",
               ),
             ],
           },
@@ -719,6 +736,7 @@ export const PRODUCTIONS = [
         alt: "Tre persone mostrano sul palco lo striscione azzurro «Grazie Virgi» dell’A.I.P.D. Perugia.",
       },
     ],
+    videoEyebrow: "Trailer",
     videos: [
       {
         title: "Trailer di Re Leone – Lei Vive in Noi",

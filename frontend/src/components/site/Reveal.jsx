@@ -22,7 +22,7 @@ export const Eyebrow = ({ children, color = "#D60B52" }) => (
 		className="font-mono text-xs uppercase tracking-[0.25em] font-bold flex items-center gap-3"
 		style={{ color }}
 	>
-		<span className="h-px w-8" style={{ background: color }} />
+		<span className="h-px w-8" style={{ background: "var(--eyebrow-line-color, currentColor)" }} />
 		{children}
 	</p>
 );
