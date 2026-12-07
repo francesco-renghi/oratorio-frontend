@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X, Heart } from "lucide-react";
 import {
 	DropdownMenu,
@@ -64,6 +64,7 @@ const DesktopProjects = ({ label, go }) => (
 );
 
 export const Navbar = () => {
+	const reducedMotion = useReducedMotion();
 	const [open, setOpen] = useState(false);
 	const [projectsOpen, setProjectsOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
@@ -109,7 +110,7 @@ export const Navbar = () => {
 			/>
 			<div
 				id="site-navbar"
-				className={`transition-[background-color,border-color] duration-500 border-b ${scrolled || open ? "border-[#E7E2DA] bg-[#FAF8F5]/[0.65] backdrop-blur-xl" : "border-transparent"}`}
+				className={`motion-safe:transition-[background-color,border-color] duration-500 border-b ${scrolled || open ? "border-[#E7E2DA] bg-[#FAF8F5]/[0.65] backdrop-blur-xl" : "border-transparent"}`}
 			>
 				<div className="mx-auto max-w-[1400px] px-5 md:px-10 h-[var(--site-navbar-row-height)] flex items-center justify-between">
 					<button
@@ -166,9 +167,10 @@ export const Navbar = () => {
 					<motion.nav
 						id="site-mobile-menu"
 						data-testid="nav-mobile-menu"
-						initial={{ height: 0 }}
+						initial={reducedMotion ? false : { height: 0 }}
 						animate={{ height: "auto" }}
 						exit={{ height: 0 }}
+						transition={reducedMotion ? { duration: 0 } : undefined}
 						className="xl:hidden overflow-hidden"
 					>
 						<div
@@ -192,7 +194,7 @@ export const Navbar = () => {
 											</span>
 											{label}
 											{isProjects && (
-												<ChevronDown aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 self-center transition-transform group-aria-expanded:rotate-180" />
+												<ChevronDown aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 self-center motion-safe:transition-transform group-aria-expanded:rotate-180" />
 											)}
 										</button>
 										{isProjects && (
@@ -203,7 +205,7 @@ export const Navbar = () => {
 														key={projectId}
 														data-testid={`nav-mobile-link-${projectId}`}
 														onClick={() => go(projectId)}
-												className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold transition-colors hover:bg-[#F3EFEA]"
+												className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold motion-safe:transition-colors hover:bg-[#F3EFEA]"
 													>
 														{name}
 													</button>

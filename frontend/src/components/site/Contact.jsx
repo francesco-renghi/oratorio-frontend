@@ -31,7 +31,7 @@ const EmailLink = ({ testid }) => (
 	<a
 		data-testid={testid}
 		href={`mailto:${CONTACT.email}`}
-		className="underline decoration-[#009FE3] decoration-2 underline-offset-4 hover:text-[#009FE3] transition-colors"
+		className="underline decoration-[#009FE3] decoration-2 underline-offset-4 hover:text-[color:var(--site-text-blue)] transition-colors"
 	>
 		{CONTACT.email}
 	</a>
@@ -89,12 +89,12 @@ export const Contact = () => {
 			<div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-14">
 				<div className="lg:col-span-5">
 					<Reveal>
-						<Eyebrow color="#009FE3">Contatti</Eyebrow>
+						<Eyebrow color="var(--site-text-blue)">Contatti</Eyebrow>
 					</Reveal>
 					<Reveal delay={0.1}>
 						<h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
 							Passa a{" "}
-							<span className="font-serif italic font-normal text-[#009FE3]">
+							<span className="font-serif italic font-normal text-[color:var(--site-text-blue)]">
 								trovarci.
 							</span>
 						</h2>
@@ -111,7 +111,7 @@ export const Contact = () => {
 									href={ORG.mapsUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="underline decoration-[#009FE3] decoration-2 underline-offset-4 hover:text-[#009FE3] transition-colors"
+									className="underline decoration-[#009FE3] decoration-2 underline-offset-4 hover:text-[color:var(--site-text-blue)] transition-colors"
 								>
 									{ORG.address}
 								</a>
@@ -144,6 +144,7 @@ export const Contact = () => {
 				</div>
 				<Reveal delay={0.15} className="lg:col-span-7">
 					<form
+						id="modulo-contatti"
 						onSubmit={submit}
 						data-testid="contact-form"
 						className="rounded-3xl border-2 border-[#19191B] bg-white p-6 md:p-10 shadow-[12px_12px_0_#009FE3]"

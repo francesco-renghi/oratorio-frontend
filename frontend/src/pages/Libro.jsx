@@ -17,11 +17,11 @@ export default function Libro() {
 			<section className={`${pageTop} pb-16 md:pb-24`}>
 				<div className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}>
 					<div className={hasPreview ? "min-w-0 lg:col-span-7" : "min-w-0 lg:col-span-9"}>
-						<PageHeading eyebrow="Editoria" color="#009FE3">Il Nostro Libro</PageHeading>
+						<PageHeading eyebrow="Editoria" color="var(--site-text-blue)">Il Nostro Libro</PageHeading>
 						<PageReveal delay={0.2}>
 							<h2
 								data-testid="libro-title"
-								className="mt-8 break-words font-serif text-5xl leading-[0.95] text-[#009FE3] italic sm:text-6xl lg:text-7xl"
+								className="mt-8 break-words font-serif text-5xl leading-[0.95] text-[color:var(--site-text-blue)] italic sm:text-6xl lg:text-7xl"
 							>
 								{LIBRO.title}
 							</h2>
@@ -71,7 +71,7 @@ export default function Libro() {
 				eyebrow="Dietro le pagine"
 				title="Il progetto"
 				paragraphs={LIBRO.progetto}
-				color="#F39200"
+				color="var(--site-text-orange)"
 			/>
 			<MediaGallery
 				testid="libro-gallery"

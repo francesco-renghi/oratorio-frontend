@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { HashRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -49,11 +49,6 @@ const Home = () => (
 	</>
 );
 
-const InternalMotion = () => {
-	const reducedMotion = useReducedMotion();
-	return reducedMotion ? <div data-lenis-prevent><Outlet /></div> : <Outlet />;
-};
-
 // A ogni cambio pagina: torna in cima, oppure scorre alla sezione richiesta dal menu.
 const ScrollManager = () => {
 	const { pathname, state, key } = useLocation();
@@ -75,7 +70,10 @@ const ScrollManager = () => {
 };
 
 function App() {
+	const reducedMotion = useReducedMotion();
 	useEffect(() => {
+		if (reducedMotion) return undefined;
+
 		const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 		window.__lenis = lenis;
 		let id;
@@ -89,7 +87,7 @@ function App() {
 			lenis.destroy();
 			window.__lenis = null;
 		};
-	}, []);
+	}, [reducedMotion]);
 
 	return (
 		<HashRouter>
@@ -98,14 +96,12 @@ function App() {
 				<Navbar />
 				<main className="pt-[var(--site-safe-top)]">
 					<Routes>
-						<Route element={<InternalMotion />}>
-							<Route path="/campino" element={<Campino />} />
-							<Route path="/libro" element={<Libro />} />
-							<Route path="/teatro" element={<Teatro />} />
-							<Route path="/teatro/:slug" element={<Produzione />} />
-							<Route path="/eventi" element={<Calendario />} />
-							<Route path="/eventi/:slug" element={<EventDetail />} />
-						</Route>
+						<Route path="/campino" element={<Campino />} />
+						<Route path="/libro" element={<Libro />} />
+						<Route path="/teatro" element={<Teatro />} />
+						<Route path="/teatro/:slug" element={<Produzione />} />
+						<Route path="/eventi" element={<Calendario />} />
+						<Route path="/eventi/:slug" element={<EventDetail />} />
 						<Route path="*" element={<Home />} />
 					</Routes>
 				</main>

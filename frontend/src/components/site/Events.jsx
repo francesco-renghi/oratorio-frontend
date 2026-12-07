@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal, Eyebrow } from "./Reveal";
@@ -19,8 +19,8 @@ import {
 
 const CATS = ["Tutti", "Ragazzi", "Famiglie", "Feste"];
 const CATEGORY_COLORS = {
-  Ragazzi: { color: "#009FE3", badgeText: "#FAF8F5" },
-  Famiglie: { color: "#F39200", badgeText: "#FAF8F5" },
+  Ragazzi: { color: "#009FE3", badgeText: "#19191B" },
+  Famiglie: { color: "#F39200", badgeText: "#19191B" },
   Feste: { color: "#D60B52", badgeText: "#FAF8F5" },
 };
 export const getEventColors = (category) => CATEGORY_COLORS[category] ?? {
@@ -72,7 +72,7 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
   <div className={`flex flex-wrap ${compact ? "w-full justify-center gap-1.5 sm:w-auto sm:justify-start" : "gap-2"}`} role="group" aria-label="Categorie degli eventi">
     {CATS.map((name) => {
       const selected = category === name;
-      const { color } = getEventColors(name);
+      const { color, badgeText } = getEventColors(name);
       return (
         <button
           key={name}
@@ -86,7 +86,7 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
           style={selected ? {
             backgroundColor: compact ? "#19191B" : color,
             borderColor: compact ? "#19191B" : color,
-            color: compact || name === "Tutti" || name === "Feste" ? "#FFFFFF" : "#19191B",
+            color: compact || name === "Tutti" ? "#FFFFFF" : badgeText,
           } : undefined}
         >
           {name}
@@ -97,6 +97,7 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
 );
 
 export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
+  const reducedMotion = useReducedMotion();
   const d = toEventDate(ev.date);
   const Heading = detail ? "h1" : "h4";
   const Article = detail ? "article" : motion.article;
@@ -141,7 +142,7 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
   return (
     <Article
       data-testid={`event-item-${ev.slug}`}
-      {...(!detail && {
+      {...(!detail && !reducedMotion && {
         initial: { opacity: 0, y: 30 },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, amount: 0.1 },
@@ -160,7 +161,7 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
         <div className={detail ? "space-y-4" : "space-y-2"}>
           <span
             className="inline-block rounded-full px-3 py-1 text-[11px] font-mono uppercase tracking-[0.15em] font-bold"
-            style={{ backgroundColor: color, color: detail && ev.category !== "Feste" ? "#19191B" : badgeText }}
+            style={{ backgroundColor: color, color: badgeText }}
           >
             {ev.category}
           </span>
@@ -250,12 +251,12 @@ export const Events = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <Reveal>
-              <Eyebrow color="#F39200">Calendario</Eyebrow>
+              <Eyebrow color="var(--site-text-orange)">Calendario</Eyebrow>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
                 Cosa succede{" "}
-                <span className="font-serif italic font-normal text-[#F39200]">
+                <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
                   in oratorio.
                 </span>
               </h2>

@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Dialog, DialogTitle } from "@/components/ui/dialog";
+import { controlFocus, PageDialogContent } from "./InternalPage";
 import { Reveal, Eyebrow } from "./Reveal";
 import { GALLERY } from "@/lib/content";
 
 export const Gallery = () => {
 	const [active, setActive] = useState(null);
+	const opener = useRef(null);
+	const reducedMotion = useReducedMotion();
 	return (
 		<section
 			id="galleria"
@@ -30,24 +33,29 @@ export const Gallery = () => {
 							key={g.src}
 							type="button"
 							data-testid={`gallery-item-${i}`}
-							onClick={() => setActive(g)}
-							initial={{ opacity: 0, scale: 0.94 }}
-							whileInView={{ opacity: 1, scale: 1 }}
+							aria-haspopup="dialog"
+							aria-label={`Ingrandisci: ${g.alt}`}
+							onClick={(event) => {
+								opener.current = event.currentTarget;
+								setActive(g);
+							}}
+							initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
+							whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
 							viewport={{ once: true, amount: 0.12 }}
 							transition={{
 								duration: 0.9,
 								delay: (i % 4) * 0.07,
 								ease: [0.16, 1, 0.3, 1],
 							}}
-							className={`group relative overflow-hidden rounded-2xl bg-[#2a2a2e] ${g.cls}`}
+							className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-[#2a2a2e] focus-visible:outline-[#FAF8F5] focus-visible:!transform-none focus-visible:!opacity-100 ${controlFocus} ${g.cls}`}
 						>
 							<img
 								src={g.src}
 								alt={g.alt}
 								loading="lazy"
-								className="absolute inset-0 h-full w-full object-cover grayscale-[40%] transition-[transform,filter] duration-[1.1s] group-hover:scale-105 group-hover:grayscale-0"
+								className="absolute inset-0 h-full w-full object-cover grayscale-[40%] motion-safe:transition-[transform,filter] motion-safe:[transition-duration:1.1s] motion-safe:group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
 							/>
-							<span className="absolute left-4 bottom-4 rounded-full bg-[#FAF8F5] text-[#19191B] px-3 py-1 text-xs font-semibold opacity-0 translate-y-2 transition-[opacity,transform] duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+							<span aria-hidden="true" className="absolute bottom-4 left-4 rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#19191B] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-2 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
 								{g.alt}
 							</span>
 						</motion.button>
@@ -58,9 +66,16 @@ export const Gallery = () => {
 				</p>
 			</div>
 			<Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
-				<DialogContent
+				<PageDialogContent
 					data-testid="gallery-lightbox"
+					aria-describedby={undefined}
+					closeLabel="Chiudi visualizzatore"
+					closeClassName="opacity-100 focus:ring-white focus:ring-offset-[#19191B] data-[state=open]:bg-[#19191B] data-[state=open]:text-white"
 					className="max-w-5xl p-0 overflow-hidden bg-[#19191B] border-0 rounded-2xl"
+					onCloseAutoFocus={(event) => {
+						event.preventDefault();
+						opener.current?.focus({ preventScroll: true });
+					}}
 				>
 					<DialogTitle className="sr-only">{active?.alt}</DialogTitle>
 					{active && (
@@ -70,7 +85,7 @@ export const Gallery = () => {
 							className="w-full max-h-[80vh] object-contain"
 						/>
 					)}
-				</DialogContent>
+				</PageDialogContent>
 			</Dialog>
 		</section>
 	);

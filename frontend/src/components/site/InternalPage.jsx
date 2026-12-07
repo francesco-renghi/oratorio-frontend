@@ -1,4 +1,3 @@
-import { useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { DialogContent } from "@/components/ui/dialog";
@@ -18,8 +17,6 @@ export const outlineAction =
 	"inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border-2 border-[#19191B] px-6 py-2.5 text-center font-bold transition-colors duration-300 hover:border-[#009FE3] hover:bg-[#009FE3] motion-reduce:transition-none";
 
 export function PageReveal({ children, className, ...props }) {
-	const reducedMotion = useReducedMotion();
-	if (reducedMotion) return <div className={className}>{children}</div>;
 	return <Reveal className={className} {...props}>{children}</Reveal>;
 }
 

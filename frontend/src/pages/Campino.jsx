@@ -1,12 +1,19 @@
-import { CalendarOff, Hammer } from "lucide-react";
+import { ArrowUpRight, CalendarOff, Hammer } from "lucide-react";
+import { Link } from "react-router-dom";
+import { CampinoBooking } from "@/components/site/CampinoBooking";
 import {
   PageHeading, PageReveal, controlFocus, outlineAction, pageContainer, pageLead, pageTop,
 } from "@/components/site/InternalPage";
-import { CAMPINO_NAME } from "@/lib/content";
-import { useGo } from "@/lib/nav";
+import { CAMPINO_NAME, CAMPINO_STATUS } from "@/lib/content";
+
+// Riattivare solo per riprendere la revisione del prototipo dimostrativo.
+const bookingPreviewEnabled = false;
 
 export default function Campino() {
-  const go = useGo();
+  return bookingPreviewEnabled ? <CampinoPreview /> : <CampinoProject />;
+}
+
+function CampinoProject() {
   return (
     <section
       data-testid="campino-page"
@@ -14,9 +21,9 @@ export default function Campino() {
     >
       <div className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}>
         <div className="min-w-0 lg:col-span-7">
-          <PageHeading eyebrow={CAMPINO_NAME} color="#F39200">
+          <PageHeading eyebrow={CAMPINO_NAME} color="var(--site-text-orange)">
             {CAMPINO_NAME}{" "}
-            <span className="font-serif italic font-normal text-[#F39200]">
+            <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
               multisport.
             </span>
           </PageHeading>
@@ -25,21 +32,21 @@ export default function Campino() {
               data-testid="campino-status"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F39200] px-5 py-2 font-mono text-xs uppercase tracking-[0.2em] font-bold text-[#19191B]"
             >
-              <Hammer aria-hidden="true" className="h-4 w-4" /> In progetto
+              <Hammer aria-hidden="true" className="h-4 w-4" /> {CAMPINO_STATUS}
             </p>
             <p className={`mt-8 ${pageLead}`}>
               Il {CAMPINO_NAME} dell’Oratorio è in fase di progetto. Questa
               pagina verrà aggiornata con le informazioni sul campo e sulle
               modalità di utilizzo quando sarà operativo.
             </p>
-            <button
+            <Link
               data-testid="campino-contact-btn"
-              onClick={() => go("contatti")}
-              type="button"
+              to="/"
+              state={{ scrollTo: "modulo-contatti" }}
               className={`mt-8 ${outlineAction} ${controlFocus}`}
             >
               Chiedi informazioni
-            </button>
+            </Link>
           </PageReveal>
         </div>
         <PageReveal delay={0.15} className="min-w-0 pr-3 lg:col-span-5">
@@ -84,5 +91,36 @@ export default function Campino() {
         </PageReveal>
       </div>
     </section>
+  );
+}
+
+function CampinoPreview() {
+  return (
+    <div data-testid="campino-page" className={`campino-page ${pageTop} pb-20 md:pb-28`}>
+      <div className={pageContainer}>
+        <PageHeading eyebrow="Anteprima prenotazioni" color="var(--site-text-orange)" compact>
+          {CAMPINO_NAME}{" "}
+          <span className="font-serif font-normal italic text-[color:var(--site-text-orange)]">
+            multisport.
+          </span>
+        </PageHeading>
+        <PageReveal className={`mt-4 max-w-2xl ${pageLead}`}>
+          Il campo dell’Oratorio a Cerbara è in progetto. Qui puoi provare a scegliere
+          uno sport e un turno con disponibilità di esempio.
+        </PageReveal>
+        <div className="mt-8 sm:mt-10">
+          <CampinoBooking />
+        </div>
+        <div className="mt-10 border-t border-[#E7E2DA] pt-5">
+          <Link
+            to="/"
+            state={{ scrollTo: "modulo-contatti" }}
+            className={`${outlineAction} ${controlFocus} text-sm`}
+          >
+            Proponi un torneo o una festa <ArrowUpRight aria-hidden="true" size={17} />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }

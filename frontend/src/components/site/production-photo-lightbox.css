@@ -4,6 +4,21 @@
 	--photo-viewer-right: calc(env(safe-area-inset-right, 0px) + var(--photo-viewer-side));
 	--photo-viewer-top: calc(var(--site-safe-top, 0px) + 0.5rem);
 	--photo-viewer-bottom: calc(var(--site-safe-bottom, 0px) + 0.5rem);
+	--photo-viewer-image-gap: clamp(0.5rem, 2vmin, 1.25rem);
+	--photo-viewer-desktop-max-height: 95%;
+	--photo-viewer-mobile-portrait-max-height: 80%;
+}
+
+@media (pointer: fine) {
+	.production-photo-lightbox img {
+		max-height: var(--photo-viewer-desktop-max-height);
+	}
+}
+
+@media (pointer: coarse) and (max-width: 639px), (pointer: coarse) and (max-height: 479px) and (orientation: landscape) {
+	.production-photo-lightbox img[data-portrait] {
+		max-height: var(--photo-viewer-mobile-portrait-max-height);
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {

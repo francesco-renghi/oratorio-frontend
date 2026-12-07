@@ -34,10 +34,11 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   galleryVisible impostalo a false per conservare i dati senza mostrare la galleria
 //   galleryTitle titolo facoltativo della galleria
 //   galleryMosaic impostalo a true per usare la griglia fotografica della homepage
+//   galleryFullscreen abilita il visualizzatore a schermo intero
 //   galleryRowBreaks indici delle foto che aprono una nuova riga a larghezze proporzionali
 //   galleryColor colore facoltativo per l’accento del titolo e dell’etichetta della galleria
 //   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
-//   videos    video: { title: "Titolo del video", url: "https://..." }
+//   videos    video: { title: "Titolo del video", url: "https://...", embedUrl: "https://..." }
 
 export const TEATRO_INTRO = [
   "Il teatro dell’Oratorio PerDiQua nasce dall’impegno condiviso di chi mette a disposizione tempo, idee e competenze. In questa pagina raccogliamo gli spettacoli e i progetti che nascono intorno a essi.",
@@ -56,6 +57,7 @@ export const PRODUCTIONS = [
     galleryTitleAccent: "in immagini",
     galleryMosaic: true,
     galleryRowBreaks: [2, 5, 7, 10, 12, 14, 16, 19, 21],
+    galleryFullscreen: true,
     galleryColor: "#71BEC8",
     color: "#246C79",
     homePosterColor: "#B92425",
@@ -271,11 +273,12 @@ export const PRODUCTIONS = [
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
     secondaryColor: "#d0181f",
-    // editorialColor: "#A45700",
+    editorialColor: "var(--site-text-orange)",
     galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
     galleryTitleAccent: "in immagini",
     galleryMosaic: true,
+    galleryFullscreen: true,
     galleryAlbum: {
       label: "Guarda tutte le foto",
       url: "https://photos.app.goo.gl/WWffJ2tWPj8mTJGQ6",
@@ -716,6 +719,12 @@ export const PRODUCTIONS = [
         alt: "Tre persone mostrano sul palco lo striscione azzurro «Grazie Virgi» dell’A.I.P.D. Perugia.",
       },
     ],
-    videos: [],
+    videos: [
+      {
+        title: "Trailer di Re Leone – Lei Vive in Noi",
+        url: "https://www.youtube.com/watch?v=bxLiwCvwp34",
+        embedUrl: "https://www.youtube.com/embed/bxLiwCvwp34?si=s5zpZ_RW0YMDkGy8",
+      },
+    ],
   },
 ];

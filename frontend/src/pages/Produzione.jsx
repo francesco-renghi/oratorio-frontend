@@ -60,17 +60,29 @@ const Videos = ({ videos }) =>
         <PageReveal>
           <h2 className={sectionTitle}>Video</h2>
         </PageReveal>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="mt-8 grid max-w-3xl gap-6">
           {videos.map((v) => (
-            <a
-              key={v.url}
-              href={v.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${outlineAction} ${controlFocus}`}
-            >
-              <Play aria-hidden="true" className="h-4 w-4 shrink-0" /> {v.title}
-            </a>
+            <div key={v.url}>
+              {v.embedUrl && (
+                <iframe
+                  src={v.embedUrl}
+                  title={v.title}
+                  className="mb-4 block aspect-video w-full rounded-2xl border-0 bg-[#19191B]"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              )}
+              <a
+                href={v.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${outlineAction} ${controlFocus}`}
+              >
+                <Play aria-hidden="true" className="h-4 w-4 shrink-0" /> {v.title}
+              </a>
+            </div>
           ))}
         </div>
       </div>
@@ -205,6 +217,7 @@ export default function Produzione() {
           color={editorialColor}
         />
       ))}
+      <Videos videos={p.videos} />
       {p.groups.map((g) => (
         <People key={g.title} group={g} />
       ))}
@@ -227,10 +240,10 @@ export default function Produzione() {
           mosaic={p.galleryMosaic}
           rowBreaks={p.galleryRowBreaks}
           album={p.galleryAlbum}
+          fullscreen={p.galleryFullscreen}
           color={p.galleryColor ?? p.color}
         />
       )}
-      <Videos videos={p.videos} />
     </div>
   );
 }

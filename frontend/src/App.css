@@ -1,5 +1,7 @@
 :root {
 	background-color: #faf8f5;
+	--site-text-blue: #006E9B;
+	--site-text-orange: #A45700;
 	--site-safe-top: env(safe-area-inset-top, 0px);
 	--site-safe-bottom: env(safe-area-inset-bottom, 0px);
 	--site-navbar-row-height: 72px;
@@ -162,6 +164,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.site-nav-shell,
+	.site-nav-shell::after {
+		transition: none;
+	}
+
 	.animate-marquee {
 		animation: none;
 	}

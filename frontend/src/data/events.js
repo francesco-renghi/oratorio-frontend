@@ -90,7 +90,7 @@ export const EVENTS = [
     date: "2026-12-20",
     time: "18:00",
     endTime: "20:00",
-    place: "Oratorio PerDiQua",
+    place: "Teatro PerDiQua",
     category: "Famiglie",
     description:
       'Secondo incontro dell’appuntamento \"Di Fiore in Verso\". La prof.ssa Francesca Battistoni, accompagnata dalle sue studentesse, ci racconterà la poesia "Il Gelsomino Notturno" di Giovanni Pascoli.',
@@ -102,7 +102,7 @@ export const EVENTS = [
     date: "2026-12-27",
     time: "21:00",
     endTime: "23:00",
-    place: "Oratorio Ored’Oro, Trestina",
+    place: "Teatro Ored’Oro, Trestina",
     category: "Feste",
     description:
       "Concerto di musica cristiana dedicato al Natale con la band One Way Worship.",

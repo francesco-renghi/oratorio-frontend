@@ -51,7 +51,7 @@ export default function Teatro() {
 		<div data-testid="teatro-page">
 			<section className={`${pageTop} pb-12 md:pb-16`}>
 				<div id="teatro-palcoscenico" className={pageContainer}>
-					<PageHeading eyebrow="Palcoscenico" color="#F39200">
+					<PageHeading eyebrow="Palcoscenico" color="var(--site-text-orange)">
 						Teatro<span className="text-[#F39200]">.</span>
 					</PageHeading>
 					<PageReveal

@@ -1,0 +1,13 @@
+.campino-page:has(.campino-summary-bar) {
+  padding-bottom: calc(8rem + var(--site-safe-bottom));
+}
+
+@keyframes campino-summary-in {
+  from { transform: translate(-50%, 100%); }
+  to { transform: translate(-50%, 0); }
+}
+
+@keyframes campino-summary-out {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, 100%); }
+}

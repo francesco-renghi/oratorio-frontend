@@ -15,6 +15,7 @@ export const IMG = {
 };
 
 export const CAMPINO_NAME = "CampinoPDQ";
+export const CAMPINO_STATUS = "In progetto";
 
 export const ACTIVITIES = [
   {
@@ -38,8 +39,8 @@ export const ACTIVITIES = [
   {
     key: "sport",
     title: "Sport & Tornei",
-    tag: CAMPINO_NAME,
-    text: "Calcetto, pallavolo, pallacanestro e giochi di squadra dove vince chi partecipa. PRESTO IN ARRIVO IL NUOVO CAMPO MULTISPORT!",
+    tag: `${CAMPINO_NAME} · ${CAMPINO_STATUS}`,
+    text: "Il futuro campo multisport sarà uno spazio per il calcetto, la pallavolo, la pallacanestro e i giochi di squadra.",
     img: IMG.kids,
     color: "#F39200",
     span: "md:col-span-5",
@@ -79,7 +80,7 @@ export const GALLERY = [
     alt: "Ragazzi che giocano all’aperto",
     cls: "md:col-span-2 md:row-span-2",
   },
-  { src: IMG.territory, alt: "Colline dell’Alta Valle del Tevere", cls: "" },
+  { src: IMG.territory, alt: "Colline riflesse nell’acqua", cls: "" },
   { src: IMG.sports, alt: "Bambini durante un’attività sportiva", cls: "" },
   {
     src: IMG.creative,
@@ -163,6 +164,7 @@ export const scrollToId = (id, { immediate = false } = {}) => {
     top = window.scrollY + sectionTop - navbarBottom - 12;
   }
 
-  if (window.__lenis) window.__lenis.scrollTo(top, { immediate });
-  else window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
+  const skipAnimation = immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.__lenis) window.__lenis.scrollTo(top, { immediate: skipAnimation });
+  else window.scrollTo({ top, behavior: skipAnimation ? "instant" : "smooth" });
 };

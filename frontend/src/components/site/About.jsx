@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Reveal, Eyebrow } from "./Reveal";
 import { asset } from "@/lib/content";
@@ -25,6 +25,7 @@ const VALUES = [
 ];
 
 export const About = () => {
+  const reducedMotion = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -44,7 +45,7 @@ export const About = () => {
           <Reveal>
             <div className="relative aspect-square overflow-hidden rounded-t-full bg-[#F3EFEA]">
               <motion.img
-                style={{ y, scale: 1.05 }}
+                style={{ y: reducedMotion ? 0 : y, scale: 1.05 }}
                 src={asset("img/oratorio-fuori-800.webp")}
                 srcSet={`${asset("img/oratorio-fuori-800.webp")} 800w, ${asset("img/oratorio-fuori.webp")} 1600w`}
                 sizes="(min-width: 1400px) 527px, (min-width: 768px) calc(41.667vw - 57px), calc(100vw - 40px)"
