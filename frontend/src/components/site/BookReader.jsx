@@ -61,7 +61,7 @@ export default function BookReader({ pages }) {
 					data-testid="libro-estratto-trigger"
 					className={`mt-6 ${buttonClass} px-6 py-2.5 text-base`}
 				>
-					Leggi un estratto
+					Leggi il 1º capitolo
 				</button>
 			</DialogTrigger>
 			<PageDialogContent

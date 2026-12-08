@@ -64,10 +64,11 @@ export const EVENTS = [
     description:
       "Presentazione ufficiale del nostro primo libro che parla proprio della nostra comunità. Il passaggio dall’IO al NOI...",
     freeEntry: true,
-    poster: "img/eventi/il-giorno-dopo-oggi.webp",
+    poster: "img/eventi/presentazione-il-giorno-dopo-oggi.webp",
     shareImage: "img/eventi/il-giorno-dopo-oggi-condivisione.jpg",
-    posterAlt: "Copertina di Il Giorno dopo Oggi, con foglie gialle di ginkgo",
-    posterSize: { width: 1058, height: 1600 },
+    posterAlt:
+      "Il Giorno dopo Oggi di Francesco Falomi, con la copertina verde e le foglie gialle di ginkgo",
+    posterSize: { width: 1080, height: 1350 },
   },
   {
     slug: "seguilastella-2026",
@@ -118,7 +119,7 @@ export const EVENTS = [
     date: "2027-01-05",
     time: "21:00",
     endTime: "23:00",
-    place: "Oratorio Ored’Oro, Trestina",
+    place: "Teatro Ored’Oro, Trestina",
     category: "Feste",
     description:
       "Concerto di musica cristiana dedicato al Natale con la band One Way Worship.",
