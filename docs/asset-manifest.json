@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./static/css/main.4c2a551d.css",
-    "main.js": "./static/js/main.99b5e6eb.js",
+    "main.js": "./static/js/main.09499839.js",
     "static/media/bricolage-grotesque-latin-wght-normal.woff2": "./static/media/bricolage-grotesque-latin-wght-normal.33dc50de61baed86588e.woff2",
     "static/media/jetbrains-mono-latin-700-normal.woff": "./static/media/jetbrains-mono-latin-700-normal.910bb30c8bd5964b3635.woff",
     "static/media/jetbrains-mono-latin-400-normal.woff": "./static/media/jetbrains-mono-latin-400-normal.1fef352a4021940e309a.woff",
@@ -51,10 +51,10 @@
     "static/media/jetbrains-mono-cyrillic-ext-700-normal.woff2": "./static/media/jetbrains-mono-cyrillic-ext-700-normal.5ec92f9402c68a8c4489.woff2",
     "index.html": "./index.html",
     "main.4c2a551d.css.map": "./static/css/main.4c2a551d.css.map",
-    "main.99b5e6eb.js.map": "./static/js/main.99b5e6eb.js.map"
+    "main.09499839.js.map": "./static/js/main.09499839.js.map"
   },
   "entrypoints": [
     "static/css/main.4c2a551d.css",
-    "static/js/main.99b5e6eb.js"
+    "static/js/main.09499839.js"
   ]
 }

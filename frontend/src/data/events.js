@@ -79,11 +79,11 @@ export const EVENTS = [
     place: "Pro Loco di Cerbara",
     category: "Feste",
     description:
-      'Giornata dedicata al Natale: canti, musica, sfilata dei "Babbi Natale", laboratori per bimbi e tanto cibo!',
+      "Giornata dedicata al Natale: pomeriggio di magia, musica e atmosfera natalizia per grandi e piccini!\nPer tutta la giornata saranno attivi Bar e Area Food e tanti spazi natalizi dedicati ai più piccoli.",
     freeEntry: true,
-    poster: "img/eventi/segui-la-stella.webp",
-    posterAlt: "Scritta Segui la Stella su uno sfondo stellato",
-    posterSize: { width: 1600, height: 1600 },
+    poster: "img/eventi/segui-la-stella-2026.jpg",
+    posterAlt: "Locandina rossa di Segui la Stella con una stella dorata e un albero verde. Sabato 19 dicembre, area verde della Pro Loco di Cerbara.",
+    posterSize: { width: 1088, height: 1344 },
   },
   {
     slug: "difioreinverso_2-2026",
@@ -94,7 +94,7 @@ export const EVENTS = [
     place: "Teatro PerDiQua",
     category: "Famiglie",
     description:
-      'Secondo incontro dell’appuntamento \"Di Fiore in Verso\". La prof.ssa Francesca Battistoni, accompagnata dalle sue studentesse, ci racconterà la poesia "Il Gelsomino Notturno" di Giovanni Pascoli.',
+      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La prof.ssa Francesca Battistoni, accompagnata dalle sue studentesse, ci racconterà la poesia "Il Gelsomino Notturno" di Giovanni Pascoli.',
     freeEntry: true,
   },
   {
