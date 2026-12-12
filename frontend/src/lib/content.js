@@ -138,14 +138,9 @@ export const PARISH = {
 export const asset = (path) =>
   path ? `${process.env.PUBLIC_URL}/${path}` : "";
 
-// MODULO CONTATTI
-//   email            casella dell’Oratorio: se compilata, sul sito compare come link email cliccabile.
-//   formEndpoint     indirizzo del servizio esterno che recapita i messaggi. Finché è vuoto il modulo resta disattivato.
-//   formExtraFields  campi fissi richiesti dal servizio scelto (es. la chiave pubblica del modulo).
+// RECAPITI
 export const CONTACT = {
   email: "oratorioperdiqua@gmail.com",
-  formEndpoint: "https://formspree.io/f/xyewrjlr",
-  formExtraFields: {},
 };
 
 export const scrollToId = (id, { immediate = false } = {}) => {

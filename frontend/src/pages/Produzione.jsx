@@ -22,6 +22,7 @@ import {
   Zoomable,
 } from "@/components/site/Editorial";
 import { PRODUCTIONS } from "@/data/teatro";
+import { cn } from "@/lib/utils";
 
 const BackLink = () => (
   <PageBackLink to="/teatro" data-testid="production-back-link">
@@ -68,25 +69,20 @@ const Videos = ({ videos, eyebrow, color }) =>
         </PageReveal>
         <div className="grid min-w-0 gap-6 lg:col-span-7 lg:col-start-6">
           {videos.map((v) => (
-            <div key={v.url}>
-              {v.embedUrl && (
-                <iframe
-                  src={v.embedUrl}
-                  title={v.title}
-                  className="mb-4 block aspect-video w-full rounded-2xl border-0 bg-[#19191B]"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              )}
+            <div key={v.url} className="rounded-2xl border border-[#E7E2DA] bg-white p-5 sm:p-8">
+              <h3 className="font-display text-xl font-extrabold">{v.title}</h3>
+              <p className="mt-2 text-[#5A5960]">Il video si apre su YouTube in una nuova scheda.</p>
               <a
                 href={v.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${outlineAction} ${controlFocus}`}
+                className={cn(
+                  outlineAction,
+                  controlFocus,
+                  "mt-5 hover:border-[#FF0033] hover:bg-[#FF0033] hover:text-white",
+                )}
               >
-                <Play aria-hidden="true" className="h-4 w-4 shrink-0" /> {v.title}
+                <Play aria-hidden="true" className="h-4 w-4 shrink-0" /> Guarda su YouTube
               </a>
             </div>
           ))}

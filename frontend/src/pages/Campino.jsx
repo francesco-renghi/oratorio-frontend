@@ -42,7 +42,7 @@ function CampinoProject() {
             <Link
               data-testid="campino-contact-btn"
               to="/"
-              state={{ scrollTo: "modulo-contatti" }}
+              state={{ scrollTo: "contatti" }}
               className={`mt-8 ${outlineAction} ${controlFocus}`}
             >
               Chiedi informazioni
@@ -114,7 +114,7 @@ function CampinoPreview() {
         <div className="mt-10 border-t border-[#E7E2DA] pt-5">
           <Link
             to="/"
-            state={{ scrollTo: "modulo-contatti" }}
+            state={{ scrollTo: "contatti" }}
             className={`${outlineAction} ${controlFocus} text-sm`}
           >
             Proponi un torneo o una festa <ArrowUpRight aria-hidden="true" size={17} />

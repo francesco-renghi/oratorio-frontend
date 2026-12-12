@@ -63,3 +63,15 @@ export function PageDialogContent({ className, closeClassName, ...props }) {
 		/>
 	);
 }
+
+export function ImageDialogContent({ className, ...props }) {
+	return (
+		<PageDialogContent
+			aria-describedby={undefined}
+			closeLabel="Chiudi visualizzatore"
+			closeClassName="z-10 border-2 border-[#19191B] bg-[#FAF8F5] text-[#19191B] opacity-100 hover:border-[#009FE3] hover:bg-[#009FE3] focus:ring-white focus:ring-offset-[#19191B] motion-safe:transition-colors"
+			className={cn("max-w-5xl overflow-hidden rounded-2xl border-0 bg-[#19191B] p-0 sm:rounded-2xl", className)}
+			{...props}
+		/>
+	);
+}

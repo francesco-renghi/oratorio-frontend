@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Dialog, DialogTitle } from "@/components/ui/dialog";
-import { controlFocus, PageDialogContent } from "./InternalPage";
+import { controlFocus, ImageDialogContent } from "./InternalPage";
 import { Reveal, Eyebrow } from "./Reveal";
 import { GALLERY } from "@/lib/content";
 
@@ -66,12 +66,8 @@ export const Gallery = () => {
 				</p>
 			</div>
 			<Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
-				<PageDialogContent
+				<ImageDialogContent
 					data-testid="gallery-lightbox"
-					aria-describedby={undefined}
-					closeLabel="Chiudi visualizzatore"
-					closeClassName="opacity-100 focus:ring-white focus:ring-offset-[#19191B] data-[state=open]:bg-[#19191B] data-[state=open]:text-white"
-					className="max-w-5xl p-0 overflow-hidden bg-[#19191B] border-0 rounded-2xl"
 					onCloseAutoFocus={(event) => {
 						event.preventDefault();
 						opener.current?.focus({ preventScroll: true });
@@ -85,7 +81,7 @@ export const Gallery = () => {
 							className="w-full max-h-[80vh] object-contain"
 						/>
 					)}
-				</PageDialogContent>
+				</ImageDialogContent>
 			</Dialog>
 		</section>
 	);

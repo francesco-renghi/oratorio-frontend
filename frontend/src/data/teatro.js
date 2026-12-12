@@ -39,7 +39,7 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   galleryColor colore facoltativo per l’accento del titolo e dell’etichetta della galleria
 //   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
 //   videoEyebrow etichetta facoltativa sopra il titolo della sezione video
-//   videos    video: { title: "Titolo del video", url: "https://...", embedUrl: "https://..." }
+//   videos    video: { title: "Titolo del video", url: "https://..." }
 
 export const TEATRO_INTRO = [
   "Il teatro dell’Oratorio PerDiQua nasce dall’impegno condiviso di chi mette a disposizione tempo, idee e competenze. In questa pagina raccogliamo gli spettacoli e i progetti che nascono intorno a essi.",
@@ -741,7 +741,6 @@ export const PRODUCTIONS = [
       {
         title: "Trailer di Re Leone – Lei Vive in Noi",
         url: "https://www.youtube.com/watch?v=bxLiwCvwp34",
-        embedUrl: "https://www.youtube.com/embed/bxLiwCvwp34?si=s5zpZ_RW0YMDkGy8",
       },
     ],
   },

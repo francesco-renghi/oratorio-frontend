@@ -10,13 +10,13 @@ import {
 } from "lucide-react";
 import {
   Dialog,
-  DialogContent,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Eyebrow } from "./Reveal";
 import { ProductionPhotoLightbox } from "./ProductionPhotoLightbox";
 import {
+  ImageDialogContent,
   PageDialogContent,
   PageReveal,
   controlFocus,
@@ -39,7 +39,6 @@ export const Zoomable = ({
   shadowOffset = 12,
   internal = false,
 }) => {
-  const Content = internal ? PageDialogContent : DialogContent;
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -69,22 +68,21 @@ export const Zoomable = ({
           </span>
         </button>
       </DialogTrigger>
-      <Content
+      <ImageDialogContent
         data-testid={`${testid}-lightbox`}
-        aria-describedby={undefined}
-        className={`w-auto max-w-[94vw] p-0 overflow-hidden bg-[#19191B] border-0 rounded-xl${internal ? " pt-14" : ""}`}
+        className="w-auto max-w-[94vw] focus:outline-none"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          event.currentTarget.focus({ preventScroll: true });
+        }}
       >
         <DialogTitle className="sr-only">{alt}</DialogTitle>
         <img
           src={asset(src)}
           alt={alt}
-          className={
-            internal
-              ? "block h-auto w-auto max-h-[calc(100dvh-6rem)] max-w-[94vw]"
-              : "block h-auto w-auto max-h-[88vh] max-w-[94vw]"
-          }
+          className="block h-auto w-auto max-h-[85dvh] max-w-[94vw] object-contain"
         />
-      </Content>
+      </ImageDialogContent>
     </Dialog>
   );
 };

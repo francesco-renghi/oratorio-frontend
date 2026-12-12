@@ -102,7 +102,7 @@ const AgendaRow = ({ event, today }) => {
       }}
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
-      className={`grid min-h-20 items-center gap-x-1.5 rounded-lg px-1 py-2.5 transition-colors duration-200 [-webkit-tap-highlight-color:rgba(25,25,27,0.08)] hover:bg-white focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#19191B] active:bg-[#F3EFEA] data-[pressed=true]:bg-[#F3EFEA] motion-reduce:transition-none min-[375px]:gap-x-2.5 sm:gap-x-4 sm:px-2 ${
+      className={`group/agenda grid min-h-20 items-center gap-x-1.5 rounded-lg px-1 py-2.5 transition-colors duration-200 [-webkit-tap-highlight-color:rgba(25,25,27,0.08)] hover:bg-white focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#19191B] active:bg-[#F3EFEA] data-[pressed=true]:bg-[#F3EFEA] motion-reduce:transition-none min-[375px]:gap-x-2.5 sm:gap-x-4 sm:px-2 ${
         event.poster
           ? "grid-cols-[auto_minmax(0,1fr)_auto_auto]"
           : "grid-cols-[auto_minmax(0,1fr)_auto]"
@@ -128,7 +128,7 @@ const AgendaRow = ({ event, today }) => {
         </span>
       </time>
       <div className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
-        <h3 className="font-display text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
+        <h3 className="font-display text-lg font-extrabold leading-snug tracking-tight underline-offset-2 group-focus-visible/agenda:underline [@media(hover:hover)]:group-hover/agenda:underline motion-safe:transition-transform motion-safe:duration-200 motion-safe:[@media(hover:hover)]:group-hover/agenda:translate-x-1 sm:text-xl">
           {event.title}
         </h3>
         <span className="sr-only">{event.category}</span>
