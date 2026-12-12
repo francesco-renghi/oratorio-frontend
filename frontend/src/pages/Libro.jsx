@@ -1,5 +1,6 @@
 import BookPreview from "@/components/site/BookPreview";
 import BookReader from "@/components/site/BookReader";
+import { TitlePeriod } from "@/components/site/TitlePeriod";
 import {
   PageHeading,
   PageReveal,
@@ -20,10 +21,7 @@ export default function Libro() {
   const hasExcerpt = LIBRO.excerpt.length > 0;
   const editorialTextColor = LIBRO.coverShadowColor;
   return (
-    <div
-      data-testid="libro-page"
-      style={{ "--eyebrow-line-color": LIBRO.editorialColor }}
-    >
+    <div data-testid="libro-page">
       <section className={`${pageTop} pb-16 md:pb-24`}>
         <div
           className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}
@@ -35,6 +33,7 @@ export default function Libro() {
           >
             <PageHeading eyebrow="Editoria" color={editorialTextColor}>
               Il Nostro Libro
+              <TitlePeriod color={LIBRO.coverShadowColor} />
             </PageHeading>
             <PageReveal delay={0.2}>
               <h2
@@ -55,6 +54,8 @@ export default function Libro() {
               <ContactLinks
                 email={LIBRO.email}
                 instagram={LIBRO.instagram}
+                hoverColor={LIBRO.editorialColor}
+                hoverTextColor={editorialTextColor}
                 testid="libro"
               />
             </PageReveal>

@@ -1,3 +1,4 @@
+import { TitlePeriod } from "./TitlePeriod";
 import { toast } from "sonner";
 import { Copy, Heart, Landmark } from "lucide-react";
 import {
@@ -71,7 +72,7 @@ export const Support = () => {
             <h2 className="mt-6 font-display font-extrabold tracking-[-0.04em] leading-[0.9] break-words text-4xl min-[375px]:text-5xl sm:text-6xl lg:text-8xl">
               Il tuo 5×1000{" "}
               <span className="font-serif italic font-normal">
-                non costa nulla.
+                non costa nulla<TitlePeriod />
               </span>
             </h2>
           </Reveal>

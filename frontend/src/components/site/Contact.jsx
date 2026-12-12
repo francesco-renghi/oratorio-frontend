@@ -25,12 +25,12 @@ export const Contact = () => (
 		<div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:px-10 lg:grid-cols-12 lg:gap-14">
 			<div className="lg:col-span-5">
 				<Reveal>
-					<Eyebrow color="var(--site-text-blue)">Contatti</Eyebrow>
+					<Eyebrow color="#009FE3">Contatti</Eyebrow>
 				</Reveal>
 				<Reveal delay={0.1}>
 					<h2 className="mt-6 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
 						Passa a{" "}
-						<span className="font-serif font-normal italic text-[color:var(--site-text-blue)]">
+						<span className="font-serif font-normal italic text-[#009FE3]">
 							trovarci.
 						</span>
 					</h2>

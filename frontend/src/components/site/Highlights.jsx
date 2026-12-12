@@ -48,7 +48,7 @@ const Book = () => (
       </Reveal>
     )}
     <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-      <Eyebrow color="var(--site-text-blue)">Il Nostro Libro</Eyebrow>
+      <Eyebrow color="#009FE3">Il Nostro Libro</Eyebrow>
       <h3 className="mt-6 font-serif italic text-5xl sm:text-6xl lg:text-7xl leading-[0.95] text-[#19191B]">
         {LIBRO.title}
       </h3>
@@ -97,10 +97,10 @@ const Theatre = () => (
       </Reveal>
     )}
     <Reveal delay={0.1} className="lg:col-span-5 lg:order-1">
-      <Eyebrow color="var(--site-text-orange)">Teatro</Eyebrow>
+      <Eyebrow color="#F39200">Teatro</Eyebrow>
       <h3 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl text-[#19191B]">
         Sul palco,{" "}
-        <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
+        <span className="font-serif italic font-normal text-[#F39200]">
           insieme.
         </span>
       </h3>

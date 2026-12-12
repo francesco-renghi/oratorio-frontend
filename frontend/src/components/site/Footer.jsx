@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { Link } from "react-router-dom";
 import { CAMPINO_NAME, CONTACT, ORG } from "@/lib/content";
 import { SocialLinks } from "./SocialLinks";
 import { useGo } from "@/lib/nav";
@@ -84,6 +85,9 @@ export const Footer = () => {
 								{l}
 							</button>
 						))}
+						<Link to="/privacy" className="text-zinc-300 hover:text-white transition-colors">
+							Privacy e cookie
+						</Link>
 					</div>
 				</div>
 				<p

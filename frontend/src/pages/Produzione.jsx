@@ -184,6 +184,7 @@ export default function Produzione() {
                 <ContactLinks
                   email={p.email}
                   instagram={p.instagram}
+                  hoverColor={p.secondaryColor}
                   testid="production"
                 />
               </PageReveal>

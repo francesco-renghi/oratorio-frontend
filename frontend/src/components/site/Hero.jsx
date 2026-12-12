@@ -1,4 +1,6 @@
+import { TitlePeriod } from "./TitlePeriod";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   motion,
   useMotionValue,
@@ -8,7 +10,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { CAMPINO_NAME, IMG, scrollToId } from "@/lib/content";
+import { LIBRO } from "@/data/libro";
+import { CAMPINO_NAME, IMG, asset, scrollToId } from "@/lib/content";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -189,7 +192,7 @@ export const Hero = () => {
                   />
                 </motion.svg>
               </span>
-              <span className="text-[#009FE3]">.</span>
+              <TitlePeriod color="#009FE3" />
             </Line>
           </h1>
           <motion.div
@@ -223,6 +226,34 @@ export const Hero = () => {
                 Prossimi eventi <ArrowDownRight className="h-4 w-4" />
               </button>
             </div>
+            {/* Richiamo temporaneo per l’uscita del libro. */}
+            <Link
+              to="/libro"
+              data-testid="hero-book-launch"
+              aria-label={`Scopri il nostro primo libro, ${LIBRO.title}. In uscita il 13 dicembre.`}
+              className="group mt-5 flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#39275B]/25 bg-[#c8d5a9]/50 p-2.5 pr-3 text-[#39275B] transition-colors hover:bg-[#c8d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:gap-4 sm:px-4"
+            >
+              <img
+                src={asset(LIBRO.cover)}
+                alt=""
+                width={LIBRO.coverSize.width}
+                height={LIBRO.coverSize.height}
+                loading="lazy"
+                className="h-14 w-auto shrink-0 rounded-sm"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold sm:text-sm">
+                  Il nostro primo libro · 13 dicembre
+                </span>
+                <span className="mt-0.5 block font-display text-lg font-extrabold leading-tight sm:text-xl">
+                  {LIBRO.title}
+                </span>
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+              />
+            </Link>
           </motion.div>
         </div>
         <div className="lg:col-span-5 px-6 sm:px-16 lg:px-0">

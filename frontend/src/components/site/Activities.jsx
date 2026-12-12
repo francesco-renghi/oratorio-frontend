@@ -60,12 +60,12 @@ export const Activities = () => {
 				<div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
 					<div>
 						<Reveal>
-							<Eyebrow color="var(--site-text-blue)">Attività</Eyebrow>
+							<Eyebrow color="#009FE3">Attività</Eyebrow>
 						</Reveal>
 						<Reveal delay={0.1}>
 							<h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
 								Sei strade,{" "}
-								<span className="font-serif italic font-normal text-[color:var(--site-text-blue)]">
+								<span className="font-serif italic font-normal text-[#009FE3]">
 									un solo cortile.
 								</span>
 							</h2>

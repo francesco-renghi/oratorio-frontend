@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { Eyebrow } from "./Reveal";
 import { ProductionPhotoLightbox } from "./ProductionPhotoLightbox";
+import { SocialIconLink } from "./SocialLinks";
 import {
   ImageDialogContent,
   PageDialogContent,
@@ -87,33 +88,29 @@ export const Zoomable = ({
   );
 };
 
-const lineLink = `inline-flex min-h-11 w-fit max-w-full items-center gap-2 rounded-sm font-semibold text-[#19191B] underline decoration-2 underline-offset-4 transition-colors hover:text-[#D60B52] motion-reduce:transition-none [overflow-wrap:anywhere] ${controlFocus}`;
-
 // Recapiti dedicati (email e Instagram): compaiono solo se compilati.
-export const ContactLinks = ({ email, instagram, testid }) =>
+export const ContactLinks = ({ email, instagram, testid, hoverColor, hoverTextColor }) =>
   (email || instagram) && (
-    <div className="mt-5 flex flex-col text-sm">
+    <div
+      className="mt-5 flex gap-3"
+      style={{ "--site-social-hover": hoverColor, "--site-social-hover-text": hoverTextColor }}
+    >
       {email && (
-        <a
-          data-testid={`${testid}-email-link`}
+        <SocialIconLink
+          icon={Mail}
+          testid={`${testid}-email-link`}
           href={`mailto:${email}`}
-          className={lineLink}
-        >
-          <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />{" "}
-          <span>{email}</span>
-        </a>
+          label={`Scrivi a ${email}`}
+        />
       )}
       {instagram && (
-        <a
-          data-testid={`${testid}-instagram-link`}
+        <SocialIconLink
+          icon={Instagram}
+          testid={`${testid}-instagram-link`}
           href={instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={lineLink}
-        >
-          <Instagram aria-hidden="true" className="h-4 w-4 shrink-0" />{" "}
-          Instagram
-        </a>
+          label="Apri il profilo Instagram"
+          external
+        />
       )}
     </div>
   );

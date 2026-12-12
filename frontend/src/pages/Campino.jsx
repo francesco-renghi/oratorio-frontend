@@ -2,7 +2,13 @@ import { ArrowUpRight, CalendarOff, Hammer } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CampinoBooking } from "@/components/site/CampinoBooking";
 import {
-  PageHeading, PageReveal, controlFocus, outlineAction, pageContainer, pageLead, pageTop,
+  PageHeading,
+  PageReveal,
+  controlFocus,
+  outlineAction,
+  pageContainer,
+  pageLead,
+  pageTop,
 } from "@/components/site/InternalPage";
 import { CAMPINO_NAME, CAMPINO_STATUS } from "@/lib/content";
 
@@ -15,17 +21,13 @@ export default function Campino() {
 
 function CampinoProject() {
   return (
-    <section
-      data-testid="campino-page"
-      className={`${pageTop} pb-24 md:pb-36`}
-    >
-      <div className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}>
+    <section data-testid="campino-page" className={`${pageTop} pb-24 md:pb-36`}>
+      <div
+        className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}
+      >
         <div className="min-w-0 lg:col-span-7">
-          <PageHeading eyebrow={CAMPINO_NAME} color="var(--site-text-orange)">
-            {CAMPINO_NAME}{" "}
-            <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
-              multisport.
-            </span>
+          <PageHeading eyebrow="SPORTS" color="#F39200" withPeriod>
+            {CAMPINO_NAME}
           </PageHeading>
           <PageReveal delay={0.2}>
             <p
@@ -76,7 +78,10 @@ function CampinoProject() {
               className="mt-8 flex gap-4 items-start border-t border-[#E7E2DA] pt-6"
             >
               <span className="h-11 w-11 shrink-0 rounded-full grid place-items-center bg-[#F3EFEA]">
-                <CalendarOff aria-hidden="true" className="h-5 w-5 text-[#19191B]" />
+                <CalendarOff
+                  aria-hidden="true"
+                  className="h-5 w-5 text-[#19191B]"
+                />
               </span>
               <div>
                 <p className="font-semibold text-[#19191B]">
@@ -96,17 +101,22 @@ function CampinoProject() {
 
 function CampinoPreview() {
   return (
-    <div data-testid="campino-page" className={`campino-page ${pageTop} pb-20 md:pb-28`}>
+    <div
+      data-testid="campino-page"
+      className={`campino-page ${pageTop} pb-20 md:pb-28`}
+    >
       <div className={pageContainer}>
-        <PageHeading eyebrow="Anteprima prenotazioni" color="var(--site-text-orange)" compact>
-          {CAMPINO_NAME}{" "}
-          <span className="font-serif font-normal italic text-[color:var(--site-text-orange)]">
-            multisport.
-          </span>
+        <PageHeading
+          eyebrow="Anteprima prenotazioni"
+          color="#F39200"
+          compact
+          withPeriod
+        >
+          {CAMPINO_NAME}
         </PageHeading>
         <PageReveal className={`mt-4 max-w-2xl ${pageLead}`}>
-          Il campo dell’Oratorio a Cerbara è in progetto. Qui puoi provare a scegliere
-          uno sport e un turno con disponibilità di esempio.
+          Il campo dell’Oratorio a Cerbara è in progetto. Qui puoi provare a
+          scegliere uno sport e un turno con disponibilità di esempio.
         </PageReveal>
         <div className="mt-8 sm:mt-10">
           <CampinoBooking />
@@ -117,7 +127,8 @@ function CampinoPreview() {
             state={{ scrollTo: "contatti" }}
             className={`${outlineAction} ${controlFocus} text-sm`}
           >
-            Proponi un torneo o una festa <ArrowUpRight aria-hidden="true" size={17} />
+            Proponi un torneo o una festa{" "}
+            <ArrowUpRight aria-hidden="true" size={17} />
           </Link>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
@@ -32,6 +32,8 @@ import Teatro from "@/pages/Teatro";
 import Produzione from "@/pages/Produzione";
 import { Calendario, EventDetail } from "@/pages/Calendario";
 import { scrollToId } from "@/lib/content";
+
+const Privacy = lazy(() => import("@/pages/Privacy"));
 
 const Home = () => (
 	<>
@@ -102,6 +104,7 @@ function App() {
 						<Route path="/teatro/:slug" element={<Produzione />} />
 						<Route path="/eventi" element={<Calendario />} />
 						<Route path="/eventi/:slug" element={<EventDetail />} />
+						<Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
 						<Route path="*" element={<Home />} />
 					</Routes>
 				</main>

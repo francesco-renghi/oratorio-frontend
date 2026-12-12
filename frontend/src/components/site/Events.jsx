@@ -251,12 +251,12 @@ export const Events = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <Reveal>
-              <Eyebrow color="var(--site-text-orange)">Calendario</Eyebrow>
+              <Eyebrow color="#F39200">Calendario</Eyebrow>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
                 Cosa succede{" "}
-                <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
+                <span className="font-serif italic font-normal text-[#F39200]">
                   in oratorio.
                 </span>
               </h2>

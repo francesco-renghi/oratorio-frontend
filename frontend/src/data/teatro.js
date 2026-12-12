@@ -274,7 +274,6 @@ export const PRODUCTIONS = [
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
     secondaryColor: "#d0181f",
-    editorialColor: "var(--site-text-orange)",
     galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
     galleryTitleAccent: "in immagini",
