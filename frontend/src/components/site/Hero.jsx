@@ -12,6 +12,7 @@ import {
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { LIBRO } from "@/data/libro";
 import { CAMPINO_NAME, IMG, asset, scrollToId, unsplashSrcSet } from "@/lib/content";
+import { thumbImage } from "@/lib/thumbs.mjs";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -237,7 +238,8 @@ export const Hero = () => {
               className="group mt-5 flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#39275B]/25 bg-[#c8d5a9]/50 p-2.5 pr-3 text-[#39275B] transition-colors hover:bg-[#c8d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:gap-4 sm:px-4"
             >
               <img
-                src={asset(LIBRO.cover)}
+                {...thumbImage(LIBRO.cover, "cover", asset)}
+                sizes="37px"
                 alt=""
                 width={LIBRO.coverSize.width}
                 height={LIBRO.coverSize.height}

@@ -196,6 +196,8 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
           <Zoomable
             internal={detail}
             src={ev.poster}
+            thumb={detail ? undefined : "poster"}
+            sizes="184px"
             width={ev.posterSize?.width}
             height={ev.posterSize?.height}
             loading="lazy"

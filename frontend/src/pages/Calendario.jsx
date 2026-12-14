@@ -37,6 +37,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
+import { thumbImage } from "@/lib/thumbs.mjs";
 import { usePageMeta } from "@/lib/meta";
 import { downloadEventCalendar } from "@/lib/event-calendar.mjs";
 import { publicEventUrl } from "@/lib/event-links.mjs";
@@ -142,7 +143,8 @@ const AgendaRow = ({ event, today }) => {
       </div>
       {event.poster && (
         <img
-          src={asset(event.poster)}
+          {...thumbImage(event.poster, "poster", asset)}
+          sizes="(min-width: 640px) 56px, 44px"
           alt=""
           loading="lazy"
           decoding="async"

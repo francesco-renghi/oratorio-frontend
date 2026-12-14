@@ -26,11 +26,15 @@ import {
   sectionTitle,
 } from "./InternalPage";
 import { asset } from "@/lib/content";
+import { thumbImage } from "@/lib/thumbs.mjs";
 import { cn } from "@/lib/utils";
 
 // Immagine mostrata intera e ingrandibile con un tocco (copertina, locandine).
+// Con `thumb` (es. "poster") in pagina va la versione ridotta; ingrandita resta l'originale.
 export const Zoomable = ({
   src,
+  thumb,
+  sizes,
   alt,
   color,
   testid,
@@ -50,7 +54,8 @@ export const Zoomable = ({
           className={`group relative block w-full max-w-[380px] mx-auto cursor-pointer${internal ? ` rounded-md ${controlFocus}` : ""}`}
         >
           <img
-            src={asset(src)}
+            {...(thumb ? thumbImage(src, thumb, asset) : { src: asset(src) })}
+            sizes={thumb ? sizes : undefined}
             alt={alt}
             width={width}
             height={height}

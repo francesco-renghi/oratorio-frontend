@@ -3,6 +3,14 @@ const { spawnSync } = require("node:child_process");
 
 const frontend = path.resolve(__dirname, "..");
 const docs = path.resolve(frontend, "../docs");
+
+// Prima della build: versioni ridotte di locandine e copertina in public/img/mini/.
+const thumbs = spawnSync(process.execPath, [path.join(__dirname, "generate-thumbnails.mjs")], {
+	cwd: frontend,
+	stdio: "inherit",
+});
+if (thumbs.status !== 0) process.exit(thumbs.status ?? 1);
+
 const result = spawnSync(
 	process.execPath,
 	[require.resolve("@craco/craco/dist/bin/craco.js"), "build"],

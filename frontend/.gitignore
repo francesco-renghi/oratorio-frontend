@@ -11,6 +11,9 @@
 # production
 /build
 
+# versioni ridotte delle immagini, create da scripts/generate-thumbnails.mjs
+/public/img/mini/
+
 # misc
 .DS_Store
 .env.local
