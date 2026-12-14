@@ -27,7 +27,7 @@ const Card = ({ a, i, reducedMotion }) => (
 			style={a.imgPosition ? { objectPosition: a.imgPosition } : undefined}
 			loading="lazy"
 			decoding="async"
-			className="absolute inset-0 h-full w-full object-cover opacity-80 motion-safe:transition-transform motion-safe:[transition-duration:1.2s] ease-out motion-safe:group-hover:scale-110"
+			className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:[transition-duration:1.2s] ease-out motion-safe:group-hover:scale-110"
 		/>
 		<div className="absolute inset-0 bg-gradient-to-t from-[#19191B] via-[#19191B]/40 to-transparent" />
 		<div

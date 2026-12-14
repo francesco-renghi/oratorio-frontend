@@ -8,15 +8,9 @@ export const unsplashSrcSet = (url, widths = [480, 800, 1200, 1600]) =>
 
 export const IMG = {
   hero: u("photo-1533222481259-ce20eda1e20b"),
-  parachute: u("photo-1606092195730-5d7b9af1efc5"),
-  community: u("photo-1622659097509-4d56de14539e"),
-  sports: u("photo-1604651684549-962bd68d7c5c"),
-  creative: u("photo-1767330855651-238523c49601"),
-  territory: u("photo-1609881142770-5ee704f50b6a"),
+  // unsplash.com/photos/AAz715reF9s
+  homework: u("photo-1678822872007-698d622afeb7"),
   kids: u("photo-1609422644211-a85c36ee36a7"),
-  music: u("photo-1563902315161-7d8184684f79"),
-  field: u("photo-1516283250450-174387a1af6b"),
-  volunteers: u("photo-1758599669406-d5179ccefcb9"),
 };
 
 export const CAMPINO_NAME = "CampinoPDQ";
@@ -28,7 +22,8 @@ export const ACTIVITIES = [
     title: "Doposcuola",
     tag: "Infanzia, Primaria e Medie",
     text: "Compiti insieme e svago, con calma e un sorriso.",
-    img: IMG.creative,
+    img: IMG.homework,
+    alt: "Un bambino fa esercizi di scrittura su un quaderno, tra matite, pennarelli ed evidenziatori.",
     color: "#009FE3",
     span: "md:col-span-7 md:row-span-2",
   },
@@ -92,13 +87,14 @@ export const ACTIVITIES = [
 //   alt       descrizione completa per chi usa il lettore di schermo
 //   cls       spazio occupato nella griglia da computer (es. "md:col-span-2")
 //   position  parte della foto da tenere al centro quando viene ritagliata (facoltativo)
-// Le copie qui sono senza dati di scatto e posizione GPS; la scena del Re Leone è ridotta a 2400 px.
+// Le copie qui sono senza dati di scatto e posizione GPS; la scena del Re Leone è ridotta a 2400 px
+// e dalla gita del Grest è stata tolta la scritta del telefono.
 // Gli originali restano in frontend/originali/galleria/ (fuori da git e dal sito).
 export const GALLERY = [
   {
-    src: "img/galleria/grest-gita.jpg",
-    caption: "Il Grest in gita alla cascata",
-    alt: "Bambini, ragazzi e animatori del Grest in posa sul sentiero, con una grande cascata tra il verde alle spalle.",
+    src: "img/galleria/libro-presentazione.jpg",
+    caption: "Il Giorno dopo Oggi, il nostro libro",
+    alt: "Copie del libro «Il Giorno dopo Oggi» di Francesco Falomi esposte su un tavolo con fiori, pigne e segnalibri dipinti.",
     cls: "md:col-span-2 md:row-span-2",
   },
   {
@@ -108,9 +104,9 @@ export const GALLERY = [
     cls: "",
   },
   {
-    src: "img/galleria/libro-presentazione.jpg",
-    caption: "Il Giorno dopo Oggi, il nostro libro",
-    alt: "Copie del libro «Il Giorno dopo Oggi» di Francesco Falomi esposte su un tavolo con fiori, pigne e segnalibri dipinti.",
+    src: "img/galleria/grest-gita.jpg",
+    caption: "Il Grest in gita alla cascata",
+    alt: "Bambini, ragazzi e animatori del Grest in posa sul sentiero, con una grande cascata tra il verde alle spalle.",
     cls: "",
   },
   {

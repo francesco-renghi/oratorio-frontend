@@ -60,7 +60,7 @@ export const Gallery = () => {
 								style={g.position ? { objectPosition: g.position } : undefined}
 								loading="lazy"
 								decoding="async"
-								className="absolute inset-0 h-full w-full object-cover grayscale-[40%] motion-safe:transition-[transform,filter] motion-safe:[transition-duration:1.1s] motion-safe:group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
+								className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:[transition-duration:1.1s] motion-safe:group-hover:scale-105"
 							/>
 							<span aria-hidden="true" className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#19191B] opacity-0 [@media(hover:none)]:!opacity-100 [@media(hover:none)]:!translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-2 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
 								{g.caption ?? g.alt}
