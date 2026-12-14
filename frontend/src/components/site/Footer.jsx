@@ -2,7 +2,7 @@ import { Logo } from "./Logo";
 import { Link } from "react-router-dom";
 import { CAMPINO_NAME, CONTACT, ORG } from "@/lib/content";
 import { SocialLinks } from "./SocialLinks";
-import { useGo } from "@/lib/nav";
+import { isPlainClick, navHref, useGo } from "@/lib/nav";
 
 export const Footer = () => {
   const go = useGo();
@@ -72,14 +72,19 @@ export const Footer = () => {
               ["sostieni", "5×1000"],
               ["contatti", "Contatti"],
             ].map(([id, l]) => (
-              <button
+              <a
                 key={id}
+                href={navHref(id)}
                 data-testid={`footer-link-${id}`}
-                onClick={() => go(id)}
-                className="inline-flex min-h-11 items-center text-zinc-300 hover:text-white transition-colors"
+                onClick={(event) => {
+                  if (!isPlainClick(event)) return;
+                  event.preventDefault();
+                  go(id);
+                }}
+                className="inline-flex min-h-11 items-center text-center text-zinc-300 hover:text-white transition-colors"
               >
                 {l}
-              </button>
+              </a>
             ))}
             <Link
               to="/privacy"

@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Logo } from "./Logo";
 import { CAMPINO_NAME } from "@/lib/content";
-import { useGo } from "@/lib/nav";
+import { isPlainClick, navHref, useGo } from "@/lib/nav";
 
 const LINKS = [
 	["chi-siamo", "Chi siamo"],
@@ -28,41 +28,54 @@ const PROJECT_LINKS = [
 ];
 
 const desktopLinkClass =
-	"group relative px-3.5 py-2 text-sm font-semibold text-[#19191B] whitespace-nowrap";
+	"group relative px-3.5 py-2 text-center text-sm font-semibold text-[#19191B] whitespace-nowrap";
 const desktopUnderline =
 	"absolute left-3.5 right-3.5 bottom-1 h-[2px] bg-[#D60B52] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 group-data-[state=open]:scale-x-100";
 
-const DesktopProjects = ({ label, go }) => (
-	<DropdownMenu modal={false}>
-		<DropdownMenuTrigger asChild>
-			<button
-				type="button"
-				data-testid="nav-link-progetti"
-				className={`${desktopLinkClass} inline-flex items-center gap-1`}
-			>
-				{label}
-				<ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-				<span className={desktopUnderline} />
-			</button>
-		</DropdownMenuTrigger>
-		<DropdownMenuContent
-			align="start"
-			data-testid="nav-projects-menu"
-			className="min-w-[155px] rounded-2xl border-[#E7E2DA] bg-[#FAF8F5] p-1.5 text-[#19191B]"
-		>
-			{PROJECT_LINKS.map(([id, name]) => (
-				<DropdownMenuItem
-					key={id}
-					data-testid={`nav-link-${id}`}
-					onSelect={() => go(id)}
-					className="cursor-pointer rounded-xl px-3 py-2 font-semibold focus:bg-[#F3EFEA]"
+const DesktopProjects = ({ label, go }) => {
+	const [open, setOpen] = useState(false);
+	return (
+		<DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					data-testid="nav-link-progetti"
+					className={`${desktopLinkClass} inline-flex items-center gap-1`}
 				>
-					{name}
-				</DropdownMenuItem>
-			))}
-		</DropdownMenuContent>
-	</DropdownMenu>
-);
+					{label}
+					<ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+					<span className={desktopUnderline} />
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent
+				align="start"
+				data-testid="nav-projects-menu"
+				className="min-w-[155px] rounded-2xl border-[#E7E2DA] bg-[#FAF8F5] p-1.5 text-[#19191B]"
+			>
+				{PROJECT_LINKS.map(([id, name]) => (
+					<DropdownMenuItem
+						key={id}
+						asChild
+						className="cursor-pointer rounded-xl px-3 py-2 font-semibold focus:bg-[#F3EFEA]"
+					>
+						<a
+							href={navHref(id)}
+							data-testid={`nav-link-${id}`}
+							onClick={(event) => {
+								if (!isPlainClick(event)) return;
+								event.preventDefault();
+								setOpen(false);
+								go(id);
+							}}
+						>
+							{name}
+						</a>
+					</DropdownMenuItem>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+};
 
 export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 	const reducedMotion = useReducedMotion();
@@ -128,6 +141,13 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 		}
 	};
 
+	// Clic normale: navigazione interna di sempre; Ctrl/Cmd+clic e simili aprono l’indirizzo vero.
+	const followLink = (id) => (event) => {
+		if (!isPlainClick(event)) return;
+		event.preventDefault();
+		go(id);
+	};
+
 	const handleMenuKey = (event) => {
 		if (!mobileMenuActive) return;
 		if (event.key === "Escape") {
@@ -139,7 +159,7 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 			event.preventDefault();
 			return;
 		}
-		const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")]
+		const buttons = [...event.currentTarget.querySelectorAll("a[href], button:not(:disabled)")]
 			.filter((button) => button.getClientRects().length > 0);
 		const first = buttons[0];
 		const last = buttons.at(-1);
@@ -179,15 +199,16 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 							id === "progetti" ? (
 								<DesktopProjects key={id} label={label} go={go} />
 							) : (
-								<button
+								<a
 									key={id}
+									href={navHref(id)}
 									data-testid={`nav-link-${id}`}
-									onClick={() => go(id)}
+									onClick={followLink(id)}
 									className={desktopLinkClass}
 								>
 									{label}
 									<span className={desktopUnderline} />
-								</button>
+								</a>
 							),
 						)}
 					</nav>
@@ -234,12 +255,14 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 						>
 							{[...LINKS, ["sostieni", "Sostienici"]].map(([id, label], i) => {
 								const isProjects = id === "progetti";
+								const Item = isProjects ? "button" : "a";
 								return (
 									<Fragment key={id}>
-										<button
-											type="button"
+										<Item
+											type={isProjects ? "button" : undefined}
+											href={isProjects ? undefined : navHref(id)}
 											data-testid={`nav-mobile-link-${id}`}
-											onClick={isProjects ? () => setProjectsOpen((value) => !value) : () => go(id)}
+											onClick={isProjects ? () => setProjectsOpen((value) => !value) : followLink(id)}
 											aria-expanded={isProjects ? projectsOpen : undefined}
 											aria-controls={isProjects ? "site-mobile-projects" : undefined}
 											className="group text-left font-display text-3xl font-extrabold py-2 border-b border-[#E7E2DA] flex items-baseline gap-3"
@@ -251,19 +274,19 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 											{isProjects && (
 												<ChevronDown aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 self-center motion-safe:transition-transform group-aria-expanded:rotate-180" />
 											)}
-										</button>
+										</Item>
 										{isProjects && (
 											<div id="site-mobile-projects" hidden={!projectsOpen} className="border-b border-[#E7E2DA] py-1 pl-7">
 												{PROJECT_LINKS.map(([projectId, name]) => (
-													<button
-														type="button"
+													<a
 														key={projectId}
+														href={navHref(projectId)}
 														data-testid={`nav-mobile-link-${projectId}`}
-														onClick={() => go(projectId)}
-												className="block min-h-11 w-full rounded-lg px-2 text-left text-lg font-bold motion-safe:transition-colors hover:bg-[#F3EFEA]"
+														onClick={followLink(projectId)}
+														className="flex min-h-11 w-full items-center rounded-lg px-2 text-left text-lg font-bold motion-safe:transition-colors hover:bg-[#F3EFEA]"
 													>
 														{name}
-													</button>
+													</a>
 												))}
 											</div>
 										)}

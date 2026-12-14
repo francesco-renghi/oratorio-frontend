@@ -32,7 +32,7 @@ import Teatro from "@/pages/Teatro";
 import Produzione from "@/pages/Produzione";
 import { Calendario, EventDetail } from "@/pages/Calendario";
 import { scrollToId } from "@/lib/content";
-import { focusContent } from "@/lib/nav";
+import { focusContent, SECTION_PARAM } from "@/lib/nav";
 import { usePageMeta } from "@/lib/meta";
 
 const Privacy = lazy(() => import("@/pages/Privacy"));
@@ -72,25 +72,48 @@ const SkipLink = () => (
 	</a>
 );
 
-// A ogni cambio pagina: torna in cima, oppure scorre alla sezione richiesta dal menu.
+// A ogni cambio pagina: torna in cima, oppure scorre alla sezione richiesta dal menu
+// (anche da un link aperto in una nuova scheda: /#/?sezione=attivita).
 const ScrollManager = () => {
-	const { pathname, state, key } = useLocation();
+	const { pathname, search, state, key } = useLocation();
+	const section = pathname === "/" ? new URLSearchParams(search).get(SECTION_PARAM) : null;
 	const theatreEntry = pathname === "/teatro" || pathname === "/teatro/" ? key : null;
 	useEffect(() => {
-		const target = state?.scrollTo ?? (theatreEntry && "teatro-palcoscenico");
+		const target = state?.scrollTo ?? section ?? (theatreEntry && "teatro-palcoscenico");
 		if (target) {
-			const frame = requestAnimationFrame(() => {
+			const jump = () => {
 				window.__lenis?.resize();
-				scrollToId(target, { immediate: Boolean(theatreEntry || state?.focusDestination) });
+				scrollToId(target, { immediate: Boolean(theatreEntry || state?.focusDestination || section) });
+			};
+			const frame = requestAnimationFrame(() => {
+				jump();
 				if (state?.focusDestination) focusContent(state.scrollTo);
 			});
-			return () => cancelAnimationFrame(frame);
+			// Aperta da un link (?sezione=), la pagina si assesta mentre arrivano foto e font:
+			// la sezione resta agganciata per qualche istante, finché chi legge non scorre da sé.
+			let release = () => {};
+			if (section && !state?.scrollTo) {
+				const observer = new ResizeObserver(jump);
+				const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+				const timer = setTimeout(() => release(), 2500);
+				release = () => {
+					observer.disconnect();
+					clearTimeout(timer);
+					events.forEach((name) => window.removeEventListener(name, release));
+				};
+				observer.observe(document.body);
+				events.forEach((name) => window.addEventListener(name, release, { passive: true }));
+			}
+			return () => {
+				cancelAnimationFrame(frame);
+				release();
+			};
 		}
 		if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
 		else window.scrollTo(0, 0);
 		if (state?.focusDestination) focusContent();
 		return undefined;
-	}, [pathname, state, theatreEntry]);
+	}, [pathname, state, theatreEntry, section]);
 	return null;
 };
 
