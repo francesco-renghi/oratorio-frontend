@@ -87,14 +87,14 @@ export const EVENTS = [
   },
   {
     slug: "difioreinverso_2-2026",
-    title: "Di Fiore in Verso: Il Gelsomino Notturno",
+    title: 'Di Fiore in Verso: "Soffio Di Profumo"',
     date: "2026-12-20",
     time: "18:00",
     endTime: "20:00",
     place: "Oratorio PerDiQua",
     category: "Famiglie",
     description:
-      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La prof.ssa Francesca Battistoni, accompagnata dalle sue studentesse, ci racconterà la poesia "Il Gelsomino Notturno" di Giovanni Pascoli.',
+      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da due studentesse, continerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
     freeEntry: true,
   },
   {

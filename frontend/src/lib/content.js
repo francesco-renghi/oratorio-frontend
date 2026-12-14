@@ -104,7 +104,8 @@ export const ORG = {
   phoneHref: "tel:+393332378994",
   address: "Via Maria Mattia Pierini 5, Cerbara · 06012 Città di Castello (PG)",
   mapsUrl: "https://maps.app.goo.gl/XGEV78pYy32RMj9Z6",
-  runts: "8053",
+  runts_n_iscrizione: "8053",
+  runts_n_repertorio: "43841",
 };
 
 // PAGINE SOCIAL DELL’ORATORIO
@@ -159,7 +160,9 @@ export const scrollToId = (id, { immediate = false } = {}) => {
     top = window.scrollY + sectionTop - navbarBottom - 12;
   }
 
-  const skipAnimation = immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (window.__lenis) window.__lenis.scrollTo(top, { immediate: skipAnimation });
+  const skipAnimation =
+    immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.__lenis)
+    window.__lenis.scrollTo(top, { immediate: skipAnimation });
   else window.scrollTo({ top, behavior: skipAnimation ? "instant" : "smooth" });
 };
