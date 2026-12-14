@@ -111,15 +111,15 @@ export const GALLERY = [
   },
   {
     src: "img/galleria/festa-cappelletti.jpg",
-    caption: "Cappelletto D'Oro",
+    caption: "Cappelletto D'Oro, I Edizione",
     alt: "Due signore con grembiule giallo e cuffia cuociono i cappelletti su un fornello da campo sotto il tendone della festa, davanti al pubblico.",
     cls: "",
     position: "50% 30%",
   },
   {
     src: "img/galleria/festa-costumi.jpg",
-    caption: "In costume bavarese alla festa",
-    alt: "Sette ragazze e ragazzi in costume tradizionale bavarese, con fazzoletti colorati al collo, sorridono in piazza sotto un grande albero.",
+    caption: "Cerbierfest 2026",
+    alt: "Sette ragazze e ragazzi in costume tradizionale bavarese alla Cerbierfest 2026, con fazzoletti colorati al collo, sorridono in piazza sotto un grande albero.",
     cls: "",
   },
   {
