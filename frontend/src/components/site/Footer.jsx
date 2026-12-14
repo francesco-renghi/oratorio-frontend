@@ -81,7 +81,7 @@ export const Footer = () => {
                   event.preventDefault();
                   go(id);
                 }}
-                className="inline-flex min-h-11 items-center text-center text-zinc-300 hover:text-white transition-colors"
+                className="inline-flex min-h-11 items-center text-zinc-300 hover:text-white transition-colors"
               >
                 {l}
               </a>

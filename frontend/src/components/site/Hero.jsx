@@ -11,7 +11,13 @@ import {
 } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { LIBRO } from "@/data/libro";
-import { CAMPINO_NAME, IMG, asset, scrollToId, unsplashSrcSet } from "@/lib/content";
+import {
+  CAMPINO_NAME,
+  IMG,
+  asset,
+  scrollToId,
+  unsplashSrcSet,
+} from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
 
 const ease = [0.16, 1, 0.3, 1];
@@ -84,7 +90,10 @@ const TiltPhoto = ({ reducedMotion }) => {
   };
 
   return (
-    <motion.div style={{ y: reducedMotion ? 0 : py }} className="relative [perspective:1200px]">
+    <motion.div
+      style={{ y: reducedMotion ? 0 : py }}
+      className="relative [perspective:1200px]"
+    >
       <motion.div
         ref={ref}
         onMouseMove={reducedMotion ? undefined : onMove}
@@ -92,9 +101,13 @@ const TiltPhoto = ({ reducedMotion }) => {
           mx.set(0);
           my.set(0);
         }}
-        initial={reducedMotion ? false : {
-          clipPath: "inset(100% 0% 0% 0% round 999px 999px 24px 24px)",
-        }}
+        initial={
+          reducedMotion
+            ? false
+            : {
+                clipPath: "inset(100% 0% 0% 0% round 999px 999px 24px 24px)",
+              }
+        }
         animate={{
           clipPath: "inset(0% 0% 0% 0% round 999px 999px 24px 24px)",
         }}
@@ -123,9 +136,7 @@ const TiltPhoto = ({ reducedMotion }) => {
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90">
             Foto illustrativa
           </p>
-          <p className="font-serif italic text-3xl mt-1">
-            giocare insieme
-          </p>
+          <p className="font-serif italic text-3xl mt-1">giocare insieme</p>
         </div>
       </motion.div>
       <Badge reducedMotion={reducedMotion} />
@@ -207,9 +218,9 @@ export const Hero = () => {
           >
             <p className="text-base md:text-lg text-[#5A5960] leading-relaxed">
               PerDiQua è l’oratorio di Cerbara: un cortile, un salone e tanti
-              volontari che ogni settimana accolgono bambini, ragazzi e famiglie.
-              Gioco, studio, festa — e la strada si fa insieme. Il {CAMPINO_NAME},
-              il nostro futuro campo multisport, è in progetto.
+              volontari che ogni settimana accolgono bambini, ragazzi e
+              famiglie. Gioco, studio, festa — e la strada si fa insieme. Il{" "}
+              {CAMPINO_NAME}, il nostro futuro campo multisport, è in progetto.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button
@@ -248,7 +259,7 @@ export const Hero = () => {
               />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold sm:text-sm">
-                  Disponibile presso l’oratorio fino a esaurimento scorte
+                  Disponibile presso l’oratorio!
                 </span>
                 <span className="mt-0.5 block font-display text-lg font-extrabold leading-tight sm:text-xl">
                   {LIBRO.title}
