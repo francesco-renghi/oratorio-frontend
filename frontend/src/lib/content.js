@@ -87,13 +87,13 @@ export const ACTIVITIES = [
 //   alt       descrizione completa per chi usa il lettore di schermo
 //   cls       spazio occupato nella griglia da computer (es. "md:col-span-2")
 //   position  parte della foto da tenere al centro quando viene ritagliata (facoltativo)
-// Le copie qui sono senza dati di scatto e posizione GPS; la scena del Re Leone è ridotta a 2400 px
-// e dalla gita del Grest è stata tolta la scritta del telefono.
+// Le copie qui sono senza dati di scatto e posizione GPS; la scena del Re Leone e la festa in costume
+// sono ridotte a 2400 px, e dalla gita del Grest è stata tolta la scritta del telefono.
 // Gli originali restano in frontend/originali/galleria/ (fuori da git e dal sito).
 export const GALLERY = [
   {
     src: "img/galleria/libro-presentazione.jpg",
-    caption: "Il Giorno dopo Oggi, il nostro libro",
+    caption: "Il Giorno dopo Oggi",
     alt: "Copie del libro «Il Giorno dopo Oggi» di Francesco Falomi esposte su un tavolo con fiori, pigne e segnalibri dipinti.",
     cls: "md:col-span-2 md:row-span-2",
   },
@@ -105,33 +105,39 @@ export const GALLERY = [
   },
   {
     src: "img/galleria/grest-gita.jpg",
-    caption: "Il Grest in gita alla cascata",
+    caption: "Grest in gita alla cascata delle Marmore",
     alt: "Bambini, ragazzi e animatori del Grest in posa sul sentiero, con una grande cascata tra il verde alle spalle.",
     cls: "",
   },
   {
     src: "img/galleria/festa-cappelletti.jpg",
-    caption: "Cappelletti sotto il tendone",
+    caption: "Cappelletto D'Oro",
     alt: "Due signore con grembiule giallo e cuffia cuociono i cappelletti su un fornello da campo sotto il tendone della festa, davanti al pubblico.",
-    cls: "md:col-span-2",
+    cls: "",
     position: "50% 30%",
   },
   {
+    src: "img/galleria/festa-costumi.jpg",
+    caption: "In costume bavarese alla festa",
+    alt: "Sette ragazze e ragazzi in costume tradizionale bavarese, con fazzoletti colorati al collo, sorridono in piazza sotto un grande albero.",
+    cls: "",
+  },
+  {
     src: "img/galleria/classe-leone.jpg",
-    caption: "In classe con il leone colorato",
+    caption: "In classe con gli artisti",
     alt: "Bambini di una classe in posa attorno a un ragazzo che tiene un leone colorato in cornice.",
     cls: "",
   },
   {
     src: "img/galleria/re-leone-cast.jpg",
-    caption: "Il cast del Re Leone a fine spettacolo",
+    caption: "Il cast del Re Leone",
     alt: "Il cast di «Re Leone – Lei Vive in Noi» in costume e trucco di scena, insieme ai volontari, sul palco di un teatro a fine spettacolo.",
     cls: "md:col-span-2",
     position: "50% 60%",
   },
   {
     src: "img/galleria/re-leone-presentazione.jpg",
-    caption: "La presentazione del Re Leone",
+    caption: "Conferenza stampa",
     alt: "Ragazzi e adulti con le felpe dello spettacolo dietro un tavolo con la scritta «Re Leone», fiori e locandine.",
     cls: "",
   },
