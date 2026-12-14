@@ -19,7 +19,7 @@ export const LIBRO = {
   tagline:
     "Pagine scritte durante mesi di attesa con cura e dettaglio. Un racconto di totale immersione in un villaggio che sembra lontano, ma che parla di noi. Un libro che nasce dalla nostra comunità, dedicato a chi promette ancora il «domani».",
   teaser:
-    'Un racconto che nasce dalla nostra comunità dedicato a chi promette ancora il "domani". Il villaggio di Cobea aspetta soltanto di essere scoperto. In uscita il 13 dicembre 2026, con la presentazione ufficiale al Chiostro di San Domenico.',
+    'Un racconto che nasce dalla nostra comunità dedicato a chi promette ancora il "domani". Il villaggio di Cobea aspetta soltanto di essere scoperto. Disponibile presso l’oratorio fino a esaurimento scorte.',
   email: "ilgiornodopooggi@gmail.com",
   instagram: "https://www.instagram.com/ilgiornodopooggi/",
   cover: "img/libro/copertina.webp",

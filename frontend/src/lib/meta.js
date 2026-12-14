@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export const SITE_NAME = "Oratorio PerDiQua - ODV";
 export const HOME_TITLE = `${SITE_NAME} di Cerbara`;
 export const HOME_DESCRIPTION =
-  "L’Oratorio PerDiQua – ODV di Cerbara. Una comunità di volontari che promuove attività per bambini e ragazzi, eventi, teatro e progetti culturali.";
+  "L’Oratorio PerDiQua - ODV di Cerbara. Una comunità di volontari che promuove attività per bambini e ragazzi, eventi, teatro e progetti culturali.";
 
 const oneLine = (text) => text.replace(/\s+/g, " ").trim();
 

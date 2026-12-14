@@ -229,11 +229,11 @@ export const Hero = () => {
                 Prossimi eventi <ArrowDownRight className="h-4 w-4" />
               </button>
             </div>
-            {/* Richiamo temporaneo per l’uscita del libro. */}
+            {/* Richiamo al libro: aggiorna il testo quando cambia la disponibilità. */}
             <Link
               to="/libro"
               data-testid="hero-book-launch"
-              aria-label={`Scopri il nostro primo libro, ${LIBRO.title}. In uscita il 13 dicembre.`}
+              aria-label={`Scopri il nostro primo libro, ${LIBRO.title}. Disponibile presso l’oratorio fino a esaurimento scorte.`}
               className="group mt-5 flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#39275B]/25 bg-[#c8d5a9]/50 p-2.5 pr-3 text-[#39275B] transition-colors hover:bg-[#c8d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:gap-4 sm:px-4"
             >
               <img
@@ -246,7 +246,7 @@ export const Hero = () => {
               />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold sm:text-sm">
-                  Il nostro primo libro · 13 dicembre
+                  Disponibile presso l’oratorio fino a esaurimento scorte
                 </span>
                 <span className="mt-0.5 block font-display text-lg font-extrabold leading-tight sm:text-xl">
                   {LIBRO.title}

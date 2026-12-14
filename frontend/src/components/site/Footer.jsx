@@ -56,7 +56,7 @@ export const Footer = () => {
                 </a>
               </p>
             )}
-            <p>C.F. / P.IVA {ORG.cf}</p>
+            <p>C.F. {ORG.cf}</p>
           </div>
           <div className="md:col-span-3 flex flex-col items-start">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#009FE3] mb-1">
