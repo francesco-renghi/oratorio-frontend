@@ -8,11 +8,20 @@ const PAGES = {
 	teatro: "/teatro",
 };
 
+export const focusContent = (sectionId) => {
+	const root = sectionId ? document.getElementById(sectionId) : document.querySelector("main");
+	const target = root?.querySelector("h1, h2") ?? root;
+	if (!target) return;
+	if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+	target.focus({ preventScroll: true });
+};
+
 export const useGo = () => {
 	const navigate = useNavigate();
 	const { pathname } = useLocation();
-	return (id) => {
-		if (PAGES[id]) navigate(PAGES[id]);
+	return (id, { focusDestination = false } = {}) => {
+		if (PAGES[id]) navigate(PAGES[id], focusDestination ? { state: { focusDestination } } : undefined);
+		else if (focusDestination) navigate("/", { replace: pathname === "/", state: { scrollTo: id, focusDestination } });
 		else if (pathname !== "/") navigate("/", { state: { scrollTo: id } });
 		else scrollToId(id);
 	};

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
@@ -32,6 +32,7 @@ import Teatro from "@/pages/Teatro";
 import Produzione from "@/pages/Produzione";
 import { Calendario, EventDetail } from "@/pages/Calendario";
 import { scrollToId } from "@/lib/content";
+import { focusContent } from "@/lib/nav";
 
 const Privacy = lazy(() => import("@/pages/Privacy"));
 
@@ -60,12 +61,14 @@ const ScrollManager = () => {
 		if (target) {
 			const frame = requestAnimationFrame(() => {
 				window.__lenis?.resize();
-				scrollToId(target, { immediate: Boolean(theatreEntry) });
+				scrollToId(target, { immediate: Boolean(theatreEntry || state?.focusDestination) });
+				if (state?.focusDestination) focusContent(state.scrollTo);
 			});
 			return () => cancelAnimationFrame(frame);
 		}
 		if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
 		else window.scrollTo(0, 0);
+		if (state?.focusDestination) focusContent();
 		return undefined;
 	}, [pathname, state, theatreEntry]);
 	return null;
@@ -73,6 +76,7 @@ const ScrollManager = () => {
 
 function App() {
 	const reducedMotion = useReducedMotion();
+	const [mobileMenuActive, setMobileMenuActive] = useState(false);
 	useEffect(() => {
 		if (reducedMotion) return undefined;
 
@@ -95,20 +99,22 @@ function App() {
 		<HashRouter>
 			<div className="App grain">
 				<ScrollManager />
-				<Navbar />
-				<main className="pt-[var(--site-safe-top)]">
-					<Routes>
-						<Route path="/campino" element={<Campino />} />
-						<Route path="/libro" element={<Libro />} />
-						<Route path="/teatro" element={<Teatro />} />
-						<Route path="/teatro/:slug" element={<Produzione />} />
-						<Route path="/eventi" element={<Calendario />} />
-						<Route path="/eventi/:slug" element={<EventDetail />} />
-						<Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
-						<Route path="*" element={<Home />} />
-					</Routes>
-				</main>
-				<Footer />
+				<Navbar mobileMenuActive={mobileMenuActive} setMobileMenuActive={setMobileMenuActive} />
+				<div inert={mobileMenuActive}>
+					<main className="pt-[var(--site-safe-top)]">
+						<Routes>
+							<Route path="/campino" element={<Campino />} />
+							<Route path="/libro" element={<Libro />} />
+							<Route path="/teatro" element={<Teatro />} />
+							<Route path="/teatro/:slug" element={<Produzione />} />
+							<Route path="/eventi" element={<Calendario />} />
+							<Route path="/eventi/:slug" element={<EventDetail />} />
+							<Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
+							<Route path="*" element={<Home />} />
+						</Routes>
+					</main>
+					<Footer />
+				</div>
 				<Toaster position="bottom-center" richColors />
 			</div>
 		</HashRouter>

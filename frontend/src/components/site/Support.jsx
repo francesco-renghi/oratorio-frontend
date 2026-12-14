@@ -3,13 +3,13 @@ import { toast } from "sonner";
 import { Copy, Heart, Landmark } from "lucide-react";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Reveal, Eyebrow } from "./Reveal";
+import { PageDialogContent } from "./InternalPage";
 import { ORG } from "@/lib/content";
 
 const copy = async (text, label) => {
@@ -38,7 +38,7 @@ const CopyRow = ({ label, value, testid }) => (
       type="button"
       data-testid={testid}
       onClick={() => copy(value, label)}
-      className="ml-auto shrink-0 h-11 w-11 rounded-full bg-[#19191B] text-white grid place-items-center transition-transform duration-300 hover:scale-110 active:scale-95"
+      className="ml-auto shrink-0 h-11 w-11 rounded-full bg-[#19191B] text-white grid place-items-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-110 motion-safe:active:scale-95"
       aria-label={`Copia ${label}`}
     >
       <Copy className="h-4 w-4" />
@@ -102,14 +102,15 @@ export const Support = () => {
                 <button
                   type="button"
                   data-testid="donate-now-btn"
-                  className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#19191B] text-white px-4 py-4 font-bold transition-[transform,background-color] duration-300 hover:bg-[#009FE3] hover:text-[#19191B] hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#19191B] text-white px-4 py-4 font-bold motion-safe:transition-[transform,background-color] motion-safe:duration-300 hover:bg-[#009FE3] hover:text-[#19191B] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98]"
                 >
                   <Heart className="h-5 w-5 shrink-0" />
                   <span>Fai una donazione libera</span>
                 </button>
               </DialogTrigger>
-              <DialogContent
+              <PageDialogContent
                 data-testid="donate-dialog"
+                closeClassName="data-[state=open]:bg-transparent data-[state=open]:text-[#5A5960] data-[state=open]:hover:bg-[#F3EFEA]"
                 className="donation-dialog grid-cols-1 overflow-hidden rounded-3xl bg-[#FAF8F5] border-2 border-[#19191B] p-0"
               >
                 <div
@@ -143,7 +144,7 @@ export const Support = () => {
                     Intestato a: ORATORIO PER DI QUA - ODV
                   </p>
                 </div>
-              </DialogContent>
+              </PageDialogContent>
             </Dialog>
           </div>
         </Reveal>

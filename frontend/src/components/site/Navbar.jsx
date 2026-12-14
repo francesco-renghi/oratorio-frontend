@@ -63,13 +63,14 @@ const DesktopProjects = ({ label, go }) => (
 	</DropdownMenu>
 );
 
-export const Navbar = () => {
+export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 	const reducedMotion = useReducedMotion();
 	const [open, setOpen] = useState(false);
 	const [projectsOpen, setProjectsOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
 	const [phoneScrolled, setPhoneScrolled] = useState(false);
 	const pendingSection = useRef(null);
+	const menuToggle = useRef(null);
 
 	useEffect(() => {
 		const onScroll = () => {
@@ -82,27 +83,78 @@ export const Navbar = () => {
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
+	useEffect(() => {
+		if (!open) return;
+		const desktop = window.matchMedia("(min-width: 1280px)");
+		const closeOnDesktop = () => {
+			if (desktop.matches) setOpen(false);
+		};
+		desktop.addEventListener("change", closeOnDesktop);
+		return () => desktop.removeEventListener("change", closeOnDesktop);
+	}, [open]);
+
 	const goTo = useGo();
+	const closeMenu = () => {
+		menuToggle.current?.focus({ preventScroll: true });
+		setOpen(false);
+	};
+
 	const go = (id) => {
-		if (open || pendingSection.current) {
+		if (open) {
 			pendingSection.current = id;
-			setOpen(false);
-		} else {
+			closeMenu();
+		} else if (!mobileMenuActive) {
 			goTo(id);
 		}
 	};
 
 	const onMenuClosed = () => {
+		setMobileMenuActive(false);
 		setProjectsOpen(false);
 		const id = pendingSection.current;
 		pendingSection.current = null;
-		if (id) goTo(id);
+		if (id) goTo(id, { focusDestination: true });
+	};
+
+	const toggleMenu = () => {
+		if (open) {
+			closeMenu();
+		} else if (!mobileMenuActive) {
+			menuToggle.current?.focus({ preventScroll: true });
+			setMobileMenuActive(true);
+			setOpen(true);
+		}
+	};
+
+	const handleMenuKey = (event) => {
+		if (!mobileMenuActive) return;
+		if (event.key === "Escape") {
+			event.preventDefault();
+			closeMenu();
+		}
+		if (event.key !== "Tab") return;
+		if (!open) {
+			event.preventDefault();
+			return;
+		}
+		const buttons = [...event.currentTarget.querySelectorAll("button:not(:disabled)")]
+			.filter((button) => button.getClientRects().length > 0);
+		const first = buttons[0];
+		const last = buttons.at(-1);
+		if (event.shiftKey ? event.target === first : event.target === last) {
+			event.preventDefault();
+			(event.shiftKey ? last : first)?.focus();
+		}
 	};
 
 	return (
-		<header
+		<div
 			className="site-nav-shell fixed top-0 inset-x-0 z-50 pt-[var(--site-safe-top)]"
 			data-phone-solid={phoneScrolled || open}
+			role={mobileMenuActive ? "dialog" : "banner"}
+			aria-modal={mobileMenuActive || undefined}
+			aria-label={mobileMenuActive ? "Menu di navigazione" : undefined}
+			onKeyDown={handleMenuKey}
 		>
 			<div
 				aria-hidden="true"
@@ -147,7 +199,8 @@ export const Navbar = () => {
 						</button>
 						<button
 							data-testid="nav-mobile-toggle"
-							onClick={() => setOpen((v) => !v)}
+							ref={menuToggle}
+							onClick={toggleMenu}
 							className="xl:hidden h-11 w-11 grid place-items-center rounded-full border border-[#19191B]"
 							aria-label="Menu"
 							aria-expanded={open}
@@ -219,6 +272,6 @@ export const Navbar = () => {
 					</motion.nav>
 				)}
 			</AnimatePresence>
-		</header>
+		</div>
 	);
 };
