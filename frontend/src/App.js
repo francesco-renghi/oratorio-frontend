@@ -26,15 +26,18 @@ import { Support } from "@/components/site/Support";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { Highlights } from "@/components/site/Highlights";
-import Campino from "@/pages/Campino";
-import Libro from "@/pages/Libro";
-import Teatro from "@/pages/Teatro";
-import Produzione from "@/pages/Produzione";
-import { Calendario, EventDetail } from "@/pages/Calendario";
 import { scrollToId } from "@/lib/content";
 import { focusContent, SECTION_PARAM } from "@/lib/nav";
 import { usePageMeta } from "@/lib/meta";
 
+// Le pagine interne arrivano solo quando si aprono: la homepage scarica meno codice.
+// Il prototipo di prenotazione è dentro Campino, quindi si carica con quella pagina.
+const Campino = lazy(() => import("@/pages/Campino"));
+const Libro = lazy(() => import("@/pages/Libro"));
+const Teatro = lazy(() => import("@/pages/Teatro"));
+const Produzione = lazy(() => import("@/pages/Produzione"));
+const Calendario = lazy(() => import("@/pages/Calendario").then((page) => ({ default: page.Calendario })));
+const EventDetail = lazy(() => import("@/pages/Calendario").then((page) => ({ default: page.EventDetail })));
 const Privacy = lazy(() => import("@/pages/Privacy"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -141,22 +144,28 @@ function App() {
 	return (
 		<HashRouter>
 			<div className="App grain">
-				<ScrollManager />
 				<SkipLink />
 				<Navbar mobileMenuActive={mobileMenuActive} setMobileMenuActive={setMobileMenuActive} />
 				<div inert={mobileMenuActive}>
 					<main id="contenuto" className="pt-[var(--site-safe-top)]">
-						<Routes>
-							<Route path="/campino" element={<Campino />} />
-							<Route path="/libro" element={<Libro />} />
-							<Route path="/teatro" element={<Teatro />} />
-							<Route path="/teatro/:slug" element={<Produzione />} />
-							<Route path="/eventi" element={<Calendario />} />
-							<Route path="/eventi/:slug" element={<EventDetail />} />
-							<Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
-							<Route path="/" element={<Home />} />
-							<Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
-						</Routes>
+						{/* Cambiando pagina resta visibile quella attuale finché la nuova non è pronta
+						    (React Router usa le transizioni). Solo aprendo direttamente una pagina interna
+						    lo spazio resta vuoto per un attimo, senza far salire il footer.
+						    ScrollManager sta qui dentro per scorrere e spostare il focus a pagina caricata. */}
+						<Suspense fallback={<div className="min-h-screen" />}>
+							<ScrollManager />
+							<Routes>
+								<Route path="/campino" element={<Campino />} />
+								<Route path="/libro" element={<Libro />} />
+								<Route path="/teatro" element={<Teatro />} />
+								<Route path="/teatro/:slug" element={<Produzione />} />
+								<Route path="/eventi" element={<Calendario />} />
+								<Route path="/eventi/:slug" element={<EventDetail />} />
+								<Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
+								<Route path="/" element={<Home />} />
+								<Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
+							</Routes>
+						</Suspense>
 					</main>
 					<Footer />
 				</div>

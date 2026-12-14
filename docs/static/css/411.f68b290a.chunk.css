@@ -1,0 +1,2 @@
+.campino-page:has(.campino-summary-bar){padding-bottom:calc(8rem + var(--site-safe-bottom))}@keyframes campino-summary-in{0%{transform:translate(-50%,100%)}to{transform:translate(-50%)}}@keyframes campino-summary-out{0%{transform:translate(-50%)}to{transform:translate(-50%,100%)}}
+/*# sourceMappingURL=411.f68b290a.chunk.css.map*/

@@ -1,7 +1,14 @@
 {
   "files": {
-    "main.css": "./static/css/main.39b776b6.css",
-    "main.js": "./static/js/main.8d1fe417.js",
+    "main.css": "./static/css/main.0d971754.css",
+    "main.js": "./static/js/main.798c1b0e.js",
+    "static/css/411.f68b290a.chunk.css": "./static/css/411.f68b290a.chunk.css",
+    "static/js/411.8c9d5ad8.chunk.js": "./static/js/411.8c9d5ad8.chunk.js",
+    "static/css/833.0ccd29a2.chunk.css": "./static/css/833.0ccd29a2.chunk.css",
+    "static/js/833.5975d707.chunk.js": "./static/js/833.5975d707.chunk.js",
+    "static/js/250.672ec835.chunk.js": "./static/js/250.672ec835.chunk.js",
+    "static/js/962.2c68c537.chunk.js": "./static/js/962.2c68c537.chunk.js",
+    "static/js/338.82dd76d6.chunk.js": "./static/js/338.82dd76d6.chunk.js",
     "static/js/569.05a74627.chunk.js": "./static/js/569.05a74627.chunk.js",
     "static/js/44.3e60bd3f.chunk.js": "./static/js/44.3e60bd3f.chunk.js",
     "static/media/bricolage-grotesque-latin-wght-normal.woff2": "./static/media/bricolage-grotesque-latin-wght-normal.33dc50de61baed86588e.woff2",
@@ -52,13 +59,20 @@
     "static/media/jetbrains-mono-cyrillic-ext-700-normal.woff": "./static/media/jetbrains-mono-cyrillic-ext-700-normal.7a2e45f316108b48ea72.woff",
     "static/media/jetbrains-mono-cyrillic-ext-400-normal.woff2": "./static/media/jetbrains-mono-cyrillic-ext-400-normal.7347c7bfed47f1ef0b25.woff2",
     "static/media/jetbrains-mono-cyrillic-ext-700-normal.woff2": "./static/media/jetbrains-mono-cyrillic-ext-700-normal.5ec92f9402c68a8c4489.woff2",
-    "main.39b776b6.css.map": "./static/css/main.39b776b6.css.map",
-    "main.8d1fe417.js.map": "./static/js/main.8d1fe417.js.map",
+    "main.0d971754.css.map": "./static/css/main.0d971754.css.map",
+    "main.798c1b0e.js.map": "./static/js/main.798c1b0e.js.map",
+    "411.f68b290a.chunk.css.map": "./static/css/411.f68b290a.chunk.css.map",
+    "411.8c9d5ad8.chunk.js.map": "./static/js/411.8c9d5ad8.chunk.js.map",
+    "833.0ccd29a2.chunk.css.map": "./static/css/833.0ccd29a2.chunk.css.map",
+    "833.5975d707.chunk.js.map": "./static/js/833.5975d707.chunk.js.map",
+    "250.672ec835.chunk.js.map": "./static/js/250.672ec835.chunk.js.map",
+    "962.2c68c537.chunk.js.map": "./static/js/962.2c68c537.chunk.js.map",
+    "338.82dd76d6.chunk.js.map": "./static/js/338.82dd76d6.chunk.js.map",
     "569.05a74627.chunk.js.map": "./static/js/569.05a74627.chunk.js.map",
     "44.3e60bd3f.chunk.js.map": "./static/js/44.3e60bd3f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.39b776b6.css",
-    "static/js/main.8d1fe417.js"
+    "static/css/main.0d971754.css",
+    "static/js/main.798c1b0e.js"
   ]
 }
