@@ -7,9 +7,11 @@ export const THUMB_DIR = "img/mini";
 // Larghezze in pixel, pensate per schermi normali, retina (2x) e telefoni (3x):
 //   poster  miniatura nell'agenda del calendario (44–56 px) e scheda evento (fino a 184 px)
 //   cover   copertina del libro nel richiamo in homepage (alta 56 px, larga circa 37)
+//   photo   foto delle schede attività (fino a metà schermo da computer, tutta la larghezza da telefono)
 export const THUMB_WIDTHS = {
   poster: [112, 168, 368, 552],
   cover: [80, 120],
+  photo: [480, 800, 1200, 1600],
 };
 
 // img/eventi/nome.webp → img/mini/eventi/nome-368.webp

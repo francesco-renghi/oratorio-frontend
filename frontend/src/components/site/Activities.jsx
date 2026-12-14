@@ -1,6 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal, Eyebrow } from "./Reveal";
-import { ACTIVITIES, unsplashSrcSet } from "@/lib/content";
+import { ACTIVITIES, asset, unsplashSrcSet } from "@/lib/content";
+import { thumbImage } from "@/lib/thumbs.mjs";
+
+// Foto di Unsplash (indirizzo completo) o caricata nel sito (versioni ridotte create in build).
+const cardImage = (img) =>
+	/^https?:/.test(img) ? { src: img, srcSet: unsplashSrcSet(img) } : thumbImage(img, "photo", asset);
 
 const Card = ({ a, i, reducedMotion }) => (
 	<motion.article
@@ -16,10 +21,9 @@ const Card = ({ a, i, reducedMotion }) => (
 		className={`group relative overflow-hidden rounded-3xl text-left bg-[#19191B] min-h-[340px] ${i === 0 ? "md:min-h-0" : ""} ${a.span}`}
 	>
 		<img
-			src={a.img}
-			srcSet={unsplashSrcSet(a.img)}
+			{...cardImage(a.img)}
 			sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 42vw, 100vw"}
-			alt=""
+			alt={a.alt ?? ""}
 			loading="lazy"
 			decoding="async"
 			className="absolute inset-0 h-full w-full object-cover opacity-80 motion-safe:transition-transform motion-safe:[transition-duration:1.2s] ease-out motion-safe:group-hover:scale-110"

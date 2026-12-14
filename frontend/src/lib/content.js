@@ -37,7 +37,9 @@ export const ACTIVITIES = [
     title: "Grest",
     tag: "3–14 anni · giugno/luglio/agosto",
     text: "Settimane di giochi, gite e tantissimi laboratori. Il cuore dell’estate a Cerbara.",
-    img: IMG.parachute,
+    // Foto caricata nel sito (sotto frontend/public): le versioni ridotte si creano durante la build.
+    img: "img/attivita/grest.jpg",
+    alt: "Selfie di gruppo al Grest: bambini, ragazzi e animatori sorridenti sotto il portico.",
     color: "#D60B52",
     span: "md:col-span-5",
   },

@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { THUMB_WIDTHS, thumbPath } from "../src/lib/thumbs.mjs";
 
-// Crea le versioni piccole di locandine degli eventi e copertina del libro (vedi src/lib/thumbs.mjs).
+// Crea le versioni piccole di locandine degli eventi, copertina del libro e foto delle attività
+// (vedi src/lib/thumbs.mjs).
 // L'originale non viene toccato: resta quello mostrato nel dettaglio e quando si ingrandisce.
 // Le proporzioni restano quelle dell'originale (nessun ritaglio) e una versione già aggiornata
 // non viene rifatta, così la build resta veloce.
@@ -15,6 +16,7 @@ const publicDir = path.join(frontend, "public");
 
 const { EVENTS } = await import("../src/data/events.js");
 const { LIBRO } = await import("../src/data/libro.js");
+const { ACTIVITIES } = await import("../src/lib/content.js");
 
 const jobs = new Map();
 const add = (src, kind) => {
@@ -22,6 +24,8 @@ const add = (src, kind) => {
 };
 EVENTS.forEach((event) => add(event.poster, "poster"));
 add(LIBRO.cover, "cover");
+// Solo le foto caricate nel sito: quelle di Unsplash hanno già le loro versioni ridotte.
+ACTIVITIES.forEach((activity) => /^https?:/.test(activity.img) || add(activity.img, "photo"));
 
 const mtime = (file) => {
   try {
