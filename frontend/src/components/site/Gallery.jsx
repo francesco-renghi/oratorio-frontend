@@ -72,6 +72,7 @@ export const Gallery = () => {
 			<Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
 				<ImageDialogContent
 					data-testid="gallery-lightbox"
+					className="block w-max max-w-[min(64rem,calc(100vw-2rem))]"
 					onCloseAutoFocus={(event) => {
 						event.preventDefault();
 						opener.current?.focus({ preventScroll: true });
@@ -83,7 +84,7 @@ export const Gallery = () => {
 							{...photo(active.src)}
 							sizes="(min-width: 1024px) 1024px, 100vw"
 							alt={active.alt}
-							className="w-full max-h-[80vh] object-contain"
+							className="block h-auto max-h-[80vh] w-auto max-w-full"
 						/>
 					)}
 				</ImageDialogContent>
