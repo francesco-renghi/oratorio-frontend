@@ -4,6 +4,7 @@ import { PageHeading, PageReveal, controlFocus, pageContainer, pageLead, pageTop
 import { asset } from "@/lib/content";
 import { PRODUCTIONS, TEATRO_INTRO, TEATRO_TEASER } from "@/data/teatro";
 import { usePageMeta } from "@/lib/meta";
+import { teatroMeta } from "@/lib/page-meta.mjs";
 
 const Card = ({ p }) => (
 	<Link
@@ -48,7 +49,8 @@ const Card = ({ p }) => (
 );
 
 export default function Teatro() {
-	usePageMeta("Teatro", TEATRO_TEASER);
+	const meta = teatroMeta(TEATRO_TEASER);
+	usePageMeta(meta.title, meta.description);
 	return (
 		<div data-testid="teatro-page">
 			<section className={`${pageTop} pb-12 md:pb-16`}>

@@ -19,6 +19,8 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   editorialColor colore facoltativo per l’accento del titolo e le etichette
 //   secondaryColor colore facoltativo per i titoli dei gruppi fotografici
 //   image     locandina: mostrata intera nella scheda e ingrandibile nella pagina
+//   shareImage facoltativo, copia JPG della locandina per le anteprime sui social
+//             (pagina dello spettacolo; quella del primo spettacolo vale anche per /teatro/)
 //   summary   due o tre righe tratte dalla sinossi, mostrate nella scheda e in cima alla pagina
 //   email     casella dedicata allo spettacolo, oppure ""
 //   instagram pagina Instagram dello spettacolo, oppure ""
@@ -63,6 +65,7 @@ export const PRODUCTIONS = [
     color: "#246C79",
     homePosterColor: "#B92425",
     image: "img/teatro/un-viaggio-perdiqua.webp",
+    shareImage: "img/teatro/un-viaggio-perdiqua-condivisione.jpg",
     posterSize: { width: 1100, height: 1556 },
     summary:
       "Il viaggio di Dante attraverso Inferno, Purgatorio e Paradiso. I giovani volontari dell’Oratorio interpretano i personaggi, mentre i canti e i balli dei bambini fanno da filo conduttore musicale.",
@@ -290,6 +293,7 @@ export const PRODUCTIONS = [
       url: "https://photos.app.goo.gl/WWffJ2tWPj8mTJGQ6",
     },
     image: "img/teatro/re-leone.webp",
+    shareImage: "img/teatro/re-leone-condivisione.jpg",
     posterSize: { width: 1100, height: 1556 },
     summary:
       "Liberamente ispirato al musical The Lion King di Broadway, racconta in due atti il viaggio di Simba. Un progetto nato per creare legami tra generazioni diverse e portato a compimento nel ricordo di Virginia.",

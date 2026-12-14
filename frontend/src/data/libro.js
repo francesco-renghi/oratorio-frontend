@@ -8,6 +8,7 @@ import EXCERPT_PAGES from "./estrattoLibro.json";
 //   email     casella dedicata al libro, mostrata in fondo alla presentazione
 //   instagram pagina Instagram del libro
 //   cover     copertina del libro (mostrata nella pagina e nel richiamo in homepage)
+//   shareImage copia JPG della copertina per le anteprime sui social
 //   storia    «La storia»: un elenco di paragrafi, ognuno tra virgolette e seguito da una virgola
 //   progetto  «Il progetto»: come sopra
 //   gallery   illustrazioni e mockup: { src: "img/libro/tavola-1.jpg", alt: "Descrizione dell’immagine" },
@@ -23,6 +24,7 @@ export const LIBRO = {
   email: "ilgiornodopooggi@gmail.com",
   instagram: "https://www.instagram.com/ilgiornodopooggi/",
   cover: "img/libro/copertina.webp",
+  shareImage: "img/libro/copertina-condivisione.jpg",
   coverSize: { width: 1000, height: 1513 },
   coverShadowColor: "#39275B",
   coverPanels: {

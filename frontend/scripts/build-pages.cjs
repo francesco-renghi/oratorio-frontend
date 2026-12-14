@@ -18,10 +18,14 @@ if (result.error) {
 }
 process.exitCode = result.status ?? 1;
 if (result.status === 0) {
-  Promise.all([import("./generate-event-pages.mjs"), import("./generate-seo-files.mjs")])
-    .then(([{ generateEventPages }, { generateSeoFiles }]) => {
-      generateEventPages(docs);
-      generateSeoFiles(docs);
+  Promise.all([
+    import("./generate-content-pages.mjs"),
+    import("./generate-event-pages.mjs"),
+    import("./generate-seo-files.mjs"),
+  ])
+    .then(([{ generateContentPages }, { generateEventPages }, { generateSeoFiles }]) => {
+      const pageUrls = [...generateContentPages(docs), ...generateEventPages(docs)];
+      generateSeoFiles(docs, pageUrls);
     })
     .catch((error) => {
       console.error(error);

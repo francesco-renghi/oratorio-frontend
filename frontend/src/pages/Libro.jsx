@@ -16,12 +16,11 @@ import {
 } from "@/components/site/Editorial";
 import { LIBRO } from "@/data/libro";
 import { usePageMeta } from "@/lib/meta";
+import { libroMeta } from "@/lib/page-meta.mjs";
 
 export default function Libro() {
-  usePageMeta(
-    `Il Nostro Libro: ${LIBRO.title}`,
-    `«${LIBRO.title}» di ${LIBRO.author}. Un libro che nasce dalla nostra comunità, dedicato a chi promette ancora il «domani».`,
-  );
+  const meta = libroMeta(LIBRO);
+  usePageMeta(meta.title, meta.description);
   const hasPreview = Boolean(LIBRO.coverPanels || LIBRO.cover);
   const hasExcerpt = LIBRO.excerpt.length > 0;
   const editorialTextColor = LIBRO.coverShadowColor;

@@ -23,6 +23,7 @@ import {
 } from "@/components/site/Editorial";
 import { PRODUCTIONS, TEATRO_TEASER } from "@/data/teatro";
 import { usePageMeta } from "@/lib/meta";
+import { productionMeta } from "@/lib/page-meta.mjs";
 import { cn } from "@/lib/utils";
 
 const BackLink = () => (
@@ -95,7 +96,10 @@ const Videos = ({ videos, eyebrow, color }) =>
 export default function Produzione() {
   const { slug } = useParams();
   const p = PRODUCTIONS.find((x) => x.slug === slug);
-  usePageMeta(p ? p.title : "Pagina non trovata", p?.summary ?? TEATRO_TEASER);
+  const meta = p
+    ? productionMeta(p, TEATRO_TEASER)
+    : { title: "Pagina non trovata", description: TEATRO_TEASER };
+  usePageMeta(meta.title, meta.description);
 
   if (!p) {
     return (

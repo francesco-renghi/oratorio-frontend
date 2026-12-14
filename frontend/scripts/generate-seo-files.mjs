@@ -1,13 +1,12 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { EVENTS } from "../src/data/events.js";
-import { publicEventUrl, SITE_ORIGIN } from "../src/lib/event-links.mjs";
+import { SITE_ORIGIN } from "../src/lib/event-links.mjs";
 
 // robots.txt e sitemap.xml per i motori di ricerca.
-// Le pagine interne (#/libro, #/teatro…) condividono l’indirizzo della homepage:
-// nella mappa compaiono solo la homepage e le pagine statiche degli eventi.
-export function generateSeoFiles(docs) {
-  const urls = [`${SITE_ORIGIN}/`, ...EVENTS.map((event) => publicEventUrl(event.slug))];
+// La mappa elenca la homepage e le pagine statiche generate (Libro, Teatro, spettacoli, eventi):
+// gli indirizzi /#/ condividono il documento della homepage e non possono comparirvi.
+export function generateSeoFiles(docs, pageUrls) {
+  const urls = [`${SITE_ORIGIN}/`, ...pageUrls];
   const escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   writeFileSync(
