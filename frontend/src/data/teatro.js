@@ -266,7 +266,13 @@ export const PRODUCTIONS = [
         alt: "Vista dalla platea di bambini e ragazzi che alzano le braccia nella scenografia con ghirlande, fiori e rocce azzurre.",
       },
     ],
-    videos: [],
+    videoEyebrow: "Spettacolo integrale",
+    videos: [
+      {
+        title: "Spettacolo integrale di Un Viaggio PerDiQua",
+        url: "https://www.youtube.com/watch?v=CmfkoMeTg2U",
+      },
+    ],
   },
   {
     slug: "re-leone",
