@@ -8,8 +8,8 @@ export const unsplashSrcSet = (url, widths = [480, 800, 1200, 1600]) =>
 
 export const IMG = {
   hero: u("photo-1533222481259-ce20eda1e20b"),
-  // unsplash.com/photos/AAz715reF9s
-  homework: u("photo-1678822872007-698d622afeb7"),
+  // unsplash.com/photos/KO1dRQByijA
+  homework: u("photo-1727553957829-e429a578f848"),
   kids: u("photo-1609422644211-a85c36ee36a7"),
 };
 
@@ -23,7 +23,7 @@ export const ACTIVITIES = [
     tag: "Infanzia, Primaria e Medie",
     text: "Compiti insieme e svago, con calma e un sorriso.",
     img: IMG.homework,
-    alt: "Un bambino fa esercizi di scrittura su un quaderno, tra matite, pennarelli ed evidenziatori.",
+    alt: "Due bambini seduti al banco scrivono e disegnano sui loro quaderni.",
     color: "#009FE3",
     span: "md:col-span-7 md:row-span-2",
   },
