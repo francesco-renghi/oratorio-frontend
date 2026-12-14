@@ -3,7 +3,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Dialog, DialogTitle } from "@/components/ui/dialog";
 import { controlFocus, ImageDialogContent } from "./InternalPage";
 import { Reveal, Eyebrow } from "./Reveal";
-import { GALLERY, unsplashSrcSet } from "@/lib/content";
+import { GALLERY, asset, unsplashSrcSet } from "@/lib/content";
+import { thumbImage } from "@/lib/thumbs.mjs";
+
+// Foto caricate nel sito: versioni ridotte create durante la build. Foto esterne: versioni di Unsplash.
+const photo = (src) => /^https?:/.test(src) ? { src, srcSet: unsplashSrcSet(src) } : thumbImage(src, "photo", asset);
 
 export const Gallery = () => {
 	const [active, setActive] = useState(null);
@@ -50,23 +54,20 @@ export const Gallery = () => {
 							className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-[#2a2a2e] focus-visible:outline-[#FAF8F5] focus-visible:!transform-none focus-visible:!opacity-100 ${controlFocus} ${g.cls}`}
 						>
 							<img
-								src={g.src}
-								srcSet={unsplashSrcSet(g.src)}
+								{...photo(g.src)}
 								sizes={g.cls.includes("col-span-2") ? "(min-width: 768px) 50vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw"}
 								alt={g.alt}
+								style={g.position ? { objectPosition: g.position } : undefined}
 								loading="lazy"
 								decoding="async"
 								className="absolute inset-0 h-full w-full object-cover grayscale-[40%] motion-safe:transition-[transform,filter] motion-safe:[transition-duration:1.1s] motion-safe:group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
 							/>
 							<span aria-hidden="true" className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#19191B] opacity-0 [@media(hover:none)]:!opacity-100 [@media(hover:none)]:!translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-2 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
-								{g.alt}
+								{g.caption ?? g.alt}
 							</span>
 						</motion.button>
 					))}
 				</div>
-				<p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-					Foto segnaposto — presto le immagini delle nostre attività.
-				</p>
 			</div>
 			<Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
 				<ImageDialogContent
@@ -79,7 +80,8 @@ export const Gallery = () => {
 					<DialogTitle className="sr-only">{active?.alt}</DialogTitle>
 					{active && (
 						<img
-							src={active.src}
+							{...photo(active.src)}
+							sizes="(min-width: 1024px) 1024px, 100vw"
 							alt={active.alt}
 							className="w-full max-h-[80vh] object-contain"
 						/>

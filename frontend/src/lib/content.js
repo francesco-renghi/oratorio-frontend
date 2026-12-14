@@ -86,26 +86,58 @@ export const ACTIVITIES = [
   },
 ];
 
+// GALLERIA DELLA HOMEPAGE
+//   src       foto salvata in frontend/public: le versioni ridotte si creano durante la build
+//   caption   breve didascalia mostrata sulla foto
+//   alt       descrizione completa per chi usa il lettore di schermo
+//   cls       spazio occupato nella griglia da computer (es. "md:col-span-2")
+//   position  parte della foto da tenere al centro quando viene ritagliata (facoltativo)
+// Le copie qui sono senza dati di scatto e posizione GPS; la scena del Re Leone è ridotta a 2400 px.
+// Gli originali restano in frontend/originali/galleria/ (fuori da git e dal sito).
 export const GALLERY = [
   {
-    src: IMG.hero,
-    alt: "Ragazzi che giocano all’aperto",
+    src: "img/galleria/grest-gita.jpg",
+    caption: "Il Grest in gita alla cascata",
+    alt: "Bambini, ragazzi e animatori del Grest in posa sul sentiero, con una grande cascata tra il verde alle spalle.",
     cls: "md:col-span-2 md:row-span-2",
   },
-  { src: IMG.territory, alt: "Colline riflesse nell’acqua", cls: "" },
-  { src: IMG.sports, alt: "Bambini durante un’attività sportiva", cls: "" },
   {
-    src: IMG.creative,
-    alt: "Laboratorio creativo con volontari",
+    src: "img/galleria/re-leone-scena.jpg",
+    caption: "In scena: Re Leone – Lei Vive in Noi",
+    alt: "Una scena di «Re Leone – Lei Vive in Noi»: un attore con la maschera da leone e un’attrice in costume, davanti a grandi ventagli colorati.",
+    cls: "",
+  },
+  {
+    src: "img/galleria/libro-presentazione.jpg",
+    caption: "Il Giorno dopo Oggi, il nostro libro",
+    alt: "Copie del libro «Il Giorno dopo Oggi» di Francesco Falomi esposte su un tavolo con fiori, pigne e segnalibri dipinti.",
+    cls: "",
+  },
+  {
+    src: "img/galleria/festa-cucina.jpg",
+    caption: "Tortellini sotto il tendone",
+    alt: "Due signore con grembiule giallo e cuffia cuociono i tortellini su un fornello da campo sotto il tendone della festa, davanti al pubblico.",
     cls: "md:col-span-2",
   },
-  { src: IMG.music, alt: "Festa con musica e mani alzate", cls: "" },
   {
-    src: IMG.parachute,
-    alt: "Gioco del paracadute colorato",
-    cls: "md:col-span-2",
+    src: "img/galleria/classe-leone.jpg",
+    caption: "In classe con il leone colorato",
+    alt: "Bambini di una classe in posa attorno a un ragazzo che tiene un leone colorato in cornice.",
+    cls: "",
   },
-  { src: IMG.volunteers, alt: "Gruppo di volontari", cls: "" },
+  {
+    src: "img/galleria/re-leone-cast.jpg",
+    caption: "Il cast del Re Leone a fine spettacolo",
+    alt: "Il cast di «Re Leone – Lei Vive in Noi» in costume e trucco di scena, insieme ai volontari, sul palco di un teatro a fine spettacolo.",
+    cls: "md:col-span-2",
+    position: "50% 60%",
+  },
+  {
+    src: "img/galleria/re-leone-presentazione.jpg",
+    caption: "La presentazione del Re Leone",
+    alt: "Ragazzi e adulti con le felpe dello spettacolo dietro un tavolo con la scritta «Re Leone», fiori e locandine.",
+    cls: "",
+  },
 ];
 
 // DATI DELL’ASSOCIAZIONE
