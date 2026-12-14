@@ -24,6 +24,7 @@ const Card = ({ a, i, reducedMotion }) => (
 			{...cardImage(a.img)}
 			sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 42vw, 100vw"}
 			alt={a.alt ?? ""}
+			style={a.imgPosition ? { objectPosition: a.imgPosition } : undefined}
 			loading="lazy"
 			decoding="async"
 			className="absolute inset-0 h-full w-full object-cover opacity-80 motion-safe:transition-transform motion-safe:[transition-duration:1.2s] ease-out motion-safe:group-hover:scale-110"
