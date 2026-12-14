@@ -56,11 +56,10 @@ export const ACTIVITIES = [
     key: "laboratori",
     title: "Laboratori creativi",
     tag: "Teatro · musica · arte",
-    text: "Attività culturali per tutti direttamente in Oratorio.",
-    img: "img/attivita/laboratori.jpg",
-    alt: "Due bambini e un’adulta sorridenti mostrano il fascicolo de «Il Re Leone» dell’Oratorio PerDiQua.",
-    // Foto verticale: inquadra più in alto per tenere visibili i volti.
-    imgPosition: "50% 30%",
+    text: "Attività e progetti culturali per tutte le età.",
+    // Copia senza dati di scatto e modifica: l'originale è in frontend/originali/.
+    img: "img/attivita/laboratori-arte.jpg",
+    alt: "Bambini seduti in un’aula mostrano i loro disegni di alberi dorati, con un’adulta sorridente alle spalle.",
     color: "#F39200",
     span: "md:col-span-4",
   },

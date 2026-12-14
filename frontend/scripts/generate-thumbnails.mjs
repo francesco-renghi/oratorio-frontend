@@ -1,9 +1,9 @@
 import "./json-modules.mjs";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { THUMB_WIDTHS, thumbPath } from "../src/lib/thumbs.mjs";
+import { THUMB_DIR, THUMB_WIDTHS, thumbPath } from "../src/lib/thumbs.mjs";
 
 // Crea le versioni piccole di locandine degli eventi, copertina del libro e foto delle attività
 // (vedi src/lib/thumbs.mjs).
@@ -49,4 +49,17 @@ for (const [out, { src, width }] of jobs) {
     .toFile(output);
   created += 1;
 }
-console.log(`Versioni ridotte: ${created} create, ${jobs.size - created} già aggiornate.`);
+// Toglie le versioni di immagini non più usate (es. foto sostituita), così non restano online.
+let removed = 0;
+const thumbRoot = path.join(publicDir, THUMB_DIR);
+for (const entry of readdirSync(thumbRoot, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const file = path.join(entry.parentPath, entry.name);
+  if (!jobs.has(path.relative(publicDir, file).split(path.sep).join("/"))) {
+    rmSync(file);
+    removed += 1;
+  }
+}
+console.log(
+  `Versioni ridotte: ${created} create, ${jobs.size - created} già aggiornate, ${removed} non più usate tolte.`,
+);

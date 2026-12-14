@@ -14,7 +14,8 @@
 # versioni ridotte delle immagini, create da scripts/generate-thumbnails.mjs
 /public/img/mini/
 
-# originali troppo grandi per il sito: in public/ va una copia ridotta (es. 2400 px)
+# originali delle foto, solo su questo computer: in public/ va una copia ridotta
+# (es. 2400 px) o senza dati di scatto e modifica
 /originali/
 
 # misc
