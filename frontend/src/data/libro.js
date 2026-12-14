@@ -40,7 +40,7 @@ export const LIBRO = {
   ],
   progetto: [
     'Questo libro nasce da un viaggio. Da tutto ciò che è accaduto intorno alla creazione dello spettacolo "Re Leone - Lei Vive in Noi", dopo la scomparsa di Virginia: i giorni vissuti uno accanto all’altro, e la scoperta di qualcosa di straordinario che cresceva piano, un giorno dopo l’altro.',
-    "Tutto si raccoglie in due parole semplici, quelle con cui ci si saluta la sera inconsapevoli: «a domani».",
+    "Tutto si raccoglie in due parole semplici, quelle con cui ci si saluta la sera, inconsapevoli: «a domani».",
     "Il Giorno dopo Oggi racconta proprio questo passaggio: il momento in cui l’io è diventato noi.",
   ],
   gallery: [],

@@ -23,14 +23,14 @@
 export const EVENTS = [
   {
     slug: "mostrareleone-2026",
-    title: 'Mostra Scenografica: "Re Leone - Lei Vive in Noi"',
+    title: 'Mostra scenografica: "Re Leone - Lei Vive in Noi"',
     date: "2026-05-23",
     time: "10:00",
     endTime: "",
     place: "Palazzo del Podestà",
     category: "Feste",
     description:
-      'Apertura ufficiale della mostra dedicata alle scenografie, costumi e maschere del musical "Re Leone - Lei Vive in Noi"',
+      'Apertura ufficiale della mostra dedicata alle scenografie, ai costumi e alle maschere del musical "Re Leone - Lei Vive in Noi".',
     freeEntry: true,
     poster: "img/eventi/mostra-re-leone.webp",
     posterAlt:
@@ -94,7 +94,7 @@ export const EVENTS = [
     place: "Oratorio PerDiQua",
     category: "Famiglie",
     description:
-      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da due studentesse, continerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
+      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da due studentesse, continuerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
     freeEntry: true,
   },
   {

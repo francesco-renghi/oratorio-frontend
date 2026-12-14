@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X, Heart } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -94,6 +95,7 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 	}, [open]);
 
 	const goTo = useGo();
+	const { pathname } = useLocation();
 	const closeMenu = () => {
 		menuToggle.current?.focus({ preventScroll: true });
 		setOpen(false);
@@ -168,7 +170,7 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 					<button
 						data-testid="nav-logo"
 						onClick={() => go("top")}
-						aria-label="Torna su"
+						aria-label={pathname === "/" ? "Torna su" : "Vai alla homepage"}
 					>
 						<Logo />
 					</button>

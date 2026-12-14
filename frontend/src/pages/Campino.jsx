@@ -11,11 +11,16 @@ import {
   pageTop,
 } from "@/components/site/InternalPage";
 import { CAMPINO_NAME, CAMPINO_STATUS } from "@/lib/content";
+import { usePageMeta } from "@/lib/meta";
 
 // Riattivare solo per riprendere la revisione del prototipo dimostrativo.
 const bookingPreviewEnabled = false;
 
 export default function Campino() {
+  usePageMeta(
+    CAMPINO_NAME,
+    `Il ${CAMPINO_NAME}, il futuro campo multisport dell’Oratorio PerDiQua a Cerbara, è in fase di progetto.`,
+  );
   return bookingPreviewEnabled ? <CampinoPreview /> : <CampinoProject />;
 }
 
@@ -26,7 +31,7 @@ function CampinoProject() {
         className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}
       >
         <div className="min-w-0 lg:col-span-7">
-          <PageHeading eyebrow="SPORTS" color="#F39200" withPeriod>
+          <PageHeading eyebrow="Sport" color="#F39200" withPeriod>
             {CAMPINO_NAME}
           </PageHeading>
           <PageReveal delay={0.2}>

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal, Eyebrow } from "./Reveal";
-import { ACTIVITIES } from "@/lib/content";
+import { ACTIVITIES, unsplashSrcSet } from "@/lib/content";
 
 const Card = ({ a, i, reducedMotion }) => (
 	<motion.article
@@ -17,7 +17,11 @@ const Card = ({ a, i, reducedMotion }) => (
 	>
 		<img
 			src={a.img}
-			alt={a.title}
+			srcSet={unsplashSrcSet(a.img)}
+			sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 42vw, 100vw"}
+			alt=""
+			loading="lazy"
+			decoding="async"
 			className="absolute inset-0 h-full w-full object-cover opacity-80 motion-safe:transition-transform motion-safe:[transition-duration:1.2s] ease-out motion-safe:group-hover:scale-110"
 		/>
 		<div className="absolute inset-0 bg-gradient-to-t from-[#19191B] via-[#19191B]/40 to-transparent" />

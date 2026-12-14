@@ -18,8 +18,11 @@ if (result.error) {
 }
 process.exitCode = result.status ?? 1;
 if (result.status === 0) {
-  import("./generate-event-pages.mjs")
-    .then(({ generateEventPages }) => generateEventPages(docs))
+  Promise.all([import("./generate-event-pages.mjs"), import("./generate-seo-files.mjs")])
+    .then(([{ generateEventPages }, { generateSeoFiles }]) => {
+      generateEventPages(docs);
+      generateSeoFiles(docs);
+    })
     .catch((error) => {
       console.error(error);
       process.exitCode = 1;

@@ -11,7 +11,7 @@ import {
 } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { LIBRO } from "@/data/libro";
-import { CAMPINO_NAME, IMG, asset, scrollToId } from "@/lib/content";
+import { CAMPINO_NAME, IMG, asset, scrollToId, unsplashSrcSet } from "@/lib/content";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -30,6 +30,7 @@ const Line = ({ children, i, reducedMotion, className = "" }) => (
 
 const Badge = ({ reducedMotion }) => (
   <motion.svg
+    aria-hidden="true"
     viewBox="0 0 120 120"
     className="absolute -left-6 top-[38%] h-28 w-28 md:h-36 md:w-36 z-20"
     animate={reducedMotion ? undefined : { rotate: 360 }}
@@ -108,6 +109,8 @@ const TiltPhoto = ({ reducedMotion }) => {
         <motion.img
           style={{ y: reducedMotion ? 0 : imgY, scale: 1.18 }}
           src={IMG.hero}
+          srcSet={unsplashSrcSet(IMG.hero)}
+          sizes="(min-width: 1400px) 620px, (min-width: 1024px) 45vw, 100vw"
           alt="Ragazzi che giocano insieme"
           className="absolute inset-0 h-full w-full object-cover"
         />

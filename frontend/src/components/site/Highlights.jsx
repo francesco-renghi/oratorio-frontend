@@ -31,7 +31,7 @@ const Book = () => (
       <Reveal className="lg:col-span-5">
         <Link
           to="/libro"
-          aria-label={`Copertina di ${LIBRO.title}`}
+          aria-label={`Scopri il libro ${LIBRO.title}`}
           className="block rounded-3xl bg-[#F3EFEA] p-8 md:p-12"
         >
           <img
@@ -74,7 +74,7 @@ const Theatre = () => (
       <Reveal className="lg:col-span-6 lg:col-start-7 lg:order-2">
         <Link
           to="/teatro"
-          aria-label="Locandine degli spettacoli"
+          aria-label="Scopri il teatro"
           className="grid grid-cols-2 gap-4 md:gap-6 items-center rounded-3xl bg-[#F3EFEA] p-5 md:p-10"
         >
           {POSTERS.slice(0, 2).map((p) => (

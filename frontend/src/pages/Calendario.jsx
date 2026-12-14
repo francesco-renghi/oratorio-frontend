@@ -37,6 +37,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
+import { usePageMeta } from "@/lib/meta";
 import { downloadEventCalendar } from "@/lib/event-calendar.mjs";
 import { publicEventUrl } from "@/lib/event-links.mjs";
 import {
@@ -229,6 +230,10 @@ export const Calendario = () => {
   }
   const years = [...archivedByYear.keys()];
   const year = archivedByYear.has(selectedYear) ? selectedYear : years[0];
+  usePageMeta(
+    "Calendario degli eventi",
+    "Gli appuntamenti dell’Oratorio PerDiQua a Cerbara: feste, incontri e attività per bambini, ragazzi e famiglie.",
+  );
 
   return (
     <section
@@ -463,6 +468,10 @@ export const EventDetail = () => {
   const today = useTodayInRome();
   const event = EVENTS.find((item) => item.slug === slug);
   const isPast = Boolean(event && event.date < today);
+  usePageMeta(
+    event ? event.title : "Evento non trovato",
+    event?.description || undefined,
+  );
 
   return (
     <section

@@ -36,6 +36,7 @@ const Row = ({ hidden }) => (
 
 export const Marquee = () => (
   <section
+    aria-hidden="true"
     data-testid="editorial-marquee"
     className="relative overflow-hidden border-y-2 border-[#19191B] bg-[#F3EFEA] py-6 md:py-10 text-[#19191B]"
   >

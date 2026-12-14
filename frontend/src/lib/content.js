@@ -1,5 +1,10 @@
+// auto=format fa scegliere a Unsplash il formato più leggero supportato dal browser (AVIF o WebP).
 const u = (id) =>
-  `https://images.unsplash.com/${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1400`;
+  `https://images.unsplash.com/${id}?crop=entropy&cs=srgb&auto=format&q=80&w=1400`;
+
+// Versioni ridotte della stessa foto: il browser scarica quella adatta allo spazio occupato.
+export const unsplashSrcSet = (url, widths = [480, 800, 1200, 1600]) =>
+  widths.map((w) => `${url.replace(/([?&]w=)\d+/, `$1${w}`)} ${w}w`).join(", ");
 
 export const IMG = {
   hero: u("photo-1533222481259-ce20eda1e20b"),

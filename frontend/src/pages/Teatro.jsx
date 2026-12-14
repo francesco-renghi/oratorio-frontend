@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageHeading, PageReveal, controlFocus, pageContainer, pageLead, pageTop } from "@/components/site/InternalPage";
 import { asset } from "@/lib/content";
-import { PRODUCTIONS, TEATRO_INTRO } from "@/data/teatro";
+import { PRODUCTIONS, TEATRO_INTRO, TEATRO_TEASER } from "@/data/teatro";
+import { usePageMeta } from "@/lib/meta";
 
 const Card = ({ p }) => (
 	<Link
@@ -47,6 +48,7 @@ const Card = ({ p }) => (
 );
 
 export default function Teatro() {
+	usePageMeta("Teatro", TEATRO_TEASER);
 	return (
 		<div data-testid="teatro-page">
 			<section className={`${pageTop} pb-12 md:pb-16`}>

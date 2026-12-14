@@ -47,7 +47,7 @@ export const About = () => {
               <motion.img
                 style={{ y: reducedMotion ? 0 : y, scale: 1.05 }}
                 src={asset("img/oratorio-fuori-800.webp")}
-                srcSet={`${asset("img/oratorio-fuori-800.webp")} 800w, ${asset("img/oratorio-fuori.webp")} 1600w`}
+                srcSet={`${asset("img/oratorio-fuori-800.webp")} 800w, ${asset("img/oratorio-fuori-1200.webp")} 1200w, ${asset("img/oratorio-fuori.webp")} 1600w`}
                 sizes="(min-width: 1400px) 527px, (min-width: 768px) calc(41.667vw - 57px), calc(100vw - 40px)"
                 width={800}
                 height={600}

@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Dialog, DialogTitle } from "@/components/ui/dialog";
 import { controlFocus, ImageDialogContent } from "./InternalPage";
 import { Reveal, Eyebrow } from "./Reveal";
-import { GALLERY } from "@/lib/content";
+import { GALLERY, unsplashSrcSet } from "@/lib/content";
 
 export const Gallery = () => {
 	const [active, setActive] = useState(null);
@@ -51,11 +51,14 @@ export const Gallery = () => {
 						>
 							<img
 								src={g.src}
+								srcSet={unsplashSrcSet(g.src)}
+								sizes={g.cls.includes("col-span-2") ? "(min-width: 768px) 50vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw"}
 								alt={g.alt}
 								loading="lazy"
+								decoding="async"
 								className="absolute inset-0 h-full w-full object-cover grayscale-[40%] motion-safe:transition-[transform,filter] motion-safe:[transition-duration:1.1s] motion-safe:group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
 							/>
-							<span aria-hidden="true" className="absolute bottom-4 left-4 rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#19191B] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-2 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
+							<span aria-hidden="true" className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#19191B] opacity-0 [@media(hover:none)]:!opacity-100 [@media(hover:none)]:!translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-2 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0">
 								{g.alt}
 							</span>
 						</motion.button>

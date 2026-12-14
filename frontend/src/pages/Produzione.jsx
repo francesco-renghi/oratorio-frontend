@@ -21,7 +21,8 @@ import {
   TextSection,
   Zoomable,
 } from "@/components/site/Editorial";
-import { PRODUCTIONS } from "@/data/teatro";
+import { PRODUCTIONS, TEATRO_TEASER } from "@/data/teatro";
+import { usePageMeta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
 
 const BackLink = () => (
@@ -94,6 +95,7 @@ const Videos = ({ videos, eyebrow, color }) =>
 export default function Produzione() {
   const { slug } = useParams();
   const p = PRODUCTIONS.find((x) => x.slug === slug);
+  usePageMeta(p ? p.title : "Pagina non trovata", p?.summary ?? TEATRO_TEASER);
 
   if (!p) {
     return (

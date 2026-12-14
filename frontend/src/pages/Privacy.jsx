@@ -6,12 +6,17 @@ import {
   pageTop,
 } from "@/components/site/InternalPage";
 import { CONTACT, ORG } from "@/lib/content";
+import { usePageMeta } from "@/lib/meta";
 
 const policyLink =
   "font-semibold text-[color:var(--site-text-blue)] underline underline-offset-2";
 const policyHeading = "font-display text-2xl font-extrabold text-[#19191B]";
 
 export default function Privacy() {
+  usePageMeta(
+    "Privacy e cookie",
+    "Informativa sul trattamento dei dati personali e sui cookie del sito dell’Oratorio PerDiQua - ODV.",
+  );
   const article = useRef(null);
   useEffect(() => {
     article.current?.focus({ preventScroll: true });

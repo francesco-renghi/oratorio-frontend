@@ -6,6 +6,18 @@ import { eventPath, publicEventUrl, SITE_ORIGIN } from "../src/lib/event-links.m
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => entities[char]);
 const meta = (property, value) => `  <meta property="${property}" content="${escapeHtml(value)}">`;
+const oneLine = (value) => value.replace(/\s+/g, " ").trim();
+const SITE_NAME = "Oratorio PerDiQua - ODV";
+const fullDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "full", timeZone: "UTC" });
+
+// Data, ora e luogo davanti alla descrizione: compaiono nei risultati di ricerca e nelle anteprime.
+const describeEvent = (event) => {
+  const date = fullDate.format(new Date(`${event.date}T00:00:00Z`));
+  const when = [date.charAt(0).toUpperCase() + date.slice(1), event.time && `ore ${event.time}`, event.place]
+    .filter(Boolean)
+    .join(", ");
+  return oneLine(`${when}. ${event.description ?? ""}`);
+};
 
 export function generateEventPages(docs) {
   for (const event of EVENTS) {
@@ -13,11 +25,13 @@ export function generateEventPages(docs) {
     const detail = `../../#${eventPath(event.slug)}`;
     const poster = event.shareImage ?? event.poster;
     const title = escapeHtml(event.title);
+    const description = describeEvent(event);
     const tags = [
       meta("og:type", "website"),
       meta("og:locale", "it_IT"),
+      meta("og:site_name", SITE_NAME),
       meta("og:title", event.title),
-      meta("og:description", event.description),
+      meta("og:description", description),
       meta("og:url", url),
     ];
     if (poster) {
@@ -32,14 +46,15 @@ export function generateEventPages(docs) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title}</title>
+  <title>${title} · ${SITE_NAME}</title>
+  <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${escapeHtml(url)}">
 ${tags.join("\n")}
   <script>location.replace(${JSON.stringify(detail)});</script>
 </head>
 <body>
   <h1>${title}</h1>
-  <p>${escapeHtml(event.description)}</p>
+  <p>${escapeHtml(description)}</p>
   <a href="${escapeHtml(detail)}">Apri il dettaglio dell’evento</a>
 </body>
 </html>

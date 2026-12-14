@@ -40,7 +40,7 @@ export const Footer = () => {
               <a
                 data-testid="footer-phone-link"
                 href={ORG.phoneHref}
-                className="hover:text-white transition-colors"
+                className="inline-flex min-h-11 items-center hover:text-white transition-colors"
               >
                 Tel. {ORG.phone}
               </a>
@@ -50,7 +50,7 @@ export const Footer = () => {
                 <a
                   data-testid="footer-email-link"
                   href={`mailto:${CONTACT.email}`}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                 >
                   {CONTACT.email}
                 </a>
@@ -58,7 +58,7 @@ export const Footer = () => {
             )}
             <p>C.F. / P.IVA {ORG.cf}</p>
           </div>
-          <div className="md:col-span-3 flex flex-col items-start gap-2">
+          <div className="md:col-span-3 flex flex-col items-start">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#009FE3] mb-1">
               Naviga
             </p>
@@ -76,14 +76,14 @@ export const Footer = () => {
                 key={id}
                 data-testid={`footer-link-${id}`}
                 onClick={() => go(id)}
-                className="text-zinc-300 hover:text-white transition-colors"
+                className="inline-flex min-h-11 items-center text-zinc-300 hover:text-white transition-colors"
               >
                 {l}
               </button>
             ))}
             <Link
               to="/privacy"
-              className="text-zinc-300 hover:text-white transition-colors"
+              className="inline-flex min-h-11 items-center text-zinc-300 hover:text-white transition-colors"
             >
               Privacy e cookie
             </Link>
@@ -98,7 +98,7 @@ export const Footer = () => {
           <span className="text-[#F39200]">Qua</span>
         </p>
         <div className="mt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-zinc-400">
-          <p>© 2026 Oratorio PerDiQua - ODV di Cerbara</p>
+          <p>© {new Date().getFullYear()} Oratorio PerDiQua - ODV di Cerbara</p>
           <p>Fatto con cura dai volontari</p>
         </div>
       </div>
