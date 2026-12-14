@@ -110,10 +110,11 @@ export const GALLERY = [
     cls: "",
   },
   {
-    src: "img/galleria/festa-cucina.jpg",
-    caption: "Tortellini sotto il tendone",
-    alt: "Due signore con grembiule giallo e cuffia cuociono i tortellini su un fornello da campo sotto il tendone della festa, davanti al pubblico.",
+    src: "img/galleria/festa-cappelletti.jpg",
+    caption: "Cappelletti sotto il tendone",
+    alt: "Due signore con grembiule giallo e cuffia cuociono i cappelletti su un fornello da campo sotto il tendone della festa, davanti al pubblico.",
     cls: "md:col-span-2",
+    position: "50% 30%",
   },
   {
     src: "img/galleria/classe-leone.jpg",
