@@ -31,7 +31,7 @@ function CampinoProject() {
         className={`${pageContainer} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}
       >
         <div className="min-w-0 lg:col-span-7">
-          <PageHeading eyebrow="Sport" color="#F39200" withPeriod>
+          <PageHeading color="#F39200" withPeriod>
             {CAMPINO_NAME}
           </PageHeading>
           <PageReveal delay={0.2}>

@@ -56,7 +56,9 @@ const Badge = ({ reducedMotion }) => (
       fontFamily="JetBrains Mono, monospace"
     >
       {/* Lo spazio finale mantiene la stessa distanza ai due lati del punto di chiusura. */}
-      <textPath href="#c" textLength={2 * Math.PI * 42}>PER DI QUA · SI CRESCE INSIEME ·&nbsp;</textPath>
+      <textPath href="#c" textLength={2 * Math.PI * 42}>
+        PER DI QUA · SI CRESCE INSIEME ·&nbsp;
+      </textPath>
     </text>
     <path
       d="M46 60h28m-9-9 9 9-9 9"
@@ -160,15 +162,6 @@ export const Hero = () => {
       />
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <div className="lg:col-span-7">
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1, duration: 0.8 }}
-            className="font-mono text-xs uppercase tracking-[0.25em] font-bold text-[#D60B52] flex items-center gap-3"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#D60B52] motion-safe:animate-pulse" />{" "}
-            Oratorio · Organizzazione di Volontariato
-          </motion.p>
           <h1
             data-testid="hero-title"
             className="site-hero-title mt-6 font-display font-extrabold tracking-[-0.045em] leading-[0.88] text-[17vw] sm:text-[13vw] lg:text-[8.6vw] xl:text-[132px] text-[#19191B]"
@@ -262,7 +255,8 @@ export const Hero = () => {
                   {LIBRO.title}
                 </span>
                 <span className="mt-1 block text-sm text-[#5A5960]">
-                  Disponibile in oratorio<span className="sr-only"> fino a esaurimento scorte</span>
+                  Disponibile in oratorio
+                  <span className="sr-only"> fino a esaurimento scorte</span>
                 </span>
                 <span className="mt-3 inline-block font-bold underline decoration-2 underline-offset-4 group-hover:text-[#D60B52] group-focus-visible:text-[#D60B52]">
                   Scopri il libro

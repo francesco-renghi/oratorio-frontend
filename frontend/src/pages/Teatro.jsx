@@ -53,9 +53,9 @@ export default function Teatro() {
 	usePageMeta(meta.title, meta.description);
 	return (
 		<div data-testid="teatro-page">
-			<section className={`${pageTop} pb-12 md:pb-16`}>
-				<div id="teatro-palcoscenico" className={pageContainer}>
-					<PageHeading eyebrow="Palcoscenico" color="#F39200" withPeriod>
+			<section id="teatro-palcoscenico" className={`${pageTop} pb-12 md:pb-16`}>
+				<div className={pageContainer}>
+					<PageHeading color="#F39200" withRule withPeriod>
 						Teatro
 					</PageHeading>
 					<PageReveal

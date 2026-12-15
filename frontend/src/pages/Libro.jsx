@@ -1,6 +1,5 @@
 import BookPreview from "@/components/site/BookPreview";
 import BookReader from "@/components/site/BookReader";
-import { TitlePeriod } from "@/components/site/TitlePeriod";
 import {
   PageHeading,
   PageReveal,
@@ -35,9 +34,8 @@ export default function Libro() {
               hasPreview ? "min-w-0 lg:col-span-7" : "min-w-0 lg:col-span-9"
             }
           >
-            <PageHeading eyebrow="Editoria" color={editorialTextColor}>
+            <PageHeading color={editorialTextColor} withRule withPeriod>
               Il Nostro Libro
-              <TitlePeriod color={LIBRO.coverShadowColor} />
             </PageHeading>
             <PageReveal delay={0.2}>
               <h2
@@ -86,14 +84,12 @@ export default function Libro() {
       </section>
       <TextSection
         testid="libro-storia"
-        eyebrow="Il libro"
         title="La storia"
         paragraphs={LIBRO.storia}
         color={editorialTextColor}
       />
       <TextSection
         testid="libro-progetto"
-        eyebrow="Dietro le pagine"
         title="Il progetto"
         paragraphs={LIBRO.progetto}
         color={editorialTextColor}

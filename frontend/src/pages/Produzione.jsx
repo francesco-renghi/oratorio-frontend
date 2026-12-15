@@ -14,7 +14,6 @@ import {
 } from "@/components/site/InternalPage";
 import { ProductionDates } from "@/components/site/ProductionDates";
 import { ProductionPhotoCards } from "@/components/site/ProductionPhotoCards";
-import { Eyebrow } from "@/components/site/Reveal";
 import {
   ContactLinks,
   MediaGallery,
@@ -54,7 +53,7 @@ const People = ({ group }) =>
     </section>
   );
 
-const Videos = ({ videos, eyebrow, color }) =>
+const Videos = ({ videos }) =>
   videos.length > 0 && (
     <section
       data-testid="production-videos"
@@ -62,11 +61,6 @@ const Videos = ({ videos, eyebrow, color }) =>
     >
       <div className={`${pageContainer} grid gap-8 lg:grid-cols-12`}>
         <PageReveal className="lg:col-span-4">
-          {eyebrow && (
-            <div className="mb-4">
-              <Eyebrow color={color}>{eyebrow}</Eyebrow>
-            </div>
-          )}
           <h2 className={sectionTitle}>Video</h2>
         </PageReveal>
         <div className="grid min-w-0 gap-6 lg:col-span-7 lg:col-start-6">
@@ -140,11 +134,7 @@ export default function Produzione() {
                   : "min-w-0 lg:col-span-9"
               }
             >
-              <PageHeading
-                eyebrow="Teatro"
-                color={editorialColor}
-                titleTestId="production-title"
-              >
+              <PageHeading titleTestId="production-title">
                 {accent ? (
                   <>
                     {p.title.slice(0, -accent.length)}
@@ -226,7 +216,7 @@ export default function Produzione() {
           color={editorialColor}
         />
       ))}
-      <Videos videos={p.videos} eyebrow={p.videoEyebrow} color={editorialColor} />
+      <Videos videos={p.videos} />
       {p.groups.map((g) => (
         <People key={g.title} group={g} />
       ))}
@@ -242,7 +232,6 @@ export default function Produzione() {
         <MediaGallery
           key={p.slug}
           testid="production-gallery"
-          eyebrow={p.galleryEyebrow}
           title={p.galleryTitle ?? "Foto"}
           titleAccent={p.galleryTitleAccent}
           items={p.gallery}

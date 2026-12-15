@@ -1,5 +1,5 @@
 import { ArrowUpRight, Church } from "lucide-react";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { PARISH } from "@/lib/content";
 
 export const Parish = () => (
@@ -12,8 +12,7 @@ export const Parish = () => (
 			<Reveal>
 				<div className="rounded-3xl border-2 border-[#19191B] bg-white p-6 md:p-12 shadow-[12px_12px_0_#D60B52] grid lg:grid-cols-12 gap-8 items-center">
 					<div className="lg:col-span-7">
-						<Eyebrow color="#D60B52">La nostra Parrocchia</Eyebrow>
-						<h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+						<h2 className="font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
 							Parrocchia{" "}
 							<span className="font-serif italic font-normal text-[#D60B52]">
 								San Biagio in Cerbara.

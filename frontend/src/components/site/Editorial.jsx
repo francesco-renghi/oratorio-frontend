@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -120,6 +120,35 @@ export const ContactLinks = ({ email, instagram, testid, hoverColor, hoverTextCo
     </div>
   );
 
+function StatValue({ value }) {
+  const ref = useRef(null);
+  const visible = useInView(ref, { once: true, amount: 0.6 });
+  const reducedMotion = useReducedMotion();
+  const count = useMotionValue(0);
+  const digits = useTransform(count, Math.round);
+  const target = /^\d+\+?$/.test(value) ? parseInt(value, 10) : null;
+
+  useEffect(() => {
+    if (!visible || reducedMotion || target === null) return;
+    const controls = animate(count, target, {
+      duration: target < 10 ? 0.7 : 1.1,
+      ease: [0.22, 0.65, 0.35, 1],
+    });
+    return () => controls.stop();
+  }, [count, reducedMotion, target, visible]);
+
+  if (reducedMotion || target === null) return value;
+  return (
+    <>
+      <span className="sr-only">{value}</span>
+      <span ref={ref} aria-hidden="true" className="inline-block tabular-nums">
+        <motion.span>{digits}</motion.span>
+        {String(value).endsWith("+") && "+"}
+      </span>
+    </>
+  );
+}
+
 // Capitolo di testo: non compare finché non ha paragrafi. Può avere un elenco e dei numeri.
 export const TextSection = ({
   eyebrow,
@@ -173,7 +202,7 @@ export const TextSection = ({
               {stats.map((st) => (
                 <div key={st.label} className="bg-[#FAF8F5] p-5">
                   <dd className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-[#19191B]">
-                    {st.value}
+                    <StatValue value={st.value} />
                   </dd>
                   <dt className="mt-1 text-sm text-[#5A5960] leading-snug">
                     {st.label}

@@ -246,7 +246,7 @@ export const Calendario = () => {
         <PageBackLink to="/" state={{ scrollTo: "eventi" }}>
           Eventi in home
         </PageBackLink>
-        <PageHeading eyebrow="Oratorio PerDiQua" color="#F39200">
+        <PageHeading>
           Calendario{" "}
           <span className="font-serif italic font-normal text-[#F39200]">
             degli eventi.

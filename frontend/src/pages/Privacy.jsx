@@ -33,7 +33,7 @@ export default function Privacy() {
         Contatti
       </PageBackLink>
       <div className="mt-8">
-        <PageHeading eyebrow="Informativa del sito" color="#009FE3">
+        <PageHeading>
           Privacy e cookie
         </PageHeading>
       </div>

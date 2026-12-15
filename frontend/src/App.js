@@ -80,13 +80,12 @@ const SkipLink = () => (
 const ScrollManager = () => {
 	const { pathname, search, state, key } = useLocation();
 	const section = pathname === "/" ? new URLSearchParams(search).get(SECTION_PARAM) : null;
-	const theatreEntry = pathname === "/teatro" || pathname === "/teatro/" ? key : null;
 	useEffect(() => {
-		const target = state?.scrollTo ?? section ?? (theatreEntry && "teatro-palcoscenico");
+		const target = state?.scrollTo ?? section;
 		if (target) {
 			const jump = () => {
 				window.__lenis?.resize();
-				scrollToId(target, { immediate: Boolean(theatreEntry || state?.focusDestination || section) });
+				scrollToId(target, { immediate: Boolean(state?.focusDestination || section) });
 			};
 			const frame = requestAnimationFrame(() => {
 				jump();
@@ -116,7 +115,7 @@ const ScrollManager = () => {
 		else window.scrollTo(0, 0);
 		if (state?.focusDestination) focusContent();
 		return undefined;
-	}, [pathname, state, theatreEntry, section]);
+	}, [pathname, state, key, section]);
 	return null;
 };
 

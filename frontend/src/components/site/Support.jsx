@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { PageDialogContent } from "./InternalPage";
 import { ORG } from "@/lib/content";
 
@@ -66,10 +66,7 @@ export const Support = () => {
       <div className="relative mx-auto max-w-[1400px] px-5 md:px-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-7">
           <Reveal>
-            <Eyebrow color="#FFFFFF">Sostienici</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="mt-6 font-display font-extrabold tracking-[-0.04em] leading-[0.9] break-words text-4xl min-[375px]:text-5xl sm:text-6xl lg:text-8xl">
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.9] break-words text-4xl min-[375px]:text-5xl sm:text-6xl lg:text-8xl">
               Il tuo 5×1000{" "}
               <span className="font-serif italic font-normal">
                 non costa nulla<TitlePeriod />

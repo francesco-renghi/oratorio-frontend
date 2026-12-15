@@ -10,7 +10,6 @@ import {
   PageReveal,
   sectionTitle,
 } from "./InternalPage";
-import { Eyebrow } from "./Reveal";
 import { ProductionPhotoLightbox } from "./ProductionPhotoLightbox";
 
 const arrowClass = `grid h-11 shrink-0 place-items-center rounded-full text-[#19191B] transition-colors hover:bg-[#F3EFEA] focus-visible:outline-[#19191B] motion-reduce:transition-none ${controlFocus}`;
@@ -29,6 +28,7 @@ function PhotoCard({
   card: {
     title,
     photos,
+    shadowColor = "#19191B",
     ratio = "4 / 5",
     width,
     scale = 1,
@@ -130,13 +130,21 @@ function PhotoCard({
         if (open) setLightboxStartIndex(panPanorama ? 0 : index);
       }}>
         <article
+          className="group/cast"
+          style={{ "--cast-shadow": shadowColor }}
           aria-labelledby={headingId}
           aria-roledescription={canNavigate ? "carosello" : undefined}
           onKeyDown={canNavigate ? handleKeyDown : undefined}
         >
           <div
             ref={panPanorama ? carouselRef : undefined}
-            className={`relative overflow-hidden rounded-2xl bg-[#F3EFEA] ${canNavigate ? "[touch-action:pan-y_pinch-zoom]" : ""} ${panPanorama ? "select-none" : ""}`}
+            className={`relative overflow-hidden rounded-2xl bg-[#F3EFEA]
+              motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:ease-out
+              [@media(hover:hover)]:motion-safe:group-hover/cast:-translate-y-1
+              [@media(hover:hover)]:group-hover/cast:shadow-[6px_6px_0_var(--cast-shadow)]
+              motion-safe:group-has-[:focus-visible]/cast:-translate-y-1
+              group-has-[:focus-visible]/cast:shadow-[6px_6px_0_var(--cast-shadow)]
+              ${canNavigate ? "[touch-action:pan-y_pinch-zoom]" : ""} ${panPanorama ? "select-none" : ""}`}
             style={{ aspectRatio: panPanorama ? `calc((${ratio}) / 2)` : ratio }}
             onPointerDown={hasMultiplePhotos ? startSwipe : undefined}
             onPointerUp={hasMultiplePhotos ? endSwipe : undefined}
@@ -257,9 +265,8 @@ export function ProductionPhotoCards({ groups, color, secondaryColor = color }) 
     >
       <div className={pageContainer}>
         <PageReveal>
-          <Eyebrow color={color}>Album di compagnia</Eyebrow>
-          <h2 id="palco-e-quinte" className={`mt-6 ${sectionTitle}`}>
-            Sul palco e dietro le quinte
+          <h2 id="palco-e-quinte" className={sectionTitle}>
+            Il Cast
           </h2>
         </PageReveal>
         {groups.map(({ title, cards }, index) => (

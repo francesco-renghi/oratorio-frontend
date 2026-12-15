@@ -62,7 +62,7 @@ export const About = () => {
             </p>
           </Reveal>
         </div>
-        <div data-scroll-start className="min-w-0 md:col-span-7 md:pl-10">
+        <div className="min-w-0 md:col-span-7 md:pl-10">
           <Reveal>
             <Eyebrow>Chi siamo</Eyebrow>
           </Reveal>

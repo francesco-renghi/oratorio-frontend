@@ -1,4 +1,4 @@
-import { Reveal, Eyebrow } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { asset } from "@/lib/content";
 
 // COMUNITÀ E VOLONTARI
@@ -15,10 +15,7 @@ export const Community = () => (
     <div className="mx-auto max-w-[1400px] px-5 md:px-10 grid lg:grid-cols-12 gap-10 items-center">
       <div className={PHOTO.src ? "lg:col-span-7" : "lg:col-span-10"}>
         <Reveal>
-          <Eyebrow color="#F39200">Comunità e volontari</Eyebrow>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-5xl text-[#19191B]">
+          <p className="font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-3xl sm:text-4xl lg:text-5xl text-[#19191B]">
             L’Oratorio PerDiQua prende vita grazie alle persone che mettono a
             disposizione{" "}
             <span className="font-serif italic font-normal text-[#D60B52]">

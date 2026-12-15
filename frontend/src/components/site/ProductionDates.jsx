@@ -20,7 +20,7 @@ const Ticket = ({ group, color }) => {
 	const first = toDate(group.dates[0]);
 	return (
 		<article
-			className="flex h-full flex-col overflow-hidden rounded-3xl border-2 border-[#19191B] bg-white shadow-[6px_6px_0_var(--ticket-color)]"
+			className="flex h-full flex-col overflow-hidden rounded-3xl border-2 border-[#19191B] bg-white shadow-[6px_6px_0_var(--ticket-color)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:-translate-y-1"
 			style={{ "--ticket-color": color }}
 		>
 			<div aria-hidden="true" className="h-1.5 shrink-0 bg-[var(--ticket-color)]" />
@@ -94,7 +94,7 @@ export function ProductionDates({ performances = [], color }) {
 						<li key={group.dates[0]} className={singleDate
 							? "w-full max-w-md"
 							: "w-full min-w-0 max-w-md sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"}>
-							<PageReveal className="h-full" y={20}>
+							<PageReveal className="group h-full" y={20}>
 								<Ticket group={group} color={color} />
 							</PageReveal>
 						</li>

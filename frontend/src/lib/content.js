@@ -198,13 +198,7 @@ export const scrollToId = (id, { immediate = false } = {}) => {
   if (id !== "top") {
     const navbar = document.getElementById("site-navbar");
     const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0;
-    const start = el.querySelector("[data-scroll-start]");
-    const sectionPadding = start
-      ? 0
-      : Number.parseFloat(getComputedStyle(el).paddingTop);
-    const sectionTop =
-      (start ?? el).getBoundingClientRect().top + sectionPadding;
-    top = window.scrollY + sectionTop - navbarBottom - 12;
+    top = window.scrollY + el.getBoundingClientRect().top - navbarBottom;
   }
 
   const skipAnimation =

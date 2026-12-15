@@ -21,14 +21,21 @@ export function PageReveal({ children, className, ...props }) {
 	return <Reveal className={className} {...props}>{children}</Reveal>;
 }
 
-export function PageHeading({ eyebrow, color, children, titleTestId, compact = false, withPeriod = false }) {
+export function PageHeading({ eyebrow, color, withRule = false, children, titleTestId, compact = false, withPeriod = false }) {
 	return (
 		<header className="min-w-0">
-			<PageReveal>
-				<Eyebrow color={color}>{eyebrow}</Eyebrow>
-			</PageReveal>
-			<PageReveal delay={0.1}>
-			<h1 data-testid={titleTestId} className={cn(compact ? "mt-2 sm:mt-3" : "mt-6", pageTitle)}>{children}{withPeriod && <TitlePeriod color={color} />}</h1>
+			{eyebrow && (
+				<PageReveal>
+					<Eyebrow color={color}>{eyebrow}</Eyebrow>
+				</PageReveal>
+			)}
+			<PageReveal delay={eyebrow ? 0.1 : 0}>
+				{withRule && (
+					<div aria-hidden="true" className="mb-6 h-px w-full max-w-xl" style={{ backgroundColor: color }} />
+				)}
+				<h1 data-testid={titleTestId} className={cn(pageTitle, eyebrow && (compact ? "mt-2 sm:mt-3" : "mt-6"))}>
+					{children}{withPeriod && <TitlePeriod color={color} />}
+				</h1>
 			</PageReveal>
 		</header>
 	);

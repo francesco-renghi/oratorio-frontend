@@ -26,7 +26,7 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   instagram pagina Instagram dello spettacolo, oppure ""
 //   link      collegamento esterno: { label: "Testo del pulsante", url: "https://..." } oppure null
 //   performances gruppi di date dello stesso mese e luogo: { dates: ["2026-03-21"], venue: "Teatro", city: "Citta" }
-//   sections  capitoli di testo: { eyebrow: "Etichetta", title: "Titolo", paragraphs: ["Primo paragrafo."] }
+//   sections  capitoli di testo: { title: "Titolo", paragraphs: ["Primo paragrafo."] }
 //             possono includere list: ["voce", ...] e stats: [{ value: "7", label: "Repliche" }].
 //   groups    elenchi di persone: { title: "Cast", people: [{ name: "Nome Cognome", role: "Ruolo" }] }
 //   gallery   foto: { src: "img/teatro/foto-1.jpg", alt: "Descrizione della foto" }
@@ -40,7 +40,6 @@ const reLeonePhoto = (file, alt, crop) => ({
 //   galleryRowBreaks indici delle foto che aprono una nuova riga a larghezze proporzionali
 //   galleryColor colore facoltativo per l’accento del titolo e dell’etichetta della galleria
 //   galleryAlbum collegamento all’album: { label: "Testo", url: "https://..." }
-//   videoEyebrow etichetta facoltativa sopra il titolo della sezione video
 //   videos    video: { title: "Titolo del video", url: "https://..." }
 
 export const TEATRO_INTRO = [
@@ -55,7 +54,6 @@ export const PRODUCTIONS = [
     slug: "un-viaggio-perdiqua",
     title: "Un Viaggio PerDiQua",
     titleAccent: "PerDiQua",
-    galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
     galleryTitleAccent: "in immagini",
     galleryMosaic: true,
@@ -75,7 +73,6 @@ export const PRODUCTIONS = [
     performances: [{ dates: ["2023-03-25"] }],
     sections: [
       {
-        eyebrow: "In scena",
         title: "La trama",
         paragraphs: [
           "Lo spettacolo ripercorre il viaggio di Dante attraverso i tre regni dell’Oltretomba: Inferno, Purgatorio e Paradiso. La rappresentazione affronta l’universalità della natura umana, le sue debolezze, i vizi, i peccati e le virtù, attraverso il capolavoro dantesco.",
@@ -83,7 +80,6 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        eyebrow: "Dietro le quinte",
         title: "La nascita del progetto",
         paragraphs: [
           "Il progetto è nato circa quattro mesi prima della rappresentazione, dalla volontà dei giovani volontari dell’Oratorio di realizzare uno spettacolo teatrale.",
@@ -98,7 +94,6 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        eyebrow: "Cerbara",
         title: "Il coinvolgimento della comunità",
         paragraphs: [
           "Numerose attività economiche della frazione di Cerbara hanno contribuito alla realizzazione dello spettacolo.",
@@ -269,7 +264,6 @@ export const PRODUCTIONS = [
         alt: "Vista dalla platea di bambini e ragazzi che alzano le braccia nella scenografia con ghirlande, fiori e rocce azzurre.",
       },
     ],
-    videoEyebrow: "Spettacolo integrale",
     videos: [
       {
         title: "Spettacolo integrale di Un Viaggio PerDiQua",
@@ -283,7 +277,6 @@ export const PRODUCTIONS = [
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
     secondaryColor: "#d0181f",
-    galleryEyebrow: "Galleria",
     galleryTitle: "Lo spettacolo in immagini",
     galleryTitleAccent: "in immagini",
     galleryMosaic: true,
@@ -322,7 +315,6 @@ export const PRODUCTIONS = [
     ],
     sections: [
       {
-        eyebrow: "Dietro le quinte",
         title: "La nascita del progetto",
         paragraphs: [
           "Il progetto nasce nei primi mesi del 2024 da un’idea di Francesco Falomi e Virginia Berliocchi, responsabili dell’Oratorio PerDiQua di Cerbara.",
@@ -332,7 +324,6 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        eyebrow: "In scena",
         title: "La trama",
         paragraphs: [
           "Liberamente ispirato al musical The Lion King di Broadway, lo spettacolo, articolato in due atti, racconta il viaggio di Simba, giovane leone destinato a diventare re.",
@@ -341,7 +332,6 @@ export const PRODUCTIONS = [
         ],
       },
       {
-        eyebrow: "Chi ha partecipato",
         title: "Un progetto di comunità e volontariato",
         paragraphs: [
           "L’aspetto distintivo dello spettacolo è la sua dimensione collettiva. Non soltanto una compagnia teatrale, ma una comunità che si è ritrovata attorno a un progetto condiviso.",
@@ -378,6 +368,7 @@ export const PRODUCTIONS = [
         cards: [
           {
             title: "Banzai",
+            shadowColor: "#7651A1",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -390,6 +381,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Ed",
+            shadowColor: "#505050",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -402,6 +394,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Mufasa",
+            shadowColor: "#82602E",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -414,6 +407,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Nala",
+            shadowColor: "#836047",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -426,6 +420,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Nala giovane",
+            shadowColor: "#9B261E",
             scale: 1.25,
             zoomOrigin: "center",
             photos: [
@@ -438,6 +433,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Pumbaa",
+            shadowColor: "#196F62",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -450,6 +446,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Rafiki",
+            shadowColor: "#1345C6",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -462,6 +459,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Sarabi",
+            shadowColor: "#395DB0",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -479,6 +477,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Scar",
+            shadowColor: "#A24E1C",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -491,6 +490,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Shenzi",
+            shadowColor: "#273E97",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -503,6 +503,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Simba",
+            shadowColor: "#154FCD",
             scale: 1.15,
             zoomOrigin: "top",
             photos: [
@@ -515,6 +516,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Simba giovane",
+            shadowColor: "#89503B",
             scale: 1,
             zoomOrigin: "center",
             photos: [
@@ -527,6 +529,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Timon",
+            shadowColor: "#097568",
             scale: 1.25,
             zoomOrigin: "center",
             photos: [
@@ -539,6 +542,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Zazu",
+            shadowColor: "#A33818",
             scale: 1.45,
             zoomOrigin: "top",
             photos: [
@@ -551,6 +555,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Ensemble",
+            shadowColor: "#92472C",
             scale: 1,
             zoomOrigin: "center",
             width: "two-columns",
@@ -591,6 +596,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "One by One",
+            shadowColor: "#861C32",
             scale: 1,
             zoomOrigin: "center",
             width: "full",
@@ -610,6 +616,7 @@ export const PRODUCTIONS = [
         cards: [
           {
             title: "Staff",
+            shadowColor: "#785329",
             scale: 1,
             zoomOrigin: "center",
             width: "half",
@@ -643,6 +650,7 @@ export const PRODUCTIONS = [
           },
           {
             title: "Service",
+            shadowColor: "#A7170B",
             scale: 1,
             zoomOrigin: "center",
             width: "half",
@@ -745,7 +753,6 @@ export const PRODUCTIONS = [
         alt: "Tre persone mostrano sul palco lo striscione azzurro «Grazie Virgi» dell’A.I.P.D. Perugia.",
       },
     ],
-    videoEyebrow: "Trailer",
     videos: [
       {
         title: "Trailer di Re Leone – Lei Vive in Noi",

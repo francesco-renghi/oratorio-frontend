@@ -120,10 +120,7 @@ export const Highlights = () => (
   >
     <div className="mx-auto max-w-[1400px] px-5 md:px-10">
       <Reveal>
-        <Eyebrow color="#D60B52">I progetti della comunità</Eyebrow>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
+        <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
           Dall’impegno di tutti,{" "}
           <span className="font-serif italic font-normal text-[#D60B52]">
             pagine e sipari.
