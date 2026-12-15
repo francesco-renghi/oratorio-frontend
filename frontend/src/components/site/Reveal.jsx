@@ -24,7 +24,7 @@ export const Eyebrow = ({ children, color = "#D60B52" }) => (
 	>
 		<span
 			aria-hidden="true"
-			className="h-px w-8"
+			className="h-px w-5"
 			style={{ background: "currentColor" }}
 		/>
 		{children}

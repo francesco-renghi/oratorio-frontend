@@ -50,14 +50,16 @@ const Badge = ({ reducedMotion }) => (
     <text
       fontSize="10"
       fontWeight="700"
-      letterSpacing="1.4"
+      letterSpacing="2"
+      transform="rotate(36 60 60)"
       fill="#19191B"
       fontFamily="JetBrains Mono, monospace"
     >
-      <textPath href="#c">PER DI QUA · SI CRESCE INSIEME · </textPath>
+      {/* Lo spazio finale mantiene la stessa distanza ai due lati del punto di chiusura. */}
+      <textPath href="#c" textLength={2 * Math.PI * 42}>PER DI QUA · SI CRESCE INSIEME ·&nbsp;</textPath>
     </text>
     <path
-      d="M44 60h28m-9-9 9 9-9 9"
+      d="M46 60h28m-9-9 9 9-9 9"
       stroke="#19191B"
       strokeWidth="5"
       fill="none"
@@ -245,30 +247,27 @@ export const Hero = () => {
             <Link
               to="/libro"
               data-testid="hero-book-launch"
-              aria-label={`Scopri il nostro primo libro, ${LIBRO.title}. Disponibile presso l’oratorio fino a esaurimento scorte.`}
-              className="group mt-5 flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#39275B]/25 bg-[#c8d5a9]/50 p-2.5 pr-3 text-[#39275B] transition-colors hover:bg-[#c8d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:gap-4 sm:px-4"
+              className="group mt-6 flex w-full max-w-sm items-center gap-5 border-t border-[#39275B]/20 pl-1 pt-5 text-[#39275B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-6"
             >
               <img
                 {...thumbImage(LIBRO.cover, "cover", asset)}
-                sizes="37px"
+                sizes="(min-width: 640px) 68px, 60px"
                 alt=""
                 width={LIBRO.coverSize.width}
                 height={LIBRO.coverSize.height}
-                loading="lazy"
-                className="h-14 w-auto shrink-0 rounded-sm"
+                className="h-auto w-[60px] shrink-0 -rotate-3 shadow-lg sm:w-[68px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0"
               />
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold sm:text-sm">
-                  Disponibile presso l’oratorio!
-                </span>
-                <span className="mt-0.5 block font-display text-lg font-extrabold leading-tight sm:text-xl">
+              <span className="min-w-0">
+                <span className="block font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-[1.7rem]">
                   {LIBRO.title}
                 </span>
+                <span className="mt-1 block text-sm text-[#5A5960]">
+                  Disponibile in oratorio<span className="sr-only"> fino a esaurimento scorte</span>
+                </span>
+                <span className="mt-3 inline-block font-bold underline decoration-2 underline-offset-4 group-hover:text-[#D60B52] group-focus-visible:text-[#D60B52]">
+                  Scopri il libro
+                </span>
               </span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-              />
             </Link>
           </motion.div>
         </div>

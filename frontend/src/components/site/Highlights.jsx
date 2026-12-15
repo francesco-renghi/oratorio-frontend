@@ -41,8 +41,7 @@ const Book = () => (
             height={LIBRO.coverSize?.height}
             alt={`Copertina di ${LIBRO.title}`}
             loading="lazy"
-            className={`mx-auto h-auto w-full max-w-[300px] rounded-md ${frame}`}
-            style={{ boxShadow: `10px 10px 0 ${LIBRO.coverShadowColor}` }}
+            className="mx-auto h-auto w-full max-w-[300px] shadow-lg"
           />
         </Link>
       </Reveal>
