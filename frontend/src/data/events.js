@@ -101,9 +101,9 @@ export const EVENTS = [
     place: "Oratorio PerDiQua",
     category: "Famiglie",
     description:
-      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da due studentesse, continuerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
+      'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da tre studentesse, continuerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
     freeEntry: true,
-    poster: "img/eventi/soffio-di-profumo.png",
+    poster: "img/eventi/soffio-di-profumo-2026.png",
     posterAlt:
       "Locandina di Soffio di Profumo, con fiori di gelsomino al crepuscolo. Domenica 20 dicembre alle 17:30, ingresso libero. Tè e biscotti.",
     posterSize: { width: 1080, height: 1350 },
