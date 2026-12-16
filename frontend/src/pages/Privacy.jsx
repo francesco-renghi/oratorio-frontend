@@ -7,6 +7,7 @@ import {
 } from "@/components/site/InternalPage";
 import { CONTACT, ORG } from "@/lib/content";
 import { usePageMeta } from "@/lib/meta";
+import { sectionPath } from "@/lib/nav";
 
 const policyLink =
   "font-semibold text-[color:var(--site-text-blue)] underline underline-offset-2";
@@ -29,7 +30,7 @@ export default function Privacy() {
       aria-label="Privacy e cookie"
       className={`${pageContainer} ${pageTop} pb-16 md:pb-24`}
     >
-      <PageBackLink to="/" state={{ scrollTo: "contatti" }}>
+      <PageBackLink to={sectionPath("contatti")}>
         Contatti
       </PageBackLink>
       <div className="mt-8">

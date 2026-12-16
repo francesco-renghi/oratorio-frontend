@@ -213,7 +213,8 @@ export default function Produzione() {
           paragraphs={s.paragraphs}
           list={s.list}
           stats={s.stats}
-          color={editorialColor}
+          color={p.color}
+          textColor={editorialColor}
         />
       ))}
       <Videos videos={p.videos} />

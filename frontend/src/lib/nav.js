@@ -1,5 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
-import { scrollToId } from "@/lib/content";
+import { useNavigate } from "react-router-dom";
 
 // Navigazione comune a menu e footer: le voci in PAGES sono pagine, il resto sono sezioni della home.
 const PAGES = {
@@ -17,7 +16,8 @@ const HREFS = {
 	teatro: "teatro/",
 	campino: "#/campino",
 };
-export const navHref = (id) => HREFS[id] ?? `#/?${SECTION_PARAM}=${encodeURIComponent(id)}`;
+export const sectionPath = (id) => `/?${SECTION_PARAM}=${encodeURIComponent(id)}`;
+export const navHref = (id) => HREFS[id] ?? `#${sectionPath(id)}`;
 
 // Clic normale: stessa navigazione interna di prima. Con Ctrl/Cmd/Maiusc o altri tasti decide il browser.
 export const isPlainClick = (event) =>
@@ -33,11 +33,9 @@ export const focusContent = (sectionId) => {
 
 export const useGo = () => {
 	const navigate = useNavigate();
-	const { pathname } = useLocation();
 	return (id, { focusDestination = false } = {}) => {
 		if (PAGES[id]) navigate(PAGES[id], focusDestination ? { state: { focusDestination } } : undefined);
-		else if (focusDestination) navigate("/", { replace: pathname === "/", state: { scrollTo: id, focusDestination } });
-		else if (pathname !== "/") navigate("/", { state: { scrollTo: id } });
-		else scrollToId(id);
+		else if (id === "top") navigate("/", { state: { focusDestination: true } });
+		else navigate(sectionPath(id));
 	};
 };

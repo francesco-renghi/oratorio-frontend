@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { HashRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -79,22 +79,26 @@ const SkipLink = () => (
 // (anche da un link aperto in una nuova scheda: /#/?sezione=attivita).
 const ScrollManager = () => {
 	const { pathname, search, state, key } = useLocation();
+	const navigationType = useNavigationType();
+	const previousSection = useRef(null);
 	const section = pathname === "/" ? new URLSearchParams(search).get(SECTION_PARAM) : null;
 	useEffect(() => {
-		const target = state?.scrollTo ?? section;
-		if (target) {
+		const target = section ?? state?.scrollTo;
+		const returning = navigationType === "POP" && previousSection.current;
+		previousSection.current = target;
+		if (target && document.getElementById(target)?.matches("main section")) {
 			const jump = () => {
 				window.__lenis?.resize();
-				scrollToId(target, { immediate: Boolean(state?.focusDestination || section) });
+				scrollToId(target, { immediate: true });
 			};
 			const frame = requestAnimationFrame(() => {
 				jump();
-				if (state?.focusDestination) focusContent(state.scrollTo);
+				focusContent(target);
 			});
 			// Aperta da un link (?sezione=), la pagina si assesta mentre arrivano foto e font:
 			// la sezione resta agganciata per qualche istante, finché chi legge non scorre da sé.
 			let release = () => {};
-			if (section && !state?.scrollTo) {
+			if (section) {
 				const observer = new ResizeObserver(jump);
 				const events = ["wheel", "touchstart", "keydown", "pointerdown"];
 				const timer = setTimeout(() => release(), 2500);
@@ -113,9 +117,9 @@ const ScrollManager = () => {
 		}
 		if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
 		else window.scrollTo(0, 0);
-		if (state?.focusDestination) focusContent();
+		if (state?.focusDestination || returning) focusContent();
 		return undefined;
-	}, [pathname, state, key, section]);
+	}, [pathname, state, key, section, navigationType]);
 	return null;
 };
 

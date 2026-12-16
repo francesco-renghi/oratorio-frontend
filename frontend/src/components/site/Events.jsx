@@ -19,8 +19,8 @@ import {
 
 const CATS = ["Tutti", "Ragazzi", "Famiglie", "Feste"];
 const CATEGORY_COLORS = {
-  Ragazzi: { color: "#009FE3", badgeText: "#19191B" },
-  Famiglie: { color: "#F39200", badgeText: "#19191B" },
+  Ragazzi: { color: "#009FE3", dateText: "var(--site-text-blue)", badgeText: "#19191B" },
+  Famiglie: { color: "#F39200", dateText: "var(--site-text-orange)", badgeText: "#19191B" },
   Feste: { color: "#D60B52", badgeText: "#FAF8F5" },
 };
 export const getEventColors = (category) => CATEGORY_COLORS[category] ?? {
@@ -101,7 +101,8 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
   const d = toEventDate(ev.date);
   const Heading = detail ? "h1" : "h4";
   const Article = detail ? "article" : motion.article;
-  const { color, badgeText } = getEventColors(ev.category);
+  const { color, dateText = color, badgeText } = getEventColors(ev.category);
+  const entryLabel = ev.freeEntry ? "Ingresso libero" : ev.entryLabel;
   const date = (
     <div className={detail
       ? "flex min-w-0 flex-wrap items-center gap-2"
@@ -125,7 +126,7 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
           className={detail
             ? "block font-display text-3xl font-extrabold leading-none tracking-tighter"
             : "block font-display text-5xl font-extrabold leading-none tracking-tighter md:text-7xl"}
-          style={detail ? undefined : { color }}
+          style={detail ? undefined : { color: dateText }}
         >
           {d.getUTCDate()}
         </span>
@@ -182,9 +183,22 @@ export const EventRow = ({ ev, i = 0, isToday, detail, children }) => {
         {ev.description && (
           <p className={detail ? pageLead : "max-w-2xl text-[#5A5960]"}>{ev.description}</p>
         )}
-        {ev.freeEntry && (
+        {entryLabel && (
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5A5960]">
-            Ingresso libero
+            {entryLabel}
+          </p>
+        )}
+        {ev.bookingWhatsApp && (
+          <p>
+            Informazioni e prenotazioni{" "}
+            <a
+              href={`https://wa.me/${ev.bookingWhatsApp.replace(/\D/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block rounded-sm font-bold text-[color:var(--site-text-blue)] underline underline-offset-4 hover:text-[#19191B] ${controlFocus}`}
+            >
+              WhatsApp {ev.bookingWhatsApp}
+            </a>
           </p>
         )}
         {children}
@@ -253,12 +267,12 @@ export const Events = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <Reveal>
-              <Eyebrow color="#F39200">Calendario</Eyebrow>
+              <Eyebrow color="#F39200" textColor="var(--site-text-orange)">Calendario</Eyebrow>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
                 Cosa succede{" "}
-                <span className="font-serif italic font-normal text-[#F39200]">
+                <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
                   in oratorio.
                 </span>
               </h2>

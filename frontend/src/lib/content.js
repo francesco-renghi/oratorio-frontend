@@ -199,6 +199,11 @@ export const scrollToId = (id, { immediate = false } = {}) => {
     const navbar = document.getElementById("site-navbar");
     const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0;
     top = window.scrollY + el.getBoundingClientRect().top - navbarBottom;
+    // Su telefono la foto di «Chi siamo» può spingere il titolo fuori dallo schermo.
+    const heading = el.querySelector("h1, h2")?.getBoundingClientRect();
+    if (heading && window.scrollY + heading.bottom - top > window.innerHeight) {
+      top = window.scrollY + heading.top - navbarBottom - 64;
+    }
   }
 
   const skipAnimation =

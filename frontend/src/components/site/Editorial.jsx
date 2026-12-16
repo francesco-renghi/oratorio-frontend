@@ -157,6 +157,7 @@ export const TextSection = ({
   list = [],
   stats = [],
   color = "#D60B52",
+  textColor,
   testid,
 }) =>
   paragraphs.length > 0 && (
@@ -168,7 +169,7 @@ export const TextSection = ({
         <div className="lg:col-span-4">
           {eyebrow && (
             <PageReveal>
-              <Eyebrow color={color}>{eyebrow}</Eyebrow>
+              <Eyebrow color={color} textColor={textColor}>{eyebrow}</Eyebrow>
             </PageReveal>
           )}
           <PageReveal delay={0.1}>

@@ -15,10 +15,10 @@ import {
   CAMPINO_NAME,
   IMG,
   asset,
-  scrollToId,
   unsplashSrcSet,
 } from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
+import { sectionPath } from "@/lib/nav";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -40,8 +40,9 @@ const Badge = ({ reducedMotion }) => (
     aria-hidden="true"
     viewBox="0 0 120 120"
     className="absolute -left-6 top-[38%] h-28 w-28 md:h-36 md:w-36 z-20"
-    animate={reducedMotion ? undefined : { rotate: 360 }}
-    transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+    initial={reducedMotion ? false : { rotate: -20 }}
+    animate={{ rotate: 0 }}
+    transition={{ duration: 0.9, ease }}
   >
     <circle cx="60" cy="60" r="58" fill="#F39200" />
     <defs>
@@ -218,23 +219,23 @@ export const Hero = () => {
               {CAMPINO_NAME}, il nostro futuro campo multisport, è in progetto.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
+              <Link
                 data-testid="hero-activities-btn"
-                onClick={() => scrollToId("attivita")}
+                to={sectionPath("attivita")}
                 className="group inline-flex items-center gap-3 rounded-full bg-[#D60B52] text-white pl-6 pr-2 py-2 font-bold transition-[transform,background-color] duration-300 hover:bg-[#B50944] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 motion-reduce:transition-none"
               >
                 Scopri le attività
                 <span className="h-10 w-10 rounded-full bg-white text-[#D60B52] grid place-items-center motion-safe:transition-transform duration-500 motion-safe:group-hover:rotate-[-45deg]">
                   <ArrowRight className="h-4 w-4" />
                 </span>
-              </button>
-              <button
+              </Link>
+              <Link
                 data-testid="hero-events-btn"
-                onClick={() => scrollToId("eventi")}
+                to={sectionPath("eventi")}
                 className="inline-flex items-center gap-2 rounded-full border-2 border-[#19191B] px-6 py-3 font-bold transition-colors duration-300 motion-reduce:transition-none hover:bg-[#009FE3] hover:border-[#009FE3]"
               >
                 Prossimi eventi <ArrowDownRight className="h-4 w-4" />
-              </button>
+              </Link>
             </div>
             {/* Richiamo al libro: aggiorna il testo quando cambia la disponibilità. */}
             <Link

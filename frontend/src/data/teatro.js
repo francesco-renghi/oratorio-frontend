@@ -276,6 +276,7 @@ export const PRODUCTIONS = [
     title: "Re Leone – Lei Vive in Noi",
     titleAccent: "Lei Vive in Noi",
     color: "#F39200",
+    editorialColor: "var(--site-text-orange)",
     secondaryColor: "#d0181f",
     galleryTitle: "Lo spettacolo in immagini",
     galleryTitleAccent: "in immagini",

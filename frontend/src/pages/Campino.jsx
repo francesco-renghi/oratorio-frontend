@@ -12,6 +12,7 @@ import {
 } from "@/components/site/InternalPage";
 import { CAMPINO_NAME, CAMPINO_STATUS } from "@/lib/content";
 import { usePageMeta } from "@/lib/meta";
+import { sectionPath } from "@/lib/nav";
 
 // Riattivare solo per riprendere la revisione del prototipo dimostrativo.
 const bookingPreviewEnabled = false;
@@ -48,8 +49,7 @@ function CampinoProject() {
             </p>
             <Link
               data-testid="campino-contact-btn"
-              to="/"
-              state={{ scrollTo: "contatti" }}
+              to={sectionPath("contatti")}
               className={`mt-8 ${outlineAction} ${controlFocus}`}
             >
               Chiedi informazioni
@@ -128,8 +128,7 @@ function CampinoPreview() {
         </div>
         <div className="mt-10 border-t border-[#E7E2DA] pt-5">
           <Link
-            to="/"
-            state={{ scrollTo: "contatti" }}
+            to={sectionPath("contatti")}
             className={`${outlineAction} ${controlFocus} text-sm`}
           >
             Proponi un torneo o una festa{" "}

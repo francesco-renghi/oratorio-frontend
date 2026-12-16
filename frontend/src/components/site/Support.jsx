@@ -73,13 +73,11 @@ export const Support = () => {
               </span>
             </h2>
           </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-8 max-w-xl text-base md:text-lg text-white/90 leading-relaxed">
-              Nella dichiarazione dei redditi firma nel riquadro “Enti del Terzo
-              Settore” e scrivi il nostro codice fiscale. Ogni firma diventa
-              merende, materiali, gite e un cortile sempre aperto.
-            </p>
-          </Reveal>
+          <p className="mt-8 max-w-xl text-base md:text-lg leading-relaxed">
+            Nella dichiarazione dei redditi firma nel riquadro “Enti del Terzo
+            Settore” e scrivi il nostro codice fiscale. Ogni firma diventa
+            merende, materiali, gite e un cortile sempre aperto.
+          </p>
         </div>
         <Reveal delay={0.2} className="min-w-0 lg:col-span-5">
           <div className="rounded-3xl bg-[#FAF8F5] text-[#19191B] p-4 sm:p-6 md:p-8 shadow-[12px_12px_0_#19191B]">

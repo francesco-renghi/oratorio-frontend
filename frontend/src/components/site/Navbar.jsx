@@ -213,13 +213,14 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 						)}
 					</nav>
 					<div className="flex items-center gap-2">
-						<button
+						<a
 							data-testid="nav-donate-btn"
-							onClick={() => go("sostieni")}
+							href={navHref("sostieni")}
+							onClick={followLink("sostieni")}
 							className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D60B52] text-white px-5 py-2.5 text-sm font-bold transition-transform duration-300 hover:-translate-y-0.5 active:scale-95"
 						>
 							<Heart className="h-4 w-4" /> Sostienici
-						</button>
+						</a>
 						<button
 							data-testid="nav-mobile-toggle"
 							ref={menuToggle}

@@ -93,6 +93,11 @@
 	max-height: calc(100dvh - var(--site-navbar-height) - var(--site-safe-bottom));
 }
 
+main section[id] h2[tabindex="-1"]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 6px;
+}
+
 .book-reader-dialog {
 	top: calc(50% + (var(--site-safe-top) - var(--site-safe-bottom)) / 2);
 	height: min(58rem, calc(100vh - 1.5rem - var(--site-safe-top) - var(--site-safe-bottom)));

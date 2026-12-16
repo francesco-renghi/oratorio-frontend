@@ -12,6 +12,8 @@
 //   category     una tra: "Ragazzi", "Famiglie", "Feste"
 //   description  una o due frasi di descrizione
 //   freeEntry    true per mostrare «Ingresso libero», false per non mostrare nulla
+//   entryLabel   modalità di ingresso se diversa da «Ingresso libero»
+//   bookingWhatsApp  numero per informazioni e prenotazioni con prefisso internazionale
 //   poster       facoltativo, es. "img/eventi/nome-evento.webp" (sotto frontend/public)
 //   posterAlt    facoltativo, breve descrizione della locandina. Se omesso si usa il titolo.
 //   shareImage   facoltativo, immagine per la condivisione al posto della locandina
@@ -19,6 +21,11 @@
 //                Riserva lo spazio della locandina durante il caricamento.
 //
 // L’ordine non conta: il sito ordina gli eventi per data e li raggruppa per mese.
+
+const FOLLOW_THE_STAR_ACCESS = {
+  entryLabel: "Ingresso a offerta",
+  bookingWhatsApp: "+39 329 409 9270",
+};
 
 export const EVENTS = [
   {
@@ -89,13 +96,17 @@ export const EVENTS = [
     slug: "difioreinverso_2-2026",
     title: 'Di Fiore in Verso: "Soffio Di Profumo"',
     date: "2026-12-20",
-    time: "18:00",
+    time: "17:30",
     endTime: "20:00",
     place: "Oratorio PerDiQua",
     category: "Famiglie",
     description:
       'Secondo incontro dell’appuntamento "Di Fiore in Verso". La Prof.ssa Francesca Battistoni, accompagnata da due studentesse, continuerà il filo conduttore a tema floreale con "Il Gelsomino Notturno".',
     freeEntry: true,
+    poster: "img/eventi/soffio-di-profumo.png",
+    posterAlt:
+      "Locandina di Soffio di Profumo, con fiori di gelsomino al crepuscolo. Domenica 20 dicembre alle 17:30, ingresso libero. Tè e biscotti.",
+    posterSize: { width: 1080, height: 1350 },
   },
   {
     slug: "followthestar_1-2027",
@@ -107,7 +118,7 @@ export const EVENTS = [
     category: "Feste",
     description:
       "Concerto di musica cristiana dedicato al Natale con la band One Way Worship.",
-    freeEntry: false,
+    ...FOLLOW_THE_STAR_ACCESS,
     poster: "img/eventi/follow-the-star.webp",
     posterAlt:
       "Locandina di Follow the Star con i Re Magi sotto un cielo stellato",
@@ -123,7 +134,7 @@ export const EVENTS = [
     category: "Feste",
     description:
       "Concerto di musica cristiana dedicato al Natale con la band One Way Worship.",
-    freeEntry: false,
+    ...FOLLOW_THE_STAR_ACCESS,
     poster: "img/eventi/follow-the-star.webp",
     posterAlt:
       "Locandina di Follow the Star con i Re Magi sotto un cielo stellato",

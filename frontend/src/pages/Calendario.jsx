@@ -39,6 +39,7 @@ import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
 import { usePageMeta } from "@/lib/meta";
+import { sectionPath } from "@/lib/nav";
 import { downloadEventCalendar } from "@/lib/event-calendar.mjs";
 import { publicEventUrl } from "@/lib/event-links.mjs";
 import {
@@ -243,12 +244,12 @@ export const Calendario = () => {
       data-testid="calendar-page"
     >
       <div className="space-y-3 md:space-y-4">
-        <PageBackLink to="/" state={{ scrollTo: "eventi" }}>
+        <PageBackLink to={sectionPath("eventi")}>
           Eventi in home
         </PageBackLink>
         <PageHeading>
           Calendario{" "}
-          <span className="font-serif italic font-normal text-[#F39200]">
+          <span className="font-serif italic font-normal text-[color:var(--site-text-orange)]">
             degli eventi.
           </span>
         </PageHeading>

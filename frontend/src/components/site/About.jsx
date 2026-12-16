@@ -14,13 +14,13 @@ const VALUES = [
     n: "02",
     t: "Educazione",
     d: "Crescere con lo stile dell’oratorio: ascolto, responsabilità e fiducia.",
-    c: "#009FE3",
+    c: "var(--site-text-blue)",
   },
   {
     n: "03",
     t: "Comunità",
     d: "Volontari di ogni età che mettono tempo e cuore a servizio del paese.",
-    c: "#F39200",
+    c: "var(--site-text-orange)",
   },
 ];
 

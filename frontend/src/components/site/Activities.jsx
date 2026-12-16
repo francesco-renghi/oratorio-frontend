@@ -1,4 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { sectionPath } from "@/lib/nav";
+import { controlFocus } from "./InternalPage";
 import { Reveal, Eyebrow } from "./Reveal";
 import { ACTIVITIES, asset, unsplashSrcSet } from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
@@ -69,12 +72,12 @@ export const Activities = () => {
 				<div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
 					<div>
 						<Reveal>
-							<Eyebrow color="#009FE3">Attività</Eyebrow>
+							<Eyebrow color="#009FE3" textColor="var(--site-text-blue)">Attività</Eyebrow>
 						</Reveal>
 						<Reveal delay={0.1}>
 							<h2 className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
 								Sei strade,{" "}
-								<span className="font-serif italic font-normal text-[#009FE3]">
+								<span className="font-serif italic font-normal text-[color:var(--site-text-blue)]">
 									un solo cortile.
 								</span>
 							</h2>
@@ -83,7 +86,13 @@ export const Activities = () => {
 					<Reveal delay={0.2}>
 						<p className="max-w-sm text-[#5A5960]">
 							Per orari e modalità di partecipazione scrivici dalla
-							sezione Contatti.
+							sezione{" "}
+							<Link
+								to={sectionPath("contatti")}
+								className={`rounded-sm font-semibold text-[color:var(--site-text-blue)] underline underline-offset-4 hover:text-[#19191B] ${controlFocus}`}
+							>
+								Contatti
+							</Link>.
 						</p>
 					</Reveal>
 				</div>
