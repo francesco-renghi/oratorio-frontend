@@ -7,7 +7,11 @@ import { asset } from "@/lib/content";
 const buttonClass =
 	`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[#19191B] px-3 py-2 text-sm font-bold transition-colors hover:bg-[#39275B] hover:text-white motion-reduce:transition-none ${controlFocus} focus-visible:outline-[#39275B] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#19191B]`;
 
-export default function BookReader({ pages }) {
+export default function BookReader({ pages: originalPages }) {
+	// Le immagini mantengono la numerazione dell'edizione originale.
+	const pages = originalPages
+		.map((page, index) => ({ ...page, imageNumber: index + 1 }))
+		.filter(({ label }) => label === "Frontespizio" || /^Capitolo 1\b/.test(label));
 	const [index, setIndex] = useState(0);
 	const [textMode, setTextMode] = useState(false);
 	const [zoomed, setZoomed] = useState(false);
@@ -20,7 +24,12 @@ export default function BookReader({ pages }) {
 	const showsText = textMode && page.paragraphs.length > 0;
 	const canZoom = !showsText;
 	const isZoomed = zoomed && canZoom;
-	const imagePath = `img/libro/estratto/${String(number).padStart(2, "0")}.webp`;
+	const imagePath = `img/libro/estratto/${String(page.imageNumber).padStart(2, "0")}.webp`;
+
+	const startReading = () => {
+		setIndex(0);
+		setZoomed(false);
+	};
 
 	const changePage = (next) => {
 		const target = Math.max(0, Math.min(next, pages.length - 1));
@@ -59,6 +68,7 @@ export default function BookReader({ pages }) {
 				<button
 					type="button"
 					data-testid="libro-estratto-trigger"
+					onClick={startReading}
 					className={`mt-6 ${buttonClass} px-6 py-2.5 text-base`}
 				>
 					Leggi il 1º capitolo
@@ -81,8 +91,8 @@ export default function BookReader({ pages }) {
 				>
 					Sfoglia l’estratto
 				</DialogTitle>
-				<div className="flex flex-col gap-2 border-y border-[#E7E2DA] px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-					<div className="flex items-center justify-between gap-2 sm:justify-start">
+				<div className="flex min-w-0 flex-col gap-2 border-y border-[#E7E2DA] px-3 py-2 md:flex-row md:items-center md:justify-between md:px-5">
+					<div className="flex min-w-0 flex-1 items-center justify-between gap-2">
 						<button
 							type="button"
 							aria-label="Pagina precedente"
@@ -100,11 +110,11 @@ export default function BookReader({ pages }) {
 							id={selectId}
 							value={index}
 							onChange={(event) => changePage(Number(event.target.value))}
-							className={`min-h-11 max-w-full rounded-xl border border-[#19191B] bg-white px-2 py-2 font-mono text-sm text-[#19191B] ${controlFocus}`}
+							className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border border-[#19191B] bg-white px-2 py-2 text-sm text-[#19191B] ${controlFocus}`}
 						>
 							{pages.map((item, position) => (
 								<option key={position} value={position}>
-									{position + 1} / {pages.length}
+									{position + 1} / {pages.length} · {item.label}
 								</option>
 							))}
 						</select>
@@ -119,7 +129,7 @@ export default function BookReader({ pages }) {
 							<ChevronRight className="h-5 w-5 shrink-0" />
 						</button>
 					</div>
-					<div className="flex flex-wrap items-center justify-center gap-2">
+					<div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
 						<button
 							type="button"
 							aria-pressed={textMode}

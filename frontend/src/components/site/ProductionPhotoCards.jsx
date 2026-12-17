@@ -56,7 +56,6 @@ function PhotoCard({
     "two-columns": "col-span-2",
   };
   const span = spans[width] ?? "";
-  const arrowWidth = span ? "w-11" : "w-6 min-[375px]:w-8 sm:w-11";
 
   useEffect(() => {
     if (!carousel) return;
@@ -197,7 +196,7 @@ function PhotoCard({
               />
             </DialogTrigger>
           </div>
-          <div className="mt-1 flex min-h-11 items-center justify-between gap-1 sm:mt-2 sm:gap-2">
+          <div className={`mt-1 flex min-h-11 items-center justify-between gap-1 sm:mt-2 sm:gap-2 ${canNavigate && !span ? "max-sm:flex-wrap" : ""}`}>
             <h4
               id={headingId}
               className="min-w-0 break-words font-display text-base font-extrabold leading-tight tracking-tight sm:text-lg md:text-xl"
@@ -205,10 +204,10 @@ function PhotoCard({
               {title}
             </h4>
             {canNavigate && (
-              <div className="flex shrink-0 items-center">
+              <div className={`flex shrink-0 items-center ${!span ? "max-sm:gap-1" : ""}`}>
                 <button
                   type="button"
-                  className={`${arrowClass} ${arrowWidth} aria-disabled:opacity-40`}
+                  className={`${arrowClass} w-11 aria-disabled:opacity-40`}
                   aria-label={panPanorama ? "Scorri la panoramica a sinistra" : `Foto precedente di ${title}`}
                   aria-disabled={panPanorama && index === 0 ? true : undefined}
                   onClick={() => move(-1)}
@@ -226,7 +225,7 @@ function PhotoCard({
                 </p>
                 <button
                   type="button"
-                  className={`${arrowClass} ${arrowWidth} aria-disabled:opacity-40`}
+                  className={`${arrowClass} w-11 aria-disabled:opacity-40`}
                   aria-label={panPanorama ? "Scorri la panoramica a destra" : `Foto successiva di ${title}`}
                   aria-disabled={panPanorama && index === 1 ? true : undefined}
                   onClick={() => move(1)}

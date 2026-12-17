@@ -8,6 +8,34 @@
 	--site-navbar-height: calc(var(--site-navbar-row-height) + var(--site-safe-top) + 1px);
 }
 
+/* La riga “si cresce” combina le metriche di Bricolage 800 e Instrument Serif corsivo.
+   I caratteri locali riservano la stessa altezza durante il caricamento. */
+@font-face {
+	font-family: "Hero fallback";
+	src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+	font-weight: 800;
+	ascent-override: 93%;
+	descent-override: 27%;
+	line-gap-override: 0%;
+}
+
+.site-hero-title .hero-tagline {
+	font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Hero fallback", sans-serif;
+}
+
+@font-face {
+	font-family: "Hero italic fallback";
+	src: local("Times New Roman Italic"), local("Liberation Serif Italic"), local("Noto Serif Italic");
+	font-style: italic;
+	ascent-override: 99%;
+	descent-override: 31%;
+	line-gap-override: 0%;
+}
+
+.hero-tagline .font-serif {
+	font-family: "Instrument Serif", "Hero italic fallback", serif;
+}
+
 .site-hero-glow {
 	top: -10rem;
 	right: -10rem;
@@ -88,7 +116,19 @@
 	}
 }
 
+.site-nav-insets {
+	padding-left: max(var(--nav-gutter, 1.25rem), env(safe-area-inset-left, 0px));
+	padding-right: max(var(--nav-gutter, 1.25rem), env(safe-area-inset-right, 0px));
+}
+
+@container (width < 230px) {
+	.site-nav-menu-items > :is(a, button) {
+		font-size: 1.5rem;
+	}
+}
+
 .site-nav-menu-items {
+	container-type: inline-size;
 	max-height: calc(100vh - var(--site-navbar-height) - var(--site-safe-bottom));
 	max-height: calc(100dvh - var(--site-navbar-height) - var(--site-safe-bottom));
 }

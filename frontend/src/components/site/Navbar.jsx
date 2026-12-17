@@ -92,7 +92,6 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 			setScrolled(scrollY > 40);
 			setPhoneScrolled(scrollY > 8);
 		};
-		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
@@ -186,7 +185,7 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 				id="site-navbar"
 				className={`motion-safe:transition-[background-color,border-color] duration-500 border-b ${scrolled || open ? "border-[#E7E2DA] bg-[#FAF8F5]/[0.65] backdrop-blur-xl" : "border-transparent"}`}
 			>
-				<div className="mx-auto max-w-[1400px] px-5 md:px-10 h-[var(--site-navbar-row-height)] flex items-center justify-between">
+				<div className="site-nav-insets mx-auto max-w-[1400px] md:[--nav-gutter:2.5rem] h-[var(--site-navbar-row-height)] flex items-center justify-between gap-2">
 					<button
 						data-testid="nav-logo"
 						onClick={() => go("top")}
@@ -251,7 +250,7 @@ export const Navbar = ({ mobileMenuActive, setMobileMenuActive }) => {
 						className="xl:hidden overflow-hidden"
 					>
 						<div
-							className="site-nav-menu-items px-5 pb-8 pt-2 flex flex-col overflow-y-auto"
+							className="site-nav-menu-items site-nav-insets pb-8 pt-2 flex flex-col overflow-y-auto"
 							data-lenis-prevent
 						>
 							{[...LINKS, ["sostieni", "Sostienici"]].map(([id, label], i) => {

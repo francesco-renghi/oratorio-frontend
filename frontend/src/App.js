@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { HashRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { HashRouter, Route, Routes, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -27,6 +27,7 @@ import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { Highlights } from "@/components/site/Highlights";
 import { scrollToId } from "@/lib/content";
+import { CALENDAR_PATH } from "@/lib/event-links.mjs";
 import { focusContent, SECTION_PARAM } from "@/lib/nav";
 import { usePageMeta } from "@/lib/meta";
 
@@ -75,17 +76,40 @@ const SkipLink = () => (
 	</a>
 );
 
+// Ripristina i mesi prima di misurare la pagina, così la riga torna alla stessa altezza.
+const restoreAgenda = ({ rowId, openMonths, scrollY }) => {
+	const row = document.getElementById(rowId);
+	if (!row) return false;
+	document.querySelectorAll("details[data-agenda-month]").forEach((month) => {
+		month.open = openMonths.includes(month.dataset.agendaMonth);
+	});
+	row.focus({ preventScroll: true });
+	if (window.__lenis) {
+		window.__lenis.resize();
+		window.__lenis.scrollTo(scrollY, { immediate: true });
+	} else window.scrollTo(0, scrollY);
+	return true;
+};
+
 // A ogni cambio pagina: torna in cima, oppure scorre alla sezione richiesta dal menu
 // (anche da un link aperto in una nuova scheda: /#/?sezione=attivita).
 const ScrollManager = () => {
 	const { pathname, search, state, key } = useLocation();
+	const inCalendar = Boolean(useMatch(CALENDAR_PATH));
 	const navigationType = useNavigationType();
-	const previousSection = useRef(null);
+	const previousLocation = useRef(null);
 	const section = pathname === "/" ? new URLSearchParams(search).get(SECTION_PARAM) : null;
 	useEffect(() => {
 		const target = section ?? state?.scrollTo;
-		const returning = navigationType === "POP" && previousSection.current;
-		previousSection.current = target;
+		const previous = previousLocation.current;
+		previousLocation.current = { target, inCalendar, agenda: state?.agenda };
+		const returning = navigationType === "POP" && previous?.target;
+		if (inCalendar) {
+			// Una modifica ai filtri non deve riportare la pagina in cima.
+			if (previous?.inCalendar) return;
+			const agenda = previous?.agenda;
+			if (navigationType === "POP" && agenda?.key === key && restoreAgenda(agenda)) return;
+		}
 		if (target && document.getElementById(target)?.matches("main section")) {
 			const jump = () => {
 				window.__lenis?.resize();
@@ -119,7 +143,7 @@ const ScrollManager = () => {
 		else window.scrollTo(0, 0);
 		if (state?.focusDestination || returning) focusContent();
 		return undefined;
-	}, [pathname, state, key, section, navigationType]);
+	}, [inCalendar, state, key, section, navigationType]);
 	return null;
 };
 

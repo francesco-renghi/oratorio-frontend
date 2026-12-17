@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useHref, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   CalendarDays,
   CalendarPlus,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
+  EVENT_CATEGORIES,
   EventCategoryFilters,
   EventMetadata,
   EventRow,
@@ -39,7 +40,7 @@ import { EVENTS } from "@/data/events";
 import { asset } from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
 import { usePageMeta } from "@/lib/meta";
-import { sectionPath } from "@/lib/nav";
+import { isPlainClick, sectionPath } from "@/lib/nav";
 import { downloadEventCalendar } from "@/lib/event-calendar.mjs";
 import { publicEventUrl } from "@/lib/event-links.mjs";
 import {
@@ -92,12 +93,29 @@ const CalendarDownload = ({ events, filename, className = "", children }) => (
 
 const AgendaRow = ({ event, today }) => {
   const [pressed, setPressed] = useState(false);
+  const { key, search } = useLocation();
+  const navigate = useNavigate();
+  const path = eventPath(event.slug);
+  const href = useHref(path);
   const date = toEventDate(event.date);
   const { color } = getEventColors(event.category);
 
+  const openEvent = (click) => {
+    if (!isPlainClick(click)) return;
+    click.preventDefault();
+    const openMonths = Array.from(
+      document.querySelectorAll("details[data-agenda-month][open]"),
+      (month) => month.dataset.agendaMonth,
+    );
+    const agenda = { key, search, openMonths, scrollY: window.scrollY, rowId: click.currentTarget.id };
+    navigate(path, { state: { agenda } });
+  };
+
   return (
-    <Link
-      to={eventPath(event.slug)}
+    <a
+      id={`agenda-${event.slug}`}
+      href={href}
+      onClick={openEvent}
       data-testid={`agenda-event-${event.slug}`}
       data-pressed={pressed || undefined}
       onPointerDown={(pointer) => {
@@ -157,7 +175,7 @@ const AgendaRow = ({ event, today }) => {
         focusable="false"
         className="size-3 text-[#5A5960] sm:size-4"
       />
-    </Link>
+    </a>
   );
 };
 
@@ -189,6 +207,7 @@ const Agenda = ({ events, today, emptyMessage, reducedMotion, expandable = false
         return expandable ? (
           <details
             key={month}
+            data-agenda-month={month}
             open={index === 0}
             className="group rounded-lg border border-[#E7E2DA]"
           >
@@ -220,8 +239,9 @@ const Agenda = ({ events, today, emptyMessage, reducedMotion, expandable = false
 
 export const Calendario = () => {
   const [params, setParams] = useSearchParams();
-  const [category, setCategory] = useState("Tutti");
-  const [selectedYear, setSelectedYear] = useState(null);
+  const selectedCategory = params.get("categoria")?.toLowerCase();
+  const category = EVENT_CATEGORIES.find((name) => name.toLowerCase() === selectedCategory) ?? "Tutti";
+  const selectedYear = params.get("anno");
   const today = useTodayInRome();
   const reducedMotion = useReducedMotion();
   const active = params.get("vista") === "passati" ? "passati" : "in-programma";
@@ -233,6 +253,17 @@ export const Calendario = () => {
   }
   const years = [...archivedByYear.keys()];
   const year = archivedByYear.has(selectedYear) ? selectedYear : years[0];
+  const inArchive = active === "passati";
+  const events = inArchive ? (archivedByYear.get(year) ?? []) : upcomingEvents(today);
+  const visibleEvents = filterEventsByCategory(events, category);
+
+  const updateFilter = (name, value) => {
+    if (params.get(name) === value) return;
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: name !== "vista" });
+  };
   usePageMeta(
     "Calendario degli eventi",
     "Gli appuntamenti dell’Oratorio PerDiQua a Cerbara: feste, incontri e attività per bambini, ragazzi e famiglie.",
@@ -258,7 +289,7 @@ export const Calendario = () => {
         className="mt-5 [overflow-anchor:none] md:mt-6"
         value={active}
         onValueChange={(value) =>
-          setParams(value === "passati" ? { vista: value } : {})
+          updateFilter("vista", value === "passati" ? value : null)
         }
       >
         <PageReveal
@@ -286,16 +317,14 @@ export const Calendario = () => {
           </TabsList>
           <EventCategoryFilters
             category={category}
-            onChange={setCategory}
+            count={visibleEvents.length}
+            context={inArchive ? `Archivio ${year ?? ""}`.trim() : "In programma"}
+            onChange={(name) => updateFilter("categoria", name === "Tutti" ? null : name.toLowerCase())}
             compact
           />
         </PageReveal>
         {views.map(({ value, empty }) => {
           const archive = value === "passati";
-          const events = archive
-            ? (archivedByYear.get(year) ?? [])
-            : upcomingEvents(today);
-          const visibleEvents = filterEventsByCategory(events, category);
           return (
             <TabsContent key={value} value={value} className="mt-3 md:mt-4">
               {archive && years.length > 0 && (
@@ -303,7 +332,7 @@ export const Calendario = () => {
                   Anno
                   <select
                     value={year}
-                    onChange={(event) => setSelectedYear(event.target.value)}
+                    onChange={(event) => updateFilter("anno", event.target.value)}
                     className={`min-h-11 cursor-pointer rounded-full border border-[#E7E2DA] bg-white px-3 text-base font-semibold text-[#19191B] ${controlFocus}`}
                   >
                     {years.map((option) => (
@@ -468,6 +497,9 @@ const EventSharing = ({ event }) => {
 
 export const EventDetail = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const agenda = state?.agenda;
   const today = useTodayInRome();
   const event = EVENTS.find((item) => item.slug === slug);
   const isPast = Boolean(event && event.date < today);
@@ -481,7 +513,14 @@ export const EventDetail = () => {
       className={`${pageContainer} ${pageTop} pb-24 md:pb-36`}
       data-testid="event-detail"
     >
-      <PageBackLink to={isPast ? PAST_EVENTS_PATH : CALENDAR_PATH}>
+      <PageBackLink
+        to={agenda ? CALENDAR_PATH + agenda.search : isPast ? PAST_EVENTS_PATH : CALENDAR_PATH}
+        onClick={(click) => {
+          if (!agenda || !isPlainClick(click)) return;
+          click.preventDefault();
+          navigate(-1);
+        }}
+      >
         Calendario
       </PageBackLink>
       {event ? (

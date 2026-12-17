@@ -11,12 +11,7 @@ import {
 } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { LIBRO } from "@/data/libro";
-import {
-  CAMPINO_NAME,
-  IMG,
-  asset,
-  unsplashSrcSet,
-} from "@/lib/content";
+import { CAMPINO_NAME, IMG, asset, unsplashSrcSet } from "@/lib/content";
 import { thumbImage } from "@/lib/thumbs.mjs";
 import { sectionPath } from "@/lib/nav";
 
@@ -174,7 +169,7 @@ export const Hero = () => {
               {""}
               <span className="text-[#009FE3]">Qua</span>
             </Line>
-            <Line i={1} reducedMotion={reducedMotion}>
+            <Line i={1} reducedMotion={reducedMotion} className="hero-tagline">
               <span className="font-serif italic font-normal tracking-[-0.02em]">
                 si cresce
               </span>
@@ -206,16 +201,11 @@ export const Hero = () => {
               <TitlePeriod color="#009FE3" />
             </Line>
           </h1>
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.9, ease }}
-            className="mt-10 max-w-xl"
-          >
+          <div className="mt-10 max-w-xl">
             <p className="text-base md:text-lg text-[#5A5960] leading-relaxed">
               PerDiQua è l’oratorio di Cerbara: un cortile, un salone e tanti
               volontari che ogni settimana accolgono bambini, ragazzi e
-              famiglie. Gioco, studio, festa — e la strada si fa insieme. Il{" "}
+              famiglie. Gioco, studio, festa e la strada si fa insieme. Il{" "}
               {CAMPINO_NAME}, il nostro futuro campo multisport, è in progetto.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -264,7 +254,7 @@ export const Hero = () => {
                 </span>
               </span>
             </Link>
-          </motion.div>
+          </div>
         </div>
         <div className="lg:col-span-5 px-6 sm:px-16 lg:px-0">
           <TiltPhoto reducedMotion={reducedMotion} />

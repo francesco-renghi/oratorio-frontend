@@ -17,7 +17,7 @@ export const Footer = () => {
             <Logo dark size="h-28" />
             <p className="mt-6 max-w-sm text-zinc-300">
               Oratorio PerDiQua - Organizzazione di Volontariato iscritta al
-              RUNTS n. repertorio {ORG.runts_n_repertorio}.
+              RUNTS repertorio #{ORG.runts_n_repertorio}.
             </p>
             <SocialLinks dark testid="footer-social" className="mt-6" />
           </div>

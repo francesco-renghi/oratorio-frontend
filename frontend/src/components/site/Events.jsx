@@ -17,7 +17,7 @@ import {
   useTodayInRome,
 } from "@/lib/events";
 
-const CATS = ["Tutti", "Ragazzi", "Famiglie", "Feste"];
+export const EVENT_CATEGORIES = ["Tutti", "Ragazzi", "Famiglie", "Feste"];
 const CATEGORY_COLORS = {
   Ragazzi: { color: "#009FE3", dateText: "var(--site-text-blue)", badgeText: "#19191B" },
   Famiglie: { color: "#F39200", dateText: "var(--site-text-orange)", badgeText: "#19191B" },
@@ -68,9 +68,9 @@ export const EventMetadata = ({ ev, color, isToday = false, agenda = false }) =>
     </p>
   );
 
-export const EventCategoryFilters = ({ category, onChange, compact = false }) => (
+export const EventCategoryFilters = ({ category, onChange, count, context, compact = false }) => (
   <div className={`flex flex-wrap ${compact ? "w-full justify-center gap-1.5 sm:w-auto sm:justify-start" : "gap-2"}`} role="group" aria-label="Categorie degli eventi">
-    {CATS.map((name) => {
+    {EVENT_CATEGORIES.map((name) => {
       const selected = category === name;
       const { color, badgeText } = getEventColors(name);
       return (
@@ -81,7 +81,7 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
           data-testid={`events-filter-${name.toLowerCase()}`}
           onClick={() => onChange(name)}
           className={`rounded-full text-sm font-bold transition-colors duration-300 hover:bg-[#F3EFEA] ${
-            compact ? `min-h-11 min-w-11 border border-[#D3CDC5] px-2.5 py-1.5 motion-reduce:transition-none ${controlFocus}` : "border-2 border-[#19191B] px-5 py-2"
+            compact ? `min-h-11 min-w-11 border border-[#D3CDC5] px-2.5 py-1.5 motion-reduce:transition-none ${controlFocus}` : "min-h-11 border-2 border-[#19191B] px-5 py-2"
           }`}
           style={selected ? {
             backgroundColor: compact ? "#19191B" : color,
@@ -93,6 +93,9 @@ export const EventCategoryFilters = ({ category, onChange, compact = false }) =>
         </button>
       );
     })}
+    <p className="sr-only" role="status" aria-atomic="true">
+      {`${context ? `${context}. ` : ""}Categoria ${category}, ${count} ${count === 1 ? "evento" : "eventi"}.`}
+    </p>
   </div>
 );
 
@@ -278,7 +281,7 @@ export const Events = () => {
               </h2>
             </Reveal>
           </div>
-          <EventCategoryFilters category={cat} onChange={setCat} />
+          <EventCategoryFilters category={cat} onChange={setCat} count={filtered.length} />
         </div>
         <div className="mt-14">
           <EventList

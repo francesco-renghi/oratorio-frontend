@@ -49,21 +49,17 @@ export const Contact = () => (
 					</a>
 				</Info>
 				{CONTACT.email && (
-					<Info icon={Mail} label="Email" color="#009FE3">
-						<a data-testid="contact-email-link" href={'mailto:' + CONTACT.email} className={contactLink}>
-							{CONTACT.email}
-						</a>
-					</Info>
-				)}
-				<Info icon={Phone} label="Telefono" color="#fae8ef">
-					<a
-						data-testid="contact-phone-link"
-						href={ORG.phoneHref}
-						className="transition-colors hover:text-[#D60B52]"
-					>
-						{ORG.phone}
+					<a data-testid="contact-email-link" href={'mailto:' + CONTACT.email} className="group">
+						<Info icon={Mail} label="Email" color="#009FE3">
+							<span className={`${contactLink} group-hover:text-[color:var(--site-text-blue)]`}>{CONTACT.email}</span>
+						</Info>
 					</a>
-				</Info>
+				)}
+				<a data-testid="contact-phone-link" href={ORG.phoneHref} className="group">
+					<Info icon={Phone} label="Telefono" color="#fae8ef">
+						<span className="transition-colors group-hover:text-[#D60B52]">{ORG.phone}</span>
+					</Info>
+				</a>
 				<div className="border-t border-[#E7E2DA] pt-5">
 					<p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5960]">
 						Seguici
