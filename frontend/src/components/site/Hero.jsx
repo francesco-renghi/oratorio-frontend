@@ -1,18 +1,9 @@
 import { TitlePeriod } from "./TitlePeriod";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { LIBRO } from "@/data/libro";
-import { CAMPINO_NAME, IMG, asset, unsplashSrcSet } from "@/lib/content";
-import { thumbImage } from "@/lib/thumbs.mjs";
+import { CAMPINO_NAME, asset } from "@/lib/content";
 import { sectionPath } from "@/lib/nav";
 
 const ease = [0.16, 1, 0.3, 1];
@@ -30,119 +21,65 @@ const Line = ({ children, i, reducedMotion, className = "" }) => (
   </span>
 );
 
-const Badge = ({ reducedMotion }) => (
-  <motion.svg
-    aria-hidden="true"
-    viewBox="0 0 120 120"
-    className="absolute -left-6 top-[38%] h-28 w-28 md:h-36 md:w-36 z-20"
-    initial={reducedMotion ? false : { rotate: -20 }}
-    animate={{ rotate: 0 }}
-    transition={{ duration: 0.9, ease }}
+const BookInvitation = () => (
+  <Link
+    to="/libro"
+    state={{ focusDestination: true }}
+    data-testid="hero-book-launch"
+    className="group relative isolate mx-auto flex w-full max-w-[500px] flex-col items-center rounded-3xl px-5 pb-12 pt-[15%] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 lg:col-span-5"
+    style={{ color: LIBRO.coverShadowColor }}
   >
-    <circle cx="60" cy="60" r="58" fill="#F39200" />
-    <defs>
-      <path id="c" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" />
-    </defs>
-    <text
-      fontSize="10"
-      fontWeight="700"
-      letterSpacing="2"
-      transform="rotate(36 60 60)"
-      fill="#19191B"
-      fontFamily="JetBrains Mono, monospace"
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+      viewBox="0 0 500 700"
+      preserveAspectRatio="none"
     >
-      {/* Lo spazio finale mantiene la stessa distanza ai due lati del punto di chiusura. */}
-      <textPath href="#c" textLength={2 * Math.PI * 42}>
-        PER DI QUA · SI CRESCE INSIEME ·&nbsp;
-      </textPath>
-    </text>
-    <path
-      d="M46 60h28m-9-9 9 9-9 9"
-      stroke="#19191B"
-      strokeWidth="5"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </motion.svg>
-);
-
-const TiltPhoto = ({ reducedMotion }) => {
-  const ref = useRef(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), {
-    stiffness: 120,
-    damping: 14,
-  });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), {
-    stiffness: 120,
-    damping: 14,
-  });
-  const { scrollY } = useScroll();
-  const py = useTransform(scrollY, [0, 800], [0, 120]);
-  const imgY = useTransform(scrollY, [0, 800], [0, -60]);
-
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-
-  return (
-    <motion.div
-      style={{ y: reducedMotion ? 0 : py }}
-      className="relative [perspective:1200px]"
-    >
-      <motion.div
-        ref={ref}
-        onMouseMove={reducedMotion ? undefined : onMove}
-        onMouseLeave={() => {
-          mx.set(0);
-          my.set(0);
-        }}
-        initial={
-          reducedMotion
-            ? false
-            : {
-                clipPath: "inset(100% 0% 0% 0% round 999px 999px 24px 24px)",
-              }
-        }
-        animate={{
-          clipPath: "inset(0% 0% 0% 0% round 999px 999px 24px 24px)",
-        }}
-        transition={{ duration: 1.4, delay: 0.5, ease }}
+      <path
+        fill={LIBRO.editorialColor}
+        d="M288 4
+           C390 -15 471 38 481 136
+           C490 220 442 252 473 346
+           C515 473 509 554 433 626
+           C371 685 282 709 179 693
+           C79 677 23 615 38 526
+           C54 434 66 414 20 307
+           C-25 202 4 72 107 42
+           C175 22 222 16 288 4Z"
+      />
+    </svg>
+    <span className="relative block w-[64%] -rotate-3 overflow-hidden rounded-l-[2px] rounded-r-[1px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0">
+      <img
+        src={asset(LIBRO.cover)}
+        width={LIBRO.coverSize.width}
+        height={LIBRO.coverSize.height}
+        alt={LIBRO.title}
+        className="block h-auto w-full"
+      />
+      {/* Piega della brossura e luce sulla carta, senza bordi sovrapposti. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0"
         style={{
-          rotateX: reducedMotion ? 0 : rx,
-          rotateY: reducedMotion ? 0 : ry,
-          transformStyle: "preserve-3d",
+          background: "linear-gradient(90deg, #19191b29, #ffffff24 1%, #19191b17 2.5%, transparent 6%, transparent 78%, #ffffff12 94%, #19191b08)",
         }}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-3xl bg-[#19191B] shadow-[0_40px_80px_-30px_rgba(214,11,82,0.45)]"
-        data-testid="hero-photo"
-      >
-        <motion.img
-          style={{ y: reducedMotion ? 0 : imgY, scale: 1.18 }}
-          src={IMG.hero}
-          srcSet={unsplashSrcSet(IMG.hero)}
-          sizes="(min-width: 1400px) 620px, (min-width: 1024px) 45vw, 100vw"
-          alt="Ragazzi che giocano insieme"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#19191B]/70 via-transparent to-transparent" />
-        <div
-          className="absolute bottom-6 left-6 right-6 text-white"
-          style={{ transform: "translateZ(60px)" }}
-        >
-          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90">
-            Foto illustrativa
-          </p>
-          <p className="font-serif italic text-3xl mt-1">giocare insieme</p>
-        </div>
-      </motion.div>
-      <Badge reducedMotion={reducedMotion} />
-    </motion.div>
-  );
-};
+      />
+    </span>
+    <span
+      className="mt-10 inline-flex items-center gap-4 rounded-full py-2 pl-6 pr-2 text-lg font-bold text-white"
+      style={{ backgroundColor: LIBRO.coverShadowColor }}
+    >
+      Scopri il libro
+      <span className="grid h-10 w-10 place-items-center rounded-full bg-white" style={{ color: LIBRO.coverShadowColor }}>
+        <ArrowRight aria-hidden="true" className="h-5 w-5 motion-safe:transition-transform motion-safe:group-hover:-rotate-45" />
+      </span>
+    </span>
+    <span className="mt-3 text-center text-sm font-semibold">
+      Disponibile in oratorio
+      <span className="sr-only"> fino a esaurimento scorte</span>
+    </span>
+  </Link>
+);
 
 export const Hero = () => {
   const reducedMotion = useReducedMotion();
@@ -227,38 +164,9 @@ export const Hero = () => {
                 Prossimi eventi <ArrowDownRight className="h-4 w-4" />
               </Link>
             </div>
-            {/* Richiamo al libro: aggiorna il testo quando cambia la disponibilità. */}
-            <Link
-              to="/libro"
-              data-testid="hero-book-launch"
-              className="group mt-6 flex w-full max-w-sm items-center gap-5 border-t border-[#39275B]/20 pl-1 pt-5 text-[#39275B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-6"
-            >
-              <img
-                {...thumbImage(LIBRO.cover, "cover", asset)}
-                sizes="(min-width: 640px) 68px, 60px"
-                alt=""
-                width={LIBRO.coverSize.width}
-                height={LIBRO.coverSize.height}
-                className="h-auto w-[60px] shrink-0 -rotate-3 shadow-lg sm:w-[68px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0"
-              />
-              <span className="min-w-0">
-                <span className="block font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-[1.7rem]">
-                  {LIBRO.title}
-                </span>
-                <span className="mt-1 block text-sm text-[#5A5960]">
-                  Disponibile in oratorio
-                  <span className="sr-only"> fino a esaurimento scorte</span>
-                </span>
-                <span className="mt-3 inline-block font-bold underline decoration-2 underline-offset-4 group-hover:text-[#D60B52] group-focus-visible:text-[#D60B52]">
-                  Scopri il libro
-                </span>
-              </span>
-            </Link>
           </div>
         </div>
-        <div className="lg:col-span-5 px-6 sm:px-16 lg:px-0">
-          <TiltPhoto reducedMotion={reducedMotion} />
-        </div>
+        <BookInvitation />
       </div>
     </section>
   );
