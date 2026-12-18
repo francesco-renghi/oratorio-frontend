@@ -21,19 +21,29 @@ const Line = ({ children, i, reducedMotion, className = "" }) => (
   </span>
 );
 
-const BookInvitation = () => (
-  <Link
+const BookLink = motion.create(Link);
+
+const BookInvitation = ({ reducedMotion }) => (
+  <BookLink
     to="/libro"
     state={{ focusDestination: true }}
     data-testid="hero-book-launch"
+    initial={reducedMotion ? false : "start"}
+    whileInView={reducedMotion ? undefined : "visible"}
+    viewport={{ once: true, margin: "0px 0px -180px 0px" }}
     className="group relative isolate mx-auto flex w-full max-w-[500px] flex-col items-center rounded-3xl px-5 pb-12 pt-[15%] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 lg:col-span-5"
     style={{ color: LIBRO.coverShadowColor }}
   >
-    <svg
+    <motion.svg
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
       viewBox="0 0 500 700"
       preserveAspectRatio="none"
+      variants={{
+        start: { opacity: 0.65, scale: 0.92 },
+        visible: { opacity: 1, scale: 1 },
+      }}
+      transition={{ duration: 0.7, ease }}
     >
       <path
         fill={LIBRO.editorialColor}
@@ -47,38 +57,65 @@ const BookInvitation = () => (
            C-25 202 4 72 107 42
            C175 22 222 16 288 4Z"
       />
-    </svg>
-    <span className="relative block w-[64%] -rotate-3 overflow-hidden rounded-l-[2px] rounded-r-[1px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0">
-      <img
-        src={asset(LIBRO.cover)}
-        width={LIBRO.coverSize.width}
-        height={LIBRO.coverSize.height}
-        alt={LIBRO.title}
-        className="block h-auto w-full"
-      />
-      {/* Piega della brossura e luce sulla carta, senza bordi sovrapposti. */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background: "linear-gradient(90deg, #19191b29, #ffffff24 1%, #19191b17 2.5%, transparent 6%, transparent 78%, #ffffff12 94%, #19191b08)",
-        }}
-      />
-    </span>
-    <span
-      className="mt-10 inline-flex items-center gap-4 rounded-full py-2 pl-6 pr-2 text-lg font-bold text-white"
-      style={{ backgroundColor: LIBRO.coverShadowColor }}
+    </motion.svg>
+    <motion.span
+      className="block w-[64%] origin-left"
+      style={{ transformPerspective: 1000 }}
+      variants={{
+        start: { y: 14, rotate: 8, rotateY: -26 },
+        visible: { y: 0, rotate: 0, rotateY: 0 },
+      }}
+      transition={{ delay: 0.12, duration: 0.8, ease: [0.22, 0.75, 0.3, 1] }}
     >
-      Scopri il libro
-      <span className="grid h-10 w-10 place-items-center rounded-full bg-white" style={{ color: LIBRO.coverShadowColor }}>
-        <ArrowRight aria-hidden="true" className="h-5 w-5 motion-safe:transition-transform motion-safe:group-hover:-rotate-45" />
+      <span className="relative block -rotate-3 overflow-hidden rounded-l-[2px] rounded-r-[1px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:rotate-0 motion-safe:group-focus-visible:-translate-y-1 motion-safe:group-active:scale-[0.98]">
+        <img
+          src={asset(LIBRO.cover)}
+          width={LIBRO.coverSize.width}
+          height={LIBRO.coverSize.height}
+          alt={LIBRO.title}
+          className="block h-auto w-full"
+        />
+        {/* Piega della brossura e luce sulla carta, senza bordi sovrapposti. */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(90deg, #19191b29, #ffffff24 1%, #19191b17 2.5%, transparent 6%, transparent 78%, #ffffff12 94%, #19191b08)",
+          }}
+        />
+        {!reducedMotion && (
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,#ffffff52,transparent_70%)]"
+            variants={{ start: { x: "-100%" }, visible: { x: "100%" } }}
+            transition={{ delay: 0.2, duration: 0.75, ease: "easeInOut" }}
+          />
+        )}
       </span>
-    </span>
-    <span className="mt-3 text-center text-sm font-semibold">
-      Disponibile in oratorio
-      <span className="sr-only"> fino a esaurimento scorte</span>
-    </span>
-  </Link>
+    </motion.span>
+    <motion.span
+      className="mt-10 flex flex-col items-center"
+      variants={{
+        start: { opacity: 0, y: 12 },
+        visible: { opacity: 1, y: 0 },
+      }}
+      transition={{ delay: 0.32, duration: 0.5, ease }}
+    >
+      <span
+        className="inline-flex items-center gap-4 rounded-full py-2 pl-6 pr-2 text-lg font-bold text-white"
+        style={{ backgroundColor: LIBRO.coverShadowColor }}
+      >
+        Scopri il libro
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-white" style={{ color: LIBRO.coverShadowColor }}>
+          <ArrowRight aria-hidden="true" className="h-5 w-5 motion-safe:transition-transform motion-safe:group-hover:-rotate-45 motion-safe:group-focus-visible:-rotate-45" />
+        </span>
+      </span>
+      <span className="mt-3 text-center text-sm font-semibold">
+        Disponibile in oratorio
+        <span className="sr-only"> fino a esaurimento scorte</span>
+      </span>
+    </motion.span>
+  </BookLink>
 );
 
 export const Hero = () => {
@@ -166,7 +203,7 @@ export const Hero = () => {
             </div>
           </div>
         </div>
-        <BookInvitation />
+        <BookInvitation reducedMotion={reducedMotion} />
       </div>
     </section>
   );
